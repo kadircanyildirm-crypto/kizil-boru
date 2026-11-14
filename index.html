@@ -175,6 +175,27 @@
         </table>
       </div>
       <div class="hint" id="validationNote"></div>
+      <div id="longTerm" hidden>
+        <h3>Long-term averages against NASA's polar illumination maps</h3>
+        <p class="hint" id="longTermIntro"></p>
+        <div class="tableWrap">
+          <table id="longTermTable">
+            <thead>
+              <tr>
+                <th rowspan="2">Site</th>
+                <th colspan="4">Share of time with any part of the Sun in view</th>
+                <th colspan="2">Share of time with any part of the Earth in view</th>
+              </tr>
+              <tr>
+                <th>NASA map, this pixel</th><th>NASA map, the 8 pixels around it</th><th>Ours, 2 m above ground</th><th>Ours, on the ground and at 10 m</th>
+                <th>NASA map</th><th>Ours, 2 m</th>
+              </tr>
+            </thead>
+            <tbody id="longTermRows"></tbody>
+          </table>
+        </div>
+        <p class="hint" id="longTermNote"></p>
+      </div>
     </section>
 
     <section class="panel method" aria-label="Method">

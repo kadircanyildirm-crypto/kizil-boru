@@ -54,7 +54,15 @@ async function horizonFor(def) {
       state.horizons.set(def.id, await (await fetch('data/horizons/' + def.horizonFile)).json());
     }
     const j = state.horizons.get(def.id);
-    return { horizon: new Horizon(j.horizon_deg, j), groundM: j.ground_m, heightM: j.mast_m, terrain: true, info: j };
+    // Terrain horizons exist for a few observer heights; use the closest one.
+    let mast = j.mast_m;
+    let profile = j.horizon_deg;
+    if (j.masts) {
+      const keys = Object.keys(j.masts).map(Number);
+      mast = keys.reduce((a, b) => (Math.abs(b - state.heightM) < Math.abs(a - state.heightM) ? b : a));
+      profile = j.masts[String(mast)];
+    }
+    return { horizon: new Horizon(profile, { kind: 'terrain' }), groundM: j.ground_m, heightM: mast, terrain: true, info: j };
   }
   return { horizon: Horizon.smooth(state.heightM), groundM: def.groundM || 0, heightM: state.heightM, terrain: false, info: null };
 }
@@ -176,6 +184,15 @@ function renderMoment() {
   tlGeom = drawTimeline($('tl'), sc, sum, state.t);
   $('momentLabel').textContent = `Showing ${fmtDate(state.t)}, ${fmtDuration((state.t - sc.t0) / 3600)} after landing. Lines show the next lunar day.`;
 
+  // For terrain sites: how far away is the ground that forms the horizon in a direction?
+  const ridge = (az) => {
+    const dist = hz.info && hz.info.horizon_dist_km;
+    if (!dist) return '';
+    const k = Math.round(((((az % 360) + 360) % 360) / 360) * dist.length) % dist.length;
+    const d = dist[k];
+    return ` The horizon in that direction is ground ${d < 1 ? `${Math.round(d * 1000)} m` : `${d.toFixed(1)} km`} away.`;
+  };
+
   const sun = nextChange('sun');
   const sunIn = inText(sun.changeAt);
   setCard(
@@ -186,7 +203,7 @@ function renderMoment() {
         ? st.sun.fraction > 0.999 ? 'Up' : `Up, ${fmtPct(st.sun.fraction)} of the disc`
         : 'Down',
     (st.sun.eclipsed > 0 && st.sun.overHorizon > 0 ? `Eclipse: the Earth covers ${fmtPct(st.sun.eclipsed)} of the Sun. ` : '') +
-      `${fmtDeg(Math.abs(st.sun.clearance), 2)} ${st.sun.clearance >= 0 ? 'above' : 'below'} the local horizon. Elevation ${fmtDeg(st.sun.el, 2)}.`,
+      `${fmtDeg(Math.abs(st.sun.clearance), 2)} ${st.sun.clearance >= 0 ? 'above' : 'below'} the local horizon. Elevation ${fmtDeg(st.sun.el, 2)}.${ridge(st.sun.az)}`,
     sunIn
       ? `${st.sun.up ? 'Sunset' : st.sun.eclipsed > 0 && st.sun.overHorizon > 0 ? 'Sunlight returns' : 'Sunrise'} in ${sunIn}`
       : `Stays ${st.sun.up ? 'up' : 'down'} for months`,
@@ -197,7 +214,7 @@ function renderMoment() {
   setCard(
     'earthCard',
     st.earth.up ? 'In view' : 'Hidden',
-    `${fmtDeg(Math.abs(st.earth.clearance), 2)} ${st.earth.clearance >= 0 ? 'above' : 'below'} the local horizon. Elevation ${fmtDeg(st.earth.el, 2)}.`,
+    `${fmtDeg(Math.abs(st.earth.clearance), 2)} ${st.earth.clearance >= 0 ? 'above' : 'below'} the local horizon. Elevation ${fmtDeg(st.earth.el, 2)}.${ridge(st.earth.az)}`,
     earthIn ? `${st.earth.up ? 'Earthset' : 'Earthrise'} in ${earthIn}` : `Stays ${st.earth.up ? 'in view' : 'hidden'} for months`,
   );
 
@@ -259,13 +276,32 @@ function renderMetrics() {
   ].join('');
 }
 
+/** Link that opens NASA Moon Trek centred on a place. */
+function moonTrekUrl(lat, lon) {
+  const l = ((lon + 540) % 360) - 180;
+  if (lat <= -60) {
+    // South polar stereographic view, coordinates in metres.
+    const rho = 2 * 1737400 * Math.tan((((90 + lat) / 2) * Math.PI) / 180);
+    const x = rho * Math.sin((l * Math.PI) / 180);
+    const y = rho * Math.cos((l * Math.PI) / 180);
+    return `https://trek.nasa.gov/moon/#v=0.1&x=${x.toFixed(0)}&y=${y.toFixed(0)}&z=7&p=urn%3Aogc%3Adef%3Acrs%3AIAU2000%3A%3A30120&d=`;
+  }
+  return `https://trek.nasa.gov/moon/#v=0.1&x=${l.toFixed(5)}&y=${lat.toFixed(5)}&z=9&p=urn%3Aogc%3Adef%3Acrs%3AEPSG%3A%3A104903&d=`;
+}
+
 function renderSiteInfo() {
   const def = current.def;
   const src = def.sourceUrl ? ` · coordinates: <a href="${def.sourceUrl}" target="_blank" rel="noopener">${def.source}</a>` : '';
-  $('siteInfo').innerHTML = `${fmtLatLon(def.lat, def.lon)}${src}`;
+  const l = ((def.lon + 540) % 360) - 180;
+  const tools =
+    ` · see this place in <a href="${moonTrekUrl(def.lat, def.lon)}" target="_blank" rel="noopener">NASA Moon Trek</a>` +
+    ` or type <code>${def.lat.toFixed(4)}, ${l.toFixed(4)}</code> into <a href="https://quickmap.lroc.im-ldi.com/" target="_blank" rel="noopener">LROC QuickMap</a>`;
+  $('siteInfo').innerHTML = `${fmtLatLon(def.lat, def.lon)}${src}${tools}`;
   $('landingBtn').hidden = !def.landed;
   $('customBox').hidden = state.siteId !== 'custom';
-  $('height').disabled = current.hz.terrain;
+  $('height').title = current.hz.terrain && current.hz.info.masts
+    ? `Terrain horizons exist for ${Object.keys(current.hz.info.masts).join(', ')} m. The closest one is used.`
+    : '';
   const hz = current.hz;
   $('skyNote').textContent = hz.terrain
     ? `Horizon from NASA LOLA terrain (${hz.info.dem.join(', ')}), seen from ${hz.heightM} m above the ground. Features smaller than the map pixels are not in it. Up and across are drawn at different scales.`
@@ -340,6 +376,23 @@ function renderValidation() {
     <p>* NASA's Apollo 16 summary says the launch window aimed at a Sun elevation of 11.9° and that the lander stayed in orbit six hours longer than planned. Our value is for the real touchdown time. Six hours of slip moved the Sun by almost 3°.</p>
     <p>** Firefly's page gives the times as CST. Texas was on daylight time that day, and NASA's times for this eclipse only fit UTC−5, so we read 12 am as 05:00 UTC.</p>
     <p>*** We have no terrain for this site. A western horizon about 1° high would explain the gap. That is our reading, not a published number.</p>`;
+
+  const lt = v.longTerm;
+  if (!lt) return;
+  const pct = (x) => `${(100 * x).toFixed(1)}%`;
+  $('longTerm').hidden = false;
+  $('longTermIntro').innerHTML = `${link('NASA Goddard PGDA, Lunar Polar Illumination', lt.sourceUrl)} gives, for every 60 m or 120 m pixel, the share of hourly steps over 18.6 years with any part of the disc above the terrain. We counted the same thing with our own horizons over ${lt.span}.`;
+  $('longTermRows').innerHTML = lt.rows
+    .map((r) => {
+      const o = r.ours;
+      return `<tr><td>${r.name}</td>
+        <td>${pct(r.nasaSun)}</td><td>${pct(r.nasaSunNeighbours[0])} to ${pct(r.nasaSunNeighbours[1])}</td>
+        <td>${pct(o['2'].sun)}</td><td>${pct(o['0'].sun)} and ${pct(o['10'].sun)}</td>
+        <td>${pct(r.nasaEarth)}</td><td>${pct(o['2'].earth)}</td></tr>`;
+    })
+    .join('');
+  $('longTermNote').textContent =
+    'Earth visibility agrees to about one point everywhere. Sunlight agrees to a few points on plains and slopes. On the sharp, well lit ridges it does not, and it cannot: there NASA\'s own neighbouring pixels differ by tens of points, and so do our numbers for a panel on the ground and one 10 m up. On those ridges a few metres decide the answer, and no single percentage should be trusted.';
 }
 
 function renderScenarios() {

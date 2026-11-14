@@ -1,5 +1,159 @@
 {
- "made": "2026-11-14T13:15Z",
+ "made": "2026-11-14T13:23Z",
+ "longTerm": {
+  "made": "2026-11-14T13:22Z",
+  "definition": "share of hourly steps with any part of the disc above the terrain",
+  "span": "18.6 years from 2021-01-01, 163048 steps",
+  "source": "NASA Goddard PGDA product 69, Lunar Polar Illumination",
+  "sourceUrl": "https://pgda.gsfc.nasa.gov/products/69",
+  "rows": [
+   {
+    "id": "shackleton-rim",
+    "name": "Shackleton rim",
+    "nasaMap": "85S_60m",
+    "nasaSun": 0.8545600000000001,
+    "nasaSunNeighbours": [
+     0.43176000000000003,
+     0.8545600000000001
+    ],
+    "nasaEarth": 0.5668000000000001,
+    "nasaEarthNeighbours": [
+     0.42316000000000004,
+     0.56684
+    ],
+    "ours": {
+     "0": {
+      "sun": 0.516,
+      "earth": 0.5568
+     },
+     "2": {
+      "sun": 0.6618,
+      "earth": 0.5674
+     },
+     "10": {
+      "sun": 0.9091,
+      "earth": 0.5676
+     }
+    }
+   },
+   {
+    "id": "connecting-ridge-c1",
+    "name": "Connecting ridge C1",
+    "nasaMap": "85S_60m",
+    "nasaSun": 0.8642000000000001,
+    "nasaSunNeighbours": [
+     0,
+     0.8642000000000001
+    ],
+    "nasaEarth": 0.5794,
+    "nasaEarthNeighbours": [
+     0,
+     0.5794
+    ],
+    "ours": {
+     "0": {
+      "sun": 0.7378,
+      "earth": 0.5223
+     },
+     "2": {
+      "sun": 0.9013,
+      "earth": 0.5819
+     },
+     "10": {
+      "sun": 0.9566,
+      "earth": 0.5821
+     }
+    }
+   },
+   {
+    "id": "connecting-ridge-c2",
+    "name": "Connecting ridge C2",
+    "nasaMap": "85S_60m",
+    "nasaSun": 0.74892,
+    "nasaSunNeighbours": [
+     0.23592000000000002,
+     0.7944800000000001
+    ],
+    "nasaEarth": 0.58652,
+    "nasaEarthNeighbours": [
+     0.5128400000000001,
+     0.58652
+    ],
+    "ours": {
+     "0": {
+      "sun": 0.6748,
+      "earth": 0.587
+     },
+     "2": {
+      "sun": 0.8219,
+      "earth": 0.587
+     },
+     "10": {
+      "sun": 0.8246,
+      "earth": 0.5872
+     }
+    }
+   },
+   {
+    "id": "im2-athena",
+    "name": "IM-2 Athena, 2025",
+    "nasaMap": "85S_60m",
+    "nasaSun": 0.45104000000000005,
+    "nasaSunNeighbours": [
+     0.40256000000000003,
+     0.46892000000000006
+    ],
+    "nasaEarth": 0.9208000000000001,
+    "nasaEarthNeighbours": [
+     0.7950800000000001,
+     0.9312
+    ],
+    "ours": {
+     "0": {
+      "sun": 0.4653,
+      "earth": 0.9275
+     },
+     "2": {
+      "sun": 0.4698,
+      "earth": 0.9324
+     },
+     "10": {
+      "sun": 0.4792,
+      "earth": 0.9392
+     }
+    }
+   },
+   {
+    "id": "im1-odysseus",
+    "name": "IM-1 Odysseus, 2024",
+    "nasaMap": "75S_120m",
+    "nasaSun": 0.35568000000000005,
+    "nasaSunNeighbours": [
+     0.34184000000000003,
+     0.40264000000000005
+    ],
+    "nasaEarth": 1,
+    "nasaEarthNeighbours": [
+     1,
+     1
+    ],
+    "ours": {
+     "0": {
+      "sun": 0.3851,
+      "earth": 1
+     },
+     "2": {
+      "sun": 0.3995,
+      "earth": 1
+     },
+     "10": {
+      "sun": 0.4112,
+      "earth": 1
+     }
+    }
+   }
+  ]
+ },
  "horizons": {
   "values": 6430,
   "points": 5,

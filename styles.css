@@ -153,6 +153,8 @@ td.best { color: var(--ok); font-weight: 650; }
 #validationTable td:first-child { white-space: normal; min-width: 280px; }
 #validationTable a, #validationNote a { color: var(--earth); }
 #validationNote p { margin: 6px 0 0; }
+h3 { font-size: 14px; margin: 18px 0 2px; font-weight: 600; }
+#longTermTable th { white-space: normal; vertical-align: bottom; }
 
 .method ul { margin: 8px 0 0; padding-left: 18px; color: var(--muted); }
 .method li { margin: 3px 0; }

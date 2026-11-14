@@ -27,6 +27,8 @@ from terrain import PolarDem, horizon  # noqa: E402
 ROOT = os.path.normpath(os.path.join(HERE, ".."))
 OUT = os.path.join(ROOT, "data", "horizons")
 MAST_M = 2.0
+# Extra observer heights, so the page can show what a taller mast buys.
+MASTS_M = [0.0, 2.0, 10.0]
 # Sites north of this latitude are outside the coarse map's useful range.
 LAT_LIMIT = -70.0
 
@@ -44,7 +46,8 @@ def main():
     for s in sites:
         if s["lat"] > LAT_LIMIT:
             continue
-        res = horizon([fine, coarse], s["lat"], s["lon"], mast_m=MAST_M)
+        by_mast = {m: horizon([fine, coarse], s["lat"], s["lon"], mast_m=m) for m in MASTS_M}
+        res = by_mast[MAST_M]
         hz = res["horizon_deg"]
         doc = {
             "id": s["id"],
@@ -55,6 +58,7 @@ def main():
             "az_step_deg": res["az_step_deg"],
             "horizon_deg": [round(float(v), 4) for v in hz],
             "horizon_dist_km": [round(float(v), 2) for v in res["horizon_dist_km"]],
+            "masts": {("%g" % m): [round(float(v), 4) for v in by_mast[m]["horizon_deg"]] for m in MASTS_M},
             "dem": [fine.name, coarse.name],
             "samples_without_data": res["samples_without_data"],
             "samples_total": res["samples_total"],

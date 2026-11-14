@@ -4,7 +4,7 @@
 // Nothing in the table is typed in by hand except the published values, and each
 // of those carries the address it was read from. Run:
 //   node validation/make_validation_table.mjs
-import { writeFileSync } from 'node:fs';
+import { existsSync, writeFileSync } from 'node:fs';
 
 import { DEG } from '../src/engine/constants.js';
 import { Horizon } from '../src/engine/horizon.js';
@@ -163,8 +163,13 @@ function durationCheck() {
   return { numbers: n, days: ref.days, worstDifferenceHours: Number(worst.toFixed(2)), referenceStepMinutes: ref.step_s / 60 };
 }
 
+// 5. Long-term sunlight and Earth visibility against NASA's polar maps.
+// Made by validation/compare_pgda.mjs; included here when that has been run.
+const longTerm = existsSync(new URL('./result_pgda.json', import.meta.url)) ? readJson('validation/result_pgda.json') : null;
+
 const out = {
   made: new Date().toISOString().slice(0, 16) + 'Z',
+  longTerm,
   horizons: horizonsCheck(),
   apollo: apolloCheck(),
   eclipse: eclipseCheck(),
