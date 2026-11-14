@@ -19,7 +19,10 @@ numbers on screen having changed. Network time is not in these figures.
 | Click a new point on the map, first time (loads the terrain grids) | 0.66 s |
 | Click another point nearby | 0.39 s |
 | Click a point far away (new terrain tiles) | 0.58 s |
+| Click a point near the pole, 20 m terrain, new area | 0.75 s |
+| Click another point near the pole | 0.61 s |
 | Check 25 landing spots around the target, 30 day mission | 3.5 s |
+| The same near the pole, with 20 m terrain | 4.0 s |
 
 The date slip chart (121 landing days) is recomputed inside every one of the
 first three actions.
@@ -34,6 +37,7 @@ first three actions.
 | of which the two relief pictures of the map | 0.76 MB |
 | Extra on the first click on the map (two terrain grids) | 6.4 MB |
 | Extra per terrain tile (one to four per point) | 0.13 MB |
+| Extra per 20 m tile near the pole (four to nine per point) | 0.13 MB |
 
 No third party library is loaded.
 
@@ -42,31 +46,31 @@ No third party library is loaded.
 We split the "Objectives" and "Potential considerations" of the challenge
 statement into 34 things that can be checked.
 
-| | Count |
-|---|---|
-| Done | 24 |
-| Partly done | 6 |
-| Not done | 4 |
+| | First count | Now |
+|---|---|---|
+| Done | 24 | 28 |
+| Partly done | 6 | 5 |
+| Not done | 4 | 1 |
+
+Added since the first count: a future CLPS target (Reiner Gamma, IM-3), another
+commercial mission (HAKUTO-R Mission 1), landing sites of other agencies
+(Chandrayaan-3, SLIM, Chang'e 6), and export of every scenario as CSV files.
 
 Not done:
 
-1. Future CLPS mission targets in the site list.
-2. Targets of other commercial lunar missions in the site list.
-3. Landing sites of other countries' lunar programmes in the site list.
-4. A 3D view of the surface.
+1. A 3D view of the surface.
 
-Partly done:
+Partly done (all five are about wording and layout, which the team is
+redesigning):
 
 1. Serving educators and the public: the numbers are there, the wording is still
    an engineer's.
 2. Showing the solar elevation angle prominently: it is on the Sun card, in small
    print.
 3. Making the difference between lunar and terrestrial conditions apparent.
-4. Representing steep slopes and deep craters: they shape the horizon, but the
-   page does not point them out.
-5. Supporting coordination between science and engineering teams: a scenario can
-   be shared as a link, but nothing can be exported.
-6. Use as a teaching tool.
+4. Representing steep slopes and deep craters: they shape the horizon, and the
+   page says how far away the horizon is, but it does not name them.
+5. Use as a teaching tool.
 
 Done, by objective: Apollo sites; custom coordinates; comparison of scenarios;
 landing date and time; lunar days and seasons; Sun and Earth over the horizon;
@@ -84,14 +88,37 @@ Taken from the NASA documents in `SOURCES.md`.
 
 | Question or number in the document | In the tool |
 |---|---|
-| "How much is the Sun up while the Earth is down?" (VIPER) | partly: shown on the timeline, not as a number |
+| "How much is the Sun up while the Earth is down?" (VIPER) | yes, as a number |
 | Time to Sun shadow, time to loss of Earth (VIPER) | yes |
 | Survive 50 hours in shadow (VIPER) | yes, preset |
 | 85 and 150 hours of darkness (Lunar Surface Data Book) | yes, presets |
 | Earth a degree or two above the horizon | yes, selectable |
 | Height above the ground changes the answer | yes, selectable |
 | Constraints looked at on a calendar, date by date | yes, the slip chart |
-| Surface stays of about six days | no: the shortest mission length is 14 days |
+| Surface stays of about six days | yes, 6 and 10 day missions |
+
+## Accuracy on the best lit ridges
+
+Measured against Gläser et al. (NASA NTRS 20170007365), who list the best lit
+points near the poles from a 20 m LOLA map, hourly from 2017 to 2037. We used
+the same points, period and definitions, with NASA's newer 20 m map. Script:
+`validation/compare_glaser.mjs`.
+
+Two metres above the ground (Table 2 of the paper):
+
+| Point | Average illumination, paper / ours | Sun visible, paper / ours | Longest shadow, paper / ours |
+|---|---|---|---|
+| Connecting ridge C1 | 88.0% / 87.8% | 92.1% / 92.1% | 112 h / 112 h |
+| Connecting ridge C2 | 78.1% / 78.1% | 82.0% / 82.0% | 165 h / 164 h |
+| Shackleton rim, most light | 85.5% / 85.3% | 89.4% / 89.4% | 66 h / 66 h |
+| Shackleton rim, longest sight of the Sun | 82.1% / 80.8% | 89.8% / 87.5% | 65 h / 100 h |
+
+At ground level (Table 1) our values are lower by 7 to 30 points. We traced
+this to the first tens of metres around the observer: leaving out the ground
+within 40 m brings two of the three ridges within 1 point and 5 hours of the
+paper. No map resolves those metres, which is why the page works at 2 m by
+default. With the 80 m map the page used before, a panel 2 m up on Shackleton's
+rim got 62% instead of 84%: the coarse map put the observer 5 m below the crest.
 
 ## What we could not measure
 

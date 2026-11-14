@@ -34,10 +34,17 @@ scripts that make it are in `validation/`.
 - The eclipse of 14 March 2025 at the Blue Ghost landing site against the times
   Firefly Aerospace published: within about one minute.
 - Durations against an independent step by step SPICE calculation.
+- The best lit ridges near the south pole against a published study (Gläser et
+  al., NASA NTRS 20170007365): at three of four published points, two metres
+  above the ground, within 0.2 points of sunlight and 1 hour of the longest
+  shadow, over the same twenty years.
+- Long-term sunlight and Earth visibility at 150 random points against NASA
+  Goddard's polar illumination maps: middle difference 0.2 points.
 
 What is not included: lander tilt, panel pointing, temperature, relay
 satellites and ground station schedules. Terrain smaller than the pixels of the
-elevation maps is not included either.
+elevation maps (20 m near the pole, 80 m elsewhere in the south polar cap) is
+not included either; outside the south polar cap the horizon is a smooth Moon.
 
 ## Run it
 
