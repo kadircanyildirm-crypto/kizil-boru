@@ -301,15 +301,31 @@ td.best { color: var(--ok); font-weight: 650; }
   .brand { font-size: 14px; }
 }
 
-/* Daylight below the hero: the night sky brightens slowly across the whole first section. */
+/* Below the hero the page meets a lunar horizon: black sky above, sunlit ground below, and the page stays in daylight after it. */
 body { background: #f4f7fb; }
-.nightToDay {
-  padding-bottom: 48px;
-  background: linear-gradient(180deg, #06080d 0%, #0b1220 10%, #142038 20%, #1f3152 30%, #2d456c 40%, #435d86 50%, #5f7aa1 60%, #8199bb 70%, #a9bbd3 80%, #d2dce9 90%, #f4f7fb 100%);
+.why { scroll-margin-top: var(--nav-h); }
+.whyInner { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--pad); }
+.whySky { position: relative; padding: 56px 0 10px; background: linear-gradient(180deg, #06080d, #0b1322); }
+.whySky::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.35;
+  background-image:
+    radial-gradient(1px 1px at 12% 30%, #fff, transparent),
+    radial-gradient(1px 1px at 33% 70%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 58% 20%, #fff, transparent),
+    radial-gradient(1px 1px at 71% 62%, #fff, transparent),
+    radial-gradient(1px 1px at 88% 35%, #fff, transparent);
 }
-#why > .eyebrow { color: #ffd34d; }
-#why > .sectionTitle { color: #eef2f8; }
-#why > .sectionLead { color: #a9b6c9; }
+.whySky .whyInner { position: relative; }
+.whySky .eyebrow { color: #ffd34d; }
+.whySky .sectionTitle { color: #eef2f8; }
+.whySky .sectionLead { color: #a9b6c9; }
+.lunarHorizon { display: block; width: 100%; height: 150px; margin-top: -1px; }
+.whyGround { position: relative; margin-top: -46px; }
+.whyGround .facts { margin-top: 0; }
 .light {
   --bg: #f4f7fb;
   --panel: #ffffff;
@@ -338,15 +354,32 @@ body { background: #f4f7fb; }
 /* The charts keep a dark background, like windows onto the lunar sky. */
 #tl, #slip, #aroundCanvas, td canvas { background: #0b1019; }
 
-/* The map and the results side by side, so a click on the map shows its answer without scrolling.
-   Decided by the width of the results column, with or without the settings panel beside it. */
+/* The map beside its answer: the margin, the horizon panorama and the Sun, Earth and link states,
+   so a click on the map shows what changed without scrolling. Decided by the width of the results column. */
 .toolMain { container-type: inline-size; }
 .mapAndResults { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: start; }
-.mapAndResults > * { min-width: 0; }
-@container (min-width: 820px) {
-  .mapAndResults { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
-  .mapAndResults .cards { grid-template-columns: minmax(0, 1fr); position: sticky; top: calc(var(--nav-h) + 16px); }
-  .mapAndResults .pickerBody { grid-template-columns: minmax(0, 1fr); }
+.mapAndResults > *, .resultsCol > * { min-width: 0; }
+.resultsCol { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+@container (min-width: 860px) {
+  .mapAndResults { grid-template-columns: minmax(0, 0.62fr) minmax(0, 1fr); }
+  .mapAndResults .pickerBody, .mapAndResults .aroundBody { grid-template-columns: minmax(0, 1fr); }
+  .resultsCol { position: sticky; top: calc(var(--nav-h) + 12px); }
+  .resultsCol #sky { height: 220px; }
+  .resultsCol .panel { padding: 14px 16px; }
+  .resultsCol .card { padding: 12px 14px; }
+  .mapAndResults > #marginCard { padding: 12px 16px; }
+  .mapAndResults > #marginCard .state { font-size: 22px; }
   .mapAndResults:has(> #pickerPanel[hidden]) { grid-template-columns: minmax(0, 1fr); }
-  .mapAndResults:has(> #pickerPanel[hidden]) .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); position: static; }
+  .mapAndResults:has(> #pickerPanel[hidden]) .resultsCol { position: static; }
+}
+@media (max-width: 700px) {
+  .lunarHorizon { height: 110px; }
+  .whyGround { margin-top: -30px; }
+}
+/* Beside the map: a tighter map header and smaller detail lines, so map, panorama and states fit one screen. */
+@container (min-width: 860px) {
+  .mapAndResults .panelHead h2 { flex-basis: 100%; }
+  .mapAndResults .mapZoom { padding: 5px 9px; font-size: 12.5px; }
+  .resultsCol .card .state { font-size: 19px; }
+  .resultsCol .card .detail { font-size: 12px; }
 }

@@ -69,22 +69,43 @@
   </header>
 
   <main class="light">
-    <div class="nightToDay">
-    <section class="section" id="why" aria-labelledby="whyTitle">
-      <!-- Every number here comes from validation/explainer_facts.mjs (result_explainer_facts.json). -->
-      <p class="eyebrow">The problem</p>
-      <h2 class="sectionTitle" id="whyTitle">Why landing near the south pole is hard</h2>
-      <p class="sectionLead">On Earth the Sun rises and sets every day. Near the Moon's south pole it does not. Six facts, each measured with this page:</p>
-      <ol class="facts">
-        <li><span class="num">1.6°</span><strong>The Sun stays low.</strong> At the pole it never climbs more than 1.6° above the level line; at the Apollo 11 site it gets almost overhead. A 50 m hill then throws a shadow nearly 2 km long.</li>
-        <li><span class="num">29.5 days</span><strong>The Sun goes round, not up and down.</strong> It circles the horizon once every 29.5 Earth days, so a ridge in one direction can hide it for days.</li>
-        <li class="earth"><span class="num">−7° to +6°</span><strong>The Earth bobs up and down.</strong> Seen from Shackleton's rim it moves between 7° below and 6° above the level line each month, so a direct link comes and goes.</li>
-        <li><span class="num">100 m</span><strong>A hundred metres can change everything.</strong> A 14 day mission landing on Shackleton's rim on 10 December 2026 sees no darkness at all; at one of six spots 100 m away it faces more than 7 days of it.</li>
-        <li><span class="num">1 day early</span><strong>So can a few days.</strong> On Mons Mouton, where IM-2 Athena landed, the same mission still works if it lands up to 12 days late, but only 1 day early.</li>
-        <li><span class="num">0.38 km²</span><strong>Few places forgive both.</strong> In the 80 km by 80 km square around the pole, 0.38 km² of 6,400 km² lets a 14 day mission that survives 150 hours of darkness live through 9 in 10 landing days of a year. If the landing can be 250 m off, no spot does.</li>
-      </ol>
+    <section class="why" id="why" aria-labelledby="whyTitle">
+      <div class="whySky">
+        <div class="whyInner">
+          <!-- Every number here comes from validation/explainer_facts.mjs (result_explainer_facts.json). -->
+          <p class="eyebrow">The problem</p>
+          <h2 class="sectionTitle" id="whyTitle">Why landing near the south pole is hard</h2>
+          <p class="sectionLead">On Earth the Sun rises and sets every day. Near the Moon's south pole it does not. Six facts, each measured with this page:</p>
+        </div>
+      </div>
+      <svg class="lunarHorizon" viewBox="0 0 1440 150" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="groundFade" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#9eacbf"/>
+            <stop offset="0.45" stop-color="#d3dbe6"/>
+            <stop offset="1" stop-color="#f4f7fb"/>
+          </linearGradient>
+          <linearGradient id="horizonRim" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#fff3d6" stop-opacity="0.25"/>
+            <stop offset="0.8" stop-color="#fff3d6" stop-opacity="0.95"/>
+            <stop offset="1" stop-color="#fff3d6" stop-opacity="0.45"/>
+          </linearGradient>
+        </defs>
+        <rect width="1440" height="150" fill="#0b1322"/>
+        <path fill="url(#groundFade)" d="M0 74 C 110 58 210 92 330 76 S 520 36 660 58 S 860 94 1000 68 S 1190 26 1300 48 S 1410 72 1440 64 L 1440 150 L 0 150 Z"/>
+        <path fill="none" stroke="url(#horizonRim)" stroke-width="2" vector-effect="non-scaling-stroke" d="M0 74 C 110 58 210 92 330 76 S 520 36 660 58 S 860 94 1000 68 S 1190 26 1300 48 S 1410 72 1440 64"/>
+      </svg>
+      <div class="whyInner whyGround">
+        <ol class="facts">
+          <li><span class="num">1.6°</span><strong>The Sun stays low.</strong> At the pole it never climbs more than 1.6° above the level line; at the Apollo 11 site it gets almost overhead. A 50 m hill then throws a shadow nearly 2 km long.</li>
+          <li><span class="num">29.5 days</span><strong>The Sun goes round, not up and down.</strong> It circles the horizon once every 29.5 Earth days, so a ridge in one direction can hide it for days.</li>
+          <li class="earth"><span class="num">−7° to +6°</span><strong>The Earth bobs up and down.</strong> Seen from Shackleton's rim it moves between 7° below and 6° above the level line each month, so a direct link comes and goes.</li>
+          <li><span class="num">100 m</span><strong>A hundred metres can change everything.</strong> A 14 day mission landing on Shackleton's rim on 10 December 2026 sees no darkness at all; at one of six spots 100 m away it faces more than 7 days of it.</li>
+          <li><span class="num">1 day early</span><strong>So can a few days.</strong> On Mons Mouton, where IM-2 Athena landed, the same mission still works if it lands up to 12 days late, but only 1 day early.</li>
+          <li><span class="num">0.38 km²</span><strong>Few places forgive both.</strong> In the 80 km by 80 km square around the pole, 0.38 km² of 6,400 km² lets a 14 day mission that survives 150 hours of darkness live through 9 in 10 landing days of a year. If the landing can be 250 m off, no spot does.</li>
+        </ol>
+      </div>
     </section>
-    </div>
 
     <section class="section" id="tool" aria-labelledby="toolTitle">
       <p class="eyebrow">The tool</p>
@@ -177,6 +198,7 @@
 
         <div class="toolMain">
         <div class="mapAndResults">
+          <article class="card" id="marginCard"><h2>Margin</h2><p class="state"></p><p class="detail"></p><p class="next"></p><p class="budget"></p></article>
         <section class="panel" id="pickerPanel" aria-label="Map" hidden>
           <div class="panelHead">
             <h2>The forgiveness map</h2>
@@ -186,6 +208,10 @@
               <button type="button" class="mapZoom" data-view="cap">80° S to the pole</button>
             </div>
           </div>
+          <div class="pickerBody">
+            <canvas id="map" role="img" aria-label="Map of the south polar region. To choose a point without a mouse, pick Custom coordinates in the landing site list."></canvas>
+            <div class="pickerSide">
+              <p id="mapHover" class="mapHover"></p>
           <div class="row fgControls" id="fgControls" hidden>
             <label class="inline" for="mapLayer">Colour the map by</label>
             <select id="mapLayer" class="auto">
@@ -212,10 +238,6 @@
             </select>
           </div>
           <div class="fgLegend" id="fgLegend" hidden><span>no landing day</span><i></i><span>every landing day</span></div>
-          <div class="pickerBody">
-            <canvas id="map" role="img" aria-label="Map of the south polar region. To choose a point without a mouse, pick Custom coordinates in the landing site list."></canvas>
-            <div class="pickerSide">
-              <p id="mapHover" class="mapHover"></p>
               <p class="hint">Click anywhere on the map. The page reads NASA LOLA terrain around that point and works out its real horizon, so two points a few hundred metres apart can give very different answers.</p>
               <p class="hint">Blue dots are the listed sites. The white mark is the landing point on screen. The picture is shaded relief for orientation, not real lighting.</p>
               <p class="hint" id="fgNote" hidden></p>
@@ -244,14 +266,7 @@
           </div>
         </section>
 
-        <section class="cards" aria-label="Results">
-          <article class="card" id="marginCard"><h2>Margin</h2><p class="state"></p><p class="detail"></p><p class="next"></p><p class="budget"></p></article>
-          <article class="card" id="sunCard"><h2>Sun</h2><p class="state"></p><p class="detail"></p><p class="next"></p></article>
-          <article class="card" id="earthCard"><h2>Earth</h2><p class="state"></p><p class="detail"></p><p class="next"></p></article>
-          <article class="card" id="linkCard"><h2>Power and contact</h2><p class="state"></p><p class="detail"></p><p class="next"></p></article>
-        </section>
-        </div>
-
+        <div class="resultsCol">
         <section class="panel" aria-label="Sky">
           <div class="panelHead">
             <h2>The horizon, all the way round</h2>
@@ -260,6 +275,14 @@
           <canvas id="sky" role="img" aria-label="Horizon panorama"></canvas>
           <p class="hint" id="skyNote"></p>
         </section>
+        <section class="cards" aria-label="Right now">
+          <article class="card" id="sunCard"><h2>Sun</h2><p class="state"></p><p class="detail"></p><p class="next"></p></article>
+          <article class="card" id="earthCard"><h2>Earth</h2><p class="state"></p><p class="detail"></p><p class="next"></p></article>
+          <article class="card" id="linkCard"><h2>Power and contact</h2><p class="state"></p><p class="detail"></p><p class="next"></p></article>
+        </section>
+        </div>
+        </div>
+
 
         <section class="panel" aria-label="Timeline">
           <div class="panelHead">

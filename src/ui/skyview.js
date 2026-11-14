@@ -459,8 +459,15 @@ export function drawSky(canvas, m) {
   item(line(C.strong, false), `path, next ${Math.round(m.days)} days`);
   item(line(C.strong, true), 'dashed: hidden');
   if (stretch > 1.5) {
+    // On a narrow panorama the legend reaches the right edge: use the short form, or leave it out
+    // (the note under the picture says that up and across are drawn at different scales).
+    const factor = stretch < 10 ? stretch.toFixed(1) : Math.round(stretch);
     ctx.fillStyle = C.text;
     ctx.textAlign = 'right';
-    ctx.fillText(`heights stretched ×${stretch < 10 ? stretch.toFixed(1) : Math.round(stretch)}`, W - padR, ly);
+    const room = W - padR - lx;
+    const long = `heights stretched ×${factor}`;
+    const short = `heights ×${factor}`;
+    if (ctx.measureText(long).width <= room) ctx.fillText(long, W - padR, ly);
+    else if (ctx.measureText(short).width <= room) ctx.fillText(short, W - padR, ly);
   }
 }
