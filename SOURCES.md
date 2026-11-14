@@ -23,6 +23,9 @@ it is used for. Addresses were read during the hackathon, on 14 November 2026.
 | LROC image releases 1314, 1358, 1374 and 1302 (NASA/GSFC/Arizona State University) | Coordinates of Chandrayaan-3, SLIM and Chang'e 6, and of the HAKUTO-R Mission 1 impact site; SLIM's touchdown time; the time contact with HAKUTO-R was lost. | https://www.lroc.asu.edu/images/1314 , https://www.lroc.asu.edu/images/1358 , https://lroc.im-ldi.com/images/1374 , https://www.lroc.asu.edu/images/1302 |
 | NASA CLPS press kit, February 2025 | Landing sites of upcoming CLPS flights: Reiner Gamma for IM-3, Mons Mouton for Griffin Mission 1. | https://nasa.gov/wp-content/uploads/2025/02/np-2025-02-005-jsc-clps-intuitive-machines-press-kit-508-2-25-25.pdf |
 | NASA mission blog, 6 March 2025, and NASA's Odysseus image release | Touchdown times of IM-2 Athena and IM-1 Odysseus. | https://www.nasa.gov/blogs/missions/2025/03/06/intuitive-machines-mission-lands-near-south-pole-carrying-nasa-science/ |
+| NASA event page, Astrobotic Griffin-1 | Where that mission is going (Nobile crater), for the note on the Athena site. | https://www.nasa.gov/event/clps-flight-astrobotics-griffin-mission-one/ |
+| JAXA press release, 25 January 2024 | SLIM's solar cells facing west, for the note on the SLIM site. | https://global.jaxa.jp/press/2024/01/20240125-1_e.html |
+| George et al., Artemis III Site Selection Update, NASA NTRS 20250011660 | The criterion the forgiveness map shows: regions with reduced sensitivity to timing uncertainties are favoured. | https://ntrs.nasa.gov/citations/20250011660 |
 | USGS Gazetteer of Planetary Nomenclature (IAU names) | Centre of Reiner Gamma. | https://planetarynames.wr.usgs.gov/Feature/4987 |
 | SLDEM2015, the merged LOLA and SELENE (Kaguya) Terrain Camera elevation model, 512 and 128 pixels per degree, NASA PDS Geosciences Node data at MIT | Terrain horizons of the listed sites between 60 S and 60 N. Read over HTTP range requests, only around each site (about 15 MB per site). Kaguya is a JAXA mission. | https://pgda.gsfc.nasa.gov/products/54 and http://imbrium.mit.edu/DATA/SLDEM2015/ |
 | LOLA 60 m south pole elevation model `LDEM_60S_60MPP_ADJ.TIF`, NASA Goddard PGDA | Ground within 25 km of Chandrayaan-3. | https://pgda.gsfc.nasa.gov/products/90 |
@@ -41,6 +44,8 @@ it is used for. Addresses were read during the hackathon, on 14 November 2026.
 | Python 3.12, NumPy | PSF, BSD | data preparation and validation scripts |
 | SpiceyPy (Python wrapper of the SPICE Toolkit) | MIT | data preparation and validation scripts |
 | Rasterio (GDAL) | BSD, MIT | reading the elevation and illumination maps |
+| Numba | BSD | the forgiveness map computation |
+| Pillow | MIT-CMU (HPND) | the shaded relief pictures of the site picker |
 | Node.js | MIT | running the tests and building the validation table |
 
 The page itself uses no third party library.

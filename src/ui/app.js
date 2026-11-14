@@ -88,8 +88,13 @@ async function horizonFor(def) {
       const terrain = await getTerrain();
       const [x, y] = project(def.lat, def.lon);
       if (terrain && terrain.tiles.covers(x, y, (terrain.use.near_km + 1) * 1000)) {
-        const res = await terrainHorizon(terrain, def.lat, def.lon, state.heightM);
-        state.live.set(key, { res, err: terrain.manifest.horizon_error_vs_full_maps_deg });
+        try {
+          const res = await terrainHorizon(terrain, def.lat, def.lon, state.heightM);
+          state.live.set(key, { res, err: terrain.manifest.horizon_error_vs_full_maps_deg });
+        } catch (err) {
+          console.warn('terrain could not be read here', err);
+          state.live.set(key, null);
+        }
       } else {
         state.live.set(key, null);
       }
@@ -471,7 +476,7 @@ function renderValidation() {
   $('validationMade').textContent = `Numbers regenerated ${v.made.replace('T', ' ').replace('Z', ' UTC')}`;
   $('validationNote').innerHTML = `
     <p>* NASA's Apollo 16 summary says the launch window aimed at a Sun elevation of 11.9° and that the lander stayed in orbit six hours longer than planned. Our value is for the real touchdown time. Six hours of slip moved the Sun by almost 3°.</p>
-    <p>** Firefly's page gives the times as CST. Texas was on daylight time that day, and NASA's times for this eclipse only fit UTC−5, so we read 12 am as 05:00 UTC.</p>
+    <p>** Firefly's page gives the times as CST. Texas was on daylight time (UTC−5) on that date, so we read 12 am as 05:00 UTC; read that way, all four published times agree with ours within a minute.</p>
     <p>*** ${d.terrain ? `With the SLDEM2015 terrain horizon the gap shrank from ${(d.smoothHours - d.publishedHours).toFixed(1)} h to ${(d.oursHours - d.publishedHours).toFixed(1)} h. Firefly does not say how it counted daylight; counting until half of the Sun is gone gives ${d.oursHalfDiscHours} h.` : 'We have no terrain for this site.'}</p>`;
 
   const rg = v.ridges;
@@ -634,7 +639,13 @@ async function checkAround() {
         continue;
       }
       const p = unproject(x, y);
-      const hz = await terrainHorizon(terrain, p.lat, p.lon, state.heightM, 360);
+      let hz;
+      try {
+        hz = await terrainHorizon(terrain, p.lat, p.lon, state.heightM, 360);
+      } catch {
+        cells.push(null);
+        continue;
+      }
       if (run !== aroundRun) return; // a newer check has started
       const site = makeSite(p.lat, p.lon, hz.groundM, state.heightM);
       const horizon = new Horizon(hz.horizonDeg);

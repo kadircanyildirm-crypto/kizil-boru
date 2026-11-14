@@ -1,6 +1,6 @@
 {
  "region": "mons-mouton",
- "name": "Mons Mouton, where IM-2 Athena landed and Griffin Mission 1 is going",
+ "name": "Mons Mouton, where IM-2 Athena landed",
  "grid": {
   "n": 160,
   "step_m": 250.0,

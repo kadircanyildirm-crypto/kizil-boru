@@ -57,7 +57,7 @@ REGIONS = {
     "pole": {"cx": 0.0, "cy": 0.0, "half": 40000.0, "step": 250.0,
              "name": "Around the south pole"},
     "mons-mouton": {"lat": -84.7906, "lon": 29.1957, "half": 20000.0, "step": 250.0,
-                    "name": "Mons Mouton, where IM-2 Athena landed and Griffin Mission 1 is going"},
+                    "name": "Mons Mouton, where IM-2 Athena landed"},
 }
 
 
