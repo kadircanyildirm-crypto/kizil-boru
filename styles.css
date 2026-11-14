@@ -542,3 +542,69 @@ select { max-width: 100%; }
 /* The off-target check is a panel of its own under the panorama; the timeline runs the full width. */
 .aroundPanel h2 { margin-bottom: 4px; }
 .aroundPanel .row { margin-top: 8px; }
+
+/* Tool page: a large map and the answer beside it; the details wait in tabs below. */
+.toolPage { padding-top: 18px; }
+.toolTitle { margin-bottom: 12px; font-size: 22px; }
+.toolTop { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; align-items: start; scroll-margin-top: calc(var(--nav-h) + 12px); }
+.toolTop > * { min-width: 0; }
+.answerCol { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; min-width: 0; }
+.mapPanel .panelHead { margin-bottom: 12px; }
+.mapPanel #map { width: 100%; }
+.mapUnder { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-top: 10px; }
+.mapUnder .fgLegend { margin: 0; }
+.mapUnder .mapHover { margin: 0; min-height: 0; color: var(--muted); font-size: 13px; }
+.mapTip { margin-top: 6px; }
+.mapOptions { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
+.mapOptions summary { cursor: pointer; list-style: none; color: var(--muted); font-size: 13px; font-weight: 600; }
+.mapOptions summary::-webkit-details-marker { display: none; }
+.mapOptions summary::before { content: "+"; display: inline-block; width: 1.1em; color: var(--sun); font-weight: 700; }
+.mapOptions[open] summary::before { content: "\2212"; }
+.mapOptions .fgControls { margin: 10px 0 6px; }
+.answerCol .controls { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+.answerCol .controls .field.wide { grid-column: 1 / -1; }
+.answerCol #sky { height: 250px; }
+.answerCol .states { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.answerCol .states .card { padding: 12px 14px; }
+.answerCol .states .card .detail { display: none; }
+.answerCol .states .card .state { min-height: 0; font-size: 17px; }
+.answerCol .states .card .next { min-height: 0; font-size: 13px; }
+@media (min-width: 1100px) {
+  .toolTop { grid-template-columns: minmax(460px, 600px) minmax(0, 1fr); }
+}
+@media (max-width: 700px) {
+  .answerCol .states { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Tabs */
+.toolTabs { display: flex; flex-wrap: wrap; gap: 4px; margin: 28px 0 14px; border-bottom: 1px solid var(--line); }
+.toolTabs [role="tab"] { padding: 10px 14px; border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: none; color: var(--muted); font-weight: 600; }
+.toolTabs [role="tab"]:hover { background: none; color: var(--text); }
+.toolTabs [role="tab"][aria-selected="true"] { border-bottom-color: var(--sun); color: var(--text); }
+.tabPanel.isCollapsed { height: 0; overflow: hidden; visibility: hidden; }
+.aroundFallback { margin: 0; }
+#around:not([hidden]) + .aroundFallback { display: none; }
+.answerCol .states .card { min-height: 128px; }
+
+/* Map and panorama side by side: the settings run across the top, the answer and the horizon
+   panorama stand beside the map, and the Sun, Earth and link states open with the day by day tab. */
+.settingsBar { margin-bottom: 16px; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+.settingsBar .field.wide:first-child { grid-column: span 2; }
+.settingsBar .field:has(.slips) { grid-column: span 2; }
+.settingsBar .advanced { grid-column: 1 / -1; }
+.answerCol #sky { height: 340px; }
+.tabPanel .states { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: 14px; }
+@media (min-width: 1100px) {
+  .toolTop { grid-template-columns: minmax(420px, 520px) minmax(0, 1fr); }
+}
+@media (max-width: 760px) {
+  .settingsBar .field.wide:first-child, .settingsBar .field:has(.slips) { grid-column: 1 / -1; }
+  .tabPanel .states { grid-template-columns: minmax(0, 1fr); }
+}
+/* Settings bar: the Now button sits beside the date, so the bar stays low. */
+.settingsBar .field:has(#date) { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 6px; align-items: center; }
+.settingsBar .field:has(#date) label { grid-column: 1 / -1; }
+.settingsBar .field:has(#date) .row { margin: 0; flex-wrap: nowrap; }
+.settingsBar .advanced { padding-top: 8px; }
+.settingsBar .field:has(#date) { grid-column: span 2; }
+@media (max-width: 760px) { .settingsBar .field:has(#date) { grid-column: 1 / -1; } }

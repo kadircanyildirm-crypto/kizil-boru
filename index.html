@@ -103,18 +103,10 @@
     </div>
 
     <div class="page dusk" data-page="tool">
-      <section class="section" id="tool" aria-labelledby="toolTitle">
-        <p class="eyebrow">The tool</p>
-        <h2 class="sectionTitle" id="toolTitle">Try a landing</h2>
-        <ol class="steps">
-            <li><b>1</b><strong>Pick a place</strong></li>
-            <li><b>2</b><strong>Pick a date</strong></li>
-            <li><b>3</b><strong>Read the margin</strong></li>
-          </ol>
+      <section class="section toolPage" id="tool" aria-labelledby="toolTitle">
+        <h2 class="sectionTitle toolTitle" id="toolTitle">Try a landing</h2>
 
-        <div class="toolGrid">
-          <aside class="toolSide" aria-label="Scenario settings">
-          <section class="panel controls" aria-label="Scenario">
+        <section class="panel controls settingsBar" aria-label="Scenario">
             <div class="field wide">
               <label for="site">Landing site</label>
               <select id="site"></select>
@@ -193,28 +185,24 @@
             </div>
           </details>
           </section>
-          </aside>
 
-          <div class="toolMain">
-          <section class="cards summary" aria-label="Results">
-            <article class="card" id="marginCard"><h2>Margin</h2><p class="state"></p><p class="detail"></p><p class="next"></p><p class="budget"></p></article>
-          </section>
-
-          <div class="mapAndResults" id="mapArea">
-          <section class="panel" id="pickerPanel" aria-label="Map" hidden>
-            <div class="panelHead">
+        <div class="toolTop" id="mapArea">
+          <section class="panel mapPanel" id="pickerPanel" aria-label="Map" hidden>
+<div class="panelHead">
               <h2>The forgiveness map</h2>
               <div class="row">
-                <button type="button" class="mapZoom on" data-view="pole">Pole</button>
+                <button type="button" class="mapZoom on" data-view="near" title="The 80 km square of the forgiveness map">Pole</button>
+              <button type="button" class="mapZoom" data-view="pole" title="182 km around the pole">Wider</button>
                 <button type="button" class="mapZoom" data-view="mouton">Mons Mouton</button>
                 <button type="button" class="mapZoom" data-view="cap" title="From 80° S to the pole">Polar cap</button>
               </div>
             </div>
-            <div class="pickerBody">
-              <canvas id="map" role="img" aria-label="Map of the south polar region. To choose a point without a mouse, pick Custom coordinates in the landing site list."></canvas>
-              <div class="pickerSide">
-                <p id="mapHover" class="mapHover"></p>
-            <div class="row fgControls" id="fgControls" hidden>
+<canvas id="map" role="img" aria-label="Map of the south polar region. To choose a point without a mouse, pick Custom coordinates in the landing site list."></canvas>
+<div class="mapUnder"><div class="fgLegend" id="fgLegend" hidden><span>no landing day</span><i></i><span>every landing day</span></div><p id="mapHover" class="mapHover"></p></div>
+<p class="hint mapTip">Click anywhere on the map to land there.</p>
+<details class="mapOptions">
+<summary>Map colours</summary>
+<div class="row fgControls" id="fgControls" hidden>
               <label class="inline" for="mapLayer">Colour the map by</label>
               <select id="mapLayer" class="auto">
                 <option value="forgive" selected>how forgiving each spot is</option>
@@ -234,20 +222,21 @@
               </select>
               <label class="inline" for="fgAccuracy">landing anywhere within</label>
               <select id="fgAccuracy" class="auto">
-                <option value="0">the exact spot</option>
-                <option value="1" selected>250 m</option>
+                <option value="0" selected>the exact spot</option>
+                <option value="1">250 m</option>
                 <option value="2">500 m</option>
               </select>
             </div>
-            <div class="fgLegend" id="fgLegend" hidden><span>no landing day</span><i></i><span>every landing day</span></div>
-                <p class="hint">Click anywhere to land there: the page works out the real horizon of that spot from NASA LOLA terrain. Blue dots are listed sites; the grey relief is for orientation, not lighting.</p>
-                <p class="hint" id="fgNote" hidden></p>
-              </div>
-            </div>
-          </section>
+<p class="hint">Click anywhere to land there: the page works out the real horizon of that spot from NASA LOLA terrain. Blue dots are listed sites; the grey relief is for orientation, not lighting.</p>
+<p class="hint" id="fgNote" hidden></p>
+</details>
+</section>
 
-          <div class="resultsCol">
-          <section class="panel" aria-label="Sky">
+          <div class="answerCol">
+            
+            <article class="card" id="marginCard"><h2>Margin</h2><p class="state"></p><p class="detail"></p><p class="next"></p><p class="budget"></p></article>
+            
+            <section class="panel" aria-label="Sky">
             <div class="panelHead">
               <h2>The horizon, all the way round</h2>
               <div class="row skyControls">
@@ -258,37 +247,21 @@
             <canvas id="sky" role="img" aria-label="Horizon panorama"></canvas>
             <p class="hint" id="skyNote"></p>
           </section>
-          <section class="cards states" aria-label="Right now">
+            
+          </div>
+        </div>
+
+        <div class="toolTabs" role="tablist" aria-label="More about this landing">
+          <button type="button" role="tab" data-tab="timeline">Day by day</button>
+          <button type="button" role="tab" data-tab="slip">If the date slips</button>
+          <button type="button" role="tab" data-tab="offtarget">Off target</button>
+          <button type="button" role="tab" data-tab="compare">Compare</button>
+        </div>
+        <div class="tabPanel" data-tabpanel="timeline" role="tabpanel"><section class="cards states" aria-label="Right now">
             <article class="card" id="sunCard"><h2>Sun</h2><p class="state"></p><p class="detail"></p><p class="next"></p></article>
             <article class="card" id="earthCard"><h2>Earth</h2><p class="state"></p><p class="detail"></p><p class="next"></p></article>
             <article class="card" id="linkCard"><h2>Power and contact</h2><p class="state"></p><p class="detail"></p><p class="next"></p></article>
-          </section>
-                <div id="around" class="panel aroundPanel" hidden>
-                  <h2>What if the landing is a little off target?</h2>
-                  <div class="row">
-                    <label class="inline" for="aroundRadius">Check landing spots up to</label>
-                    <select id="aroundRadius" class="auto">
-                      <option value="100">100 m</option>
-                      <option value="250" selected>250 m</option>
-                      <option value="500">500 m</option>
-                      <option value="1000">1 km</option>
-                    </select>
-                    <span class="hint">away</span>
-                    <button type="button" id="aroundBtn">Check</button>
-                  </div>
-                  <div class="aroundBody" id="aroundBody" hidden>
-                    <canvas id="aroundCanvas"></canvas>
-                    <div>
-                      <p id="aroundText" class="aroundText"></p>
-                      <p class="hint">Each square is a landing spot, laid out like the map: colour and first number are the share of the mission in sunlight, the second the longest darkness. Click one to land there. Terrain pixels are 20 m near the pole, so boulders are not included.</p>
-                    </div>
-                  </div>
-                </div>
-          
-          </div>
-          </div>
-
-          <section class="panel" aria-label="Timeline">
+          </section><section class="panel" aria-label="Timeline">
             <div class="panelHead">
               <h2>The mission, day by day</h2>
               <div class="row">
@@ -303,11 +276,8 @@
               <a href="#" id="exportWindows">windows</a>
               <a href="#" id="exportHorizon">horizon profile</a>
             </p>
-          </section>
-
-          
-
-          <section class="panel" aria-label="Date slip">
+          </section></div>
+        <div class="tabPanel" data-tabpanel="slip" role="tabpanel"><section class="panel" aria-label="Date slip">
             <div class="panelHead">
               <h2>What if the landing slips?</h2>
               <div class="row">
@@ -334,9 +304,32 @@
               <button type="button" id="bestBtn">Find the best landing days in the next 12 months</button>
             </div>
             <div id="bestDays" class="bestDays"></div>
-          </section>
-
-          <section class="panel" aria-label="Comparison">
+          </section></div>
+        <div class="tabPanel" data-tabpanel="offtarget" role="tabpanel">
+          <div id="around" class="panel aroundPanel" hidden>
+                  <h2>What if the landing is a little off target?</h2>
+                  <div class="row">
+                    <label class="inline" for="aroundRadius">Check landing spots up to</label>
+                    <select id="aroundRadius" class="auto">
+                      <option value="100">100 m</option>
+                      <option value="250" selected>250 m</option>
+                      <option value="500">500 m</option>
+                      <option value="1000">1 km</option>
+                    </select>
+                    <span class="hint">away</span>
+                    <button type="button" id="aroundBtn">Check</button>
+                  </div>
+                  <div class="aroundBody" id="aroundBody" hidden>
+                    <canvas id="aroundCanvas"></canvas>
+                    <div>
+                      <p id="aroundText" class="aroundText"></p>
+                      <p class="hint">Each square is a landing spot, laid out like the map: colour and first number are the share of the mission in sunlight, the second the longest darkness. Click one to land there. Terrain pixels are 20 m near the pole, so boulders are not included.</p>
+                    </div>
+                  </div>
+                </div>
+          <p class="panel hint aroundFallback">The off-target check needs terrain around the point, which this page has near the south pole. Pick a site there or click the map.</p>
+        </div>
+        <div class="tabPanel" data-tabpanel="compare" role="tabpanel"><section class="panel" aria-label="Comparison">
             <div class="panelHead">
               <h2>Compare scenarios</h2>
               <button type="button" id="addScenario">Add this scenario</button>
@@ -353,10 +346,9 @@
                 <tbody id="scenarios"></tbody>
               </table>
             </div>
-          </section>
-          </div>
-        </div>
+          </section></div>
       </section>
+
     </div>
 
     <div class="page dusk" data-page="proof">
@@ -482,6 +474,37 @@
       // carries it while that page is shown, so a reload or a link copied there comes back to the same page.
       // (The scenario after # is always written by the tool, so it cannot decide the page.)
       show(new URLSearchParams(location.search).get('view') || 'info');
+    })();
+    // Tabs under the tool: one detail at a time. Closed tabs stay laid out at zero height, so their
+    // charts keep their size, and inert keeps them out of reach of the keyboard.
+    (() => {
+      const tabs = [...document.querySelectorAll('[data-tab]')];
+      const panels = [...document.querySelectorAll('[data-tabpanel]')];
+      if (!tabs.length) return;
+      const select = (name, focus) => {
+        for (const t of tabs) {
+          const on = t.dataset.tab === name;
+          t.setAttribute('aria-selected', String(on));
+          t.tabIndex = on ? 0 : -1;
+          if (on && focus) t.focus();
+        }
+        for (const p of panels) {
+          const on = p.dataset.tabpanel === name;
+          p.classList.toggle('isCollapsed', !on);
+          p.inert = !on;
+        }
+        window.dispatchEvent(new Event('resize'));
+      };
+      tabs.forEach((t, i) => {
+        t.addEventListener('click', () => select(t.dataset.tab));
+        t.addEventListener('keydown', (e) => {
+          const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+          if (!step) return;
+          e.preventDefault();
+          select(tabs[(i + step + tabs.length) % tabs.length].dataset.tab, true);
+        });
+      });
+      select('timeline');
     })();
   </script>
   <script type="module" src="src/ui/app.js"></script>

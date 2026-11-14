@@ -69,8 +69,11 @@ export class MapView {
     this.canvas = canvas;
     this.views = { cap: manifest.relief, pole: manifest.relief_pole };
     if (manifest.relief_mouton) this.views.mouton = manifest.relief_mouton;
+    // A closer view on the 80 km square of the forgiveness map around the pole, cut from the pole picture.
+    const p = manifest.relief_pole;
+    this.views.near = { file: p.file, n: Math.round(84000 / p.pixel_m), pixel_m: p.pixel_m, x0: -42000, y0: 42000, from: 'pole' };
     this.images = {};
-    this.view = 'pole';
+    this.view = 'near';
     this.model = null;
     /** forgiveness regions: { meta, data } */
     this.regions = [];
@@ -95,7 +98,7 @@ export class MapView {
   /** The closest view that shows a point well inside its edges. */
   viewFor(lat, lon) {
     const [x, y] = project(lat, lon);
-    for (const name of ['mouton', 'pole', 'cap']) {
+    for (const name of ['mouton', 'near', 'pole', 'cap']) {
       const v = this.views[name];
       if (!v) continue;
       const span = v.n * v.pixel_m;
@@ -189,7 +192,17 @@ export class MapView {
     const img = this.images[this.view];
     if (img) {
       ctx.imageSmoothingQuality = 'high';
-      ctx.drawImage(img, 0, 0, W, H);
+      const v = this.views[this.view];
+      if (v.from) {
+        // Cut the view's square out of the larger picture it comes from.
+        const s = this.views[v.from];
+        const sx = (v.x0 - s.x0) / s.pixel_m;
+        const sy = (s.y0 - v.y0) / s.pixel_m;
+        const sw = (v.n * v.pixel_m) / s.pixel_m;
+        ctx.drawImage(img, sx, sy, sw, sw, 0, 0, W, H);
+      } else {
+        ctx.drawImage(img, 0, 0, W, H);
+      }
       ctx.fillStyle = 'rgba(6, 10, 22, 0.5)';
       ctx.fillRect(0, 0, W, H);
     }
@@ -220,7 +233,7 @@ export class MapView {
     const cx = b.x0 + b.span / 2;
     const cy = b.y0 - b.span / 2;
     const lonC = Math.atan2(cx, cy);
-    const lats = this.view === 'cap' ? [-82, -84, -86, -88] : this.view === 'pole' ? [-88.5, -89, -89.5] : [-84, -84.5, -85, -85.5, -86];
+    const lats = this.view === 'cap' ? [-82, -84, -86, -88] : this.view === 'pole' ? [-88.5, -89, -89.5] : this.view === 'near' ? [-89, -89.5] : [-84, -84.5, -85, -85.5, -86];
     for (const lat of lats) {
       const rho = 2 * R_M * Math.tan((((90 + lat) / 2) * Math.PI) / 180);
       ctx.strokeStyle = 'rgba(170, 200, 255, 0.4)';
