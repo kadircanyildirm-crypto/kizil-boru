@@ -301,31 +301,38 @@ td.best { color: var(--ok); font-weight: 650; }
   .brand { font-size: 14px; }
 }
 
-/* Below the hero the page meets a lunar horizon: black sky above, sunlit ground below, and the page stays in daylight after it. */
+/* Below the hero the sky turns from night to morning, like a sunrise: dark blue at the top,
+   then violet, rose, orange and gold, and the pale morning sky the rest of the page sits on. */
 body { background: #f4f7fb; }
-.why { scroll-margin-top: var(--nav-h); }
-.whyInner { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--pad); }
-.whySky { position: relative; padding: 56px 0 10px; background: linear-gradient(180deg, #06080d, #0b1322); }
-.whySky::before {
+.why {
+  position: relative;
+  padding: 56px 0 170px;
+  scroll-margin-top: var(--nav-h);
+  background:
+    radial-gradient(ellipse 48% 22% at 76% 86%, rgba(255, 232, 176, 0.6), transparent 70%),
+    linear-gradient(180deg, #06080d 0%, #0b1229 9%, #1a1f45 19%, #352c5e 29%, #5e3866 39%, #8f4a68 49%,
+      #c26a68 58%, #e3926a 66%, #f2bb7f 74%, #f7dcae 82%, #f3ecdf 89%, #eaf1f8 95%, #f4f7fb 100%);
+}
+.why::before {
   content: "";
   position: absolute;
   inset: 0;
   pointer-events: none;
-  opacity: 0.35;
+  opacity: 0.45;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 18%, transparent 40%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 18%, transparent 40%);
   background-image:
-    radial-gradient(1px 1px at 12% 30%, #fff, transparent),
-    radial-gradient(1px 1px at 33% 70%, #fff, transparent),
-    radial-gradient(1.5px 1.5px at 58% 20%, #fff, transparent),
-    radial-gradient(1px 1px at 71% 62%, #fff, transparent),
-    radial-gradient(1px 1px at 88% 35%, #fff, transparent);
+    radial-gradient(1px 1px at 12% 6%, #fff, transparent),
+    radial-gradient(1px 1px at 33% 14%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 58% 4%, #fff, transparent),
+    radial-gradient(1px 1px at 71% 12%, #fff, transparent),
+    radial-gradient(1px 1px at 88% 7%, #fff, transparent),
+    radial-gradient(1px 1px at 94% 20%, #fff, transparent);
 }
-.whySky .whyInner { position: relative; }
-.whySky .eyebrow { color: #ffd34d; }
-.whySky .sectionTitle { color: #eef2f8; }
-.whySky .sectionLead { color: #a9b6c9; }
-.lunarHorizon { display: block; width: 100%; height: 150px; margin-top: -1px; }
-.whyGround { position: relative; margin-top: -46px; }
-.whyGround .facts { margin-top: 0; }
+.whyInner { position: relative; max-width: var(--wrap); margin: 0 auto; padding: 0 var(--pad); }
+.why .eyebrow { color: #ffd34d; }
+.why .sectionTitle { color: #eef2f8; }
+.why .sectionLead { color: #b3bfd2; }
 .light {
   --bg: #f4f7fb;
   --panel: #ffffff;
@@ -373,8 +380,7 @@ body { background: #f4f7fb; }
   .mapAndResults:has(> #pickerPanel[hidden]) .resultsCol { position: static; }
 }
 @media (max-width: 700px) {
-  .lunarHorizon { height: 110px; }
-  .whyGround { margin-top: -30px; }
+  .why { padding-bottom: 120px; }
 }
 /* Beside the map: a tighter map header and smaller detail lines, so map, panorama and states fit one screen. */
 @container (min-width: 860px) {
