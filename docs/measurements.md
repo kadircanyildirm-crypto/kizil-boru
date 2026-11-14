@@ -120,6 +120,19 @@ paper. No map resolves those metres, which is why the page works at 2 m by
 default. With the 80 m map the page used before, a panel 2 m up on Shackleton's
 rim got 62% instead of 84%: the coarse map put the observer 5 m below the crest.
 
+## Terrain: what finer and wider maps changed
+
+| Check | Before | After |
+|---|---|---|
+| Blue Ghost, daylight from touchdown to sunset (Firefly: 346 h) | 348.3 h, smooth Moon | 347.1 h with SLDEM2015 terrain; 346.6 h counting until half of the Sun is gone |
+| Ground height read from the map, against LROC | not checked | Blue Ghost -3651.5 m (LROC -3650), SLIM -912.4 m (-912), Chang'e 6 -5256.2 m (-5256), Chandrayaan-3 529.3 m (532) |
+| Ridge horizons, NASA 20 m map against its 10 m map | not measured | 0.09 deg rms, 95% of directions within 0.24 deg |
+| Ridge results 2 m up, 20 m against 10 m map | not measured | sunlight changes by about 1 point, longest shadow by up to 19 hours |
+
+The page's default range ("horizon off by 0.1 deg") is the measured 20 m to
+10 m difference. The finer map does not bring us closer to the published
+ridge values, because that study used a 20 m map too.
+
 ## What we could not measure
 
 Whether people find it useful. That needs people. A short test with a
