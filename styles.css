@@ -443,3 +443,61 @@ body[data-page="tool"] .navCta { visibility: hidden; }
 /* Type: Space Grotesk for headings and the big numbers, Inter for everything else. */
 .brand, .sectionTitle, .panel h2, .facts .num, .card .state, .metric .v, .steps b { font-family: var(--font-display); }
 .sectionTitle { letter-spacing: -0.02em; }
+
+/* The tool and the checks: a dusk-blue control room. Dark glass panels, light text, the Sun and the
+   Earth as the only accents; the map and the charts belong to the same night. */
+.dusk {
+  color-scheme: dark;
+  --bg: #0e1a3a;
+  --panel: rgba(255, 255, 255, 0.045);
+  --panel-top: rgba(255, 255, 255, 0.08);
+  --field: #15244a;
+  --panel-edge: rgba(255, 255, 255, 0.1);
+  --line: rgba(255, 255, 255, 0.08);
+  --text: #eaf0fb;
+  --muted: #9fb0cc;
+  --sun: #ffd34d;
+  --sun-2: #ff9f43;
+  --earth: #64b0ff;
+  --gap: #ff6b6b;
+  --ok: #5ad08f;
+  color: var(--text);
+  background:
+    radial-gradient(1100px 520px at 10% -6%, rgba(122, 108, 255, 0.16), transparent 62%),
+    radial-gradient(900px 480px at 100% 0%, rgba(255, 168, 92, 0.09), transparent 60%),
+    linear-gradient(180deg, #101d42 0%, #0d1836 45%, #0a142d 100%);
+}
+.dusk .panel, .dusk .card, .dusk .steps li {
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 12px 32px rgba(2, 6, 20, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+.dusk select, .dusk input, .dusk button { background: var(--field); border-color: #2a3c6a; color: var(--text); }
+.dusk option { background: #15244a; color: #eaf0fb; }
+.dusk button:hover { background: #1c2e5c; border-color: #3f5797; }
+.dusk .metric { background: rgba(255, 255, 255, 0.04); border-color: rgba(255, 255, 255, 0.08); }
+.dusk .metric .r { border-top-color: var(--line); }
+.dusk th, .dusk td { border-bottom-color: var(--line); }
+.dusk code { background: rgba(255, 255, 255, 0.08); }
+.dusk #marginCard { border-color: rgba(255, 196, 92, 0.35); background: linear-gradient(120deg, rgba(255, 196, 92, 0.16), rgba(255, 255, 255, 0.04) 62%); }
+.dusk .section .eyebrow { color: var(--sun); }
+.dusk .steps { margin: 16px 0; }
+.dusk .steps li { align-items: center; padding: 10px 14px; border: 1px solid rgba(255, 255, 255, 0.09); background: rgba(255, 255, 255, 0.035); color: var(--text); }
+.dusk .steps b { background: rgba(255, 211, 77, 0.14); }
+.dusk .toolSide { scrollbar-color: rgba(255, 255, 255, 0.2) transparent; }
+.dusk a, .dusk .hint a, .dusk .exports a, .dusk #validationTable a, .dusk #validationNote a, .dusk .method a { color: #8cc4ff; }
+#tl, #slip, #aroundCanvas, td canvas { background: #0a1329; }
+
+/* Fine settings fold away under one line. */
+.advanced { padding-top: 10px; border-top: 1px solid var(--line); }
+.advanced summary { cursor: pointer; list-style: none; color: var(--muted); font-size: 13px; font-weight: 600; }
+.advanced summary::-webkit-details-marker { display: none; }
+.advanced summary::before { content: "+"; display: inline-block; width: 1.1em; color: var(--sun); font-weight: 700; }
+.advanced[open] summary::before { content: "\2212"; }
+.advanced .field { margin-top: 12px; }
+
+/* The page background and the footer follow the page shown. */
+body[data-page="tool"], body[data-page="proof"] { background: #0a142d; }
+body[data-page="tool"] .foot, body[data-page="proof"] .foot { color: #9fb0cc; border-top-color: rgba(255, 255, 255, 0.08); }
+body[data-page="tool"] .foot strong, body[data-page="proof"] .foot strong { color: #eaf0fb; }
+.metrics { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }

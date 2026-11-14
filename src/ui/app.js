@@ -436,27 +436,25 @@ function moonTrekUrl(lat, lon) {
 
 function renderSiteInfo() {
   const def = current.def;
-  const src = def.sourceUrl ? ` · coordinates: <a href="${def.sourceUrl}" target="_blank" rel="noopener">${def.source}</a>` : '';
+  const src = def.sourceUrl ? ` · <a href="${def.sourceUrl}" target="_blank" rel="noopener" title="Coordinates: ${def.source}">source</a>` : '';
   const l = ((def.lon + 540) % 360) - 180;
   const tools =
-    ` · see this place in <a href="${moonTrekUrl(def.lat, def.lon)}" target="_blank" rel="noopener">NASA Moon Trek</a>` +
-    ` or type <code>${def.lat.toFixed(4)}, ${l.toFixed(4)}</code> into <a href="https://quickmap.lroc.im-ldi.com/" target="_blank" rel="noopener">LROC QuickMap</a>`;
+    ` · <a href="${moonTrekUrl(def.lat, def.lon)}" target="_blank" rel="noopener">Moon Trek</a>` +
+    ` · <a href="https://quickmap.lroc.im-ldi.com/" target="_blank" rel="noopener" title="Type ${def.lat.toFixed(4)}, ${l.toFixed(4)} into the search box">QuickMap</a>`;
   const note = def.note ? `<br>${def.note}` : '';
   $('siteInfo').innerHTML = `${fmtLatLon(def.lat, def.lon)}${src}${tools}${note}`;
   $('landingBtn').hidden = !def.landed;
   $('customBox').hidden = state.siteId !== 'custom';
   const hz = current.hz;
   const seen = `Seen from ${hz.heightM} m above the ground`;
-  const scale = 'Up and across are drawn at different scales.';
+  const scale = 'Heights are stretched.';
   if (!hz.terrain) {
-    $('skyNote').textContent = `Horizon of a smooth Moon. ${seen}. Our terrain maps cover the south polar cap down to 80° S; elsewhere real hills can shift sunrise and sunset by hours. ${scale}`;
+    $('skyNote').textContent = `Smooth Moon here: our terrain maps cover only the south polar cap, so real hills may shift sunrise and sunset by hours. ${seen}.`;
   } else if (hz.live) {
-    const maps = hz.info.nearPixelM === 20
-      ? 'the 20 m map within 5 km of the point, the 80 m map to 12 km, thinned copies beyond'
-      : 'the 80 m map within 12 km of the point, thinned copies beyond';
-    $('skyNote').textContent = `Horizon from NASA LOLA terrain, read in your browser: ${maps}. Against horizons from the full maps this one is off by about ${hz.info.err.rms}° on average and ${hz.info.err.worst}° at worst. ${seen}, ground at ${Math.round(hz.groundM)} m. ${scale}`;
+    const maps = hz.info.nearPixelM === 20 ? '20 m map near the point' : '80 m map near the point';
+    $('skyNote').textContent = `NASA LOLA terrain, read in your browser (${maps}); about ${hz.info.err.rms}° from the full maps on average. ${seen}, ground at ${Math.round(hz.groundM)} m. ${scale}`;
   } else {
-    $('skyNote').textContent = `Horizon from terrain maps (${hz.info.dem.join('; ')}). ${seen}, ground at ${Math.round(hz.groundM)} m. Features smaller than the map pixels are not in it. ${scale}`;
+    $('skyNote').textContent = `Terrain: ${hz.info.dem.join(', ')}. ${seen}, ground at ${Math.round(hz.groundM)} m. ${scale}`;
   }
 }
 
@@ -728,7 +726,7 @@ function applyLayer() {
   const meta = state.forgiveness;
   if (meta) {
     $('fgNote').textContent = show
-      ? `Colour: on how many of the 365 landing days from ${meta.landing_days.split(' to ')[0]} to ${meta.landing_days.split(' to ')[1].split(',')[0]} a lander survives the mission, taking the worst spot within the chosen landing accuracy. NASA's Artemis site selection favours regions with robust illumination across mission windows and reduced sensitivity to timing uncertainties (George et al., NASA NTRS 20250011660). Worked out on a 250 m grid with NASA LOLA terrain, 2 m above the ground.`
+      ? `Colour: on how many of 365 landing days (${meta.landing_days.split(' to ')[0]} to ${meta.landing_days.split(' to ')[1].split(',')[0]}) the lander survives, at the worst spot within the chosen accuracy. 250 m grid, NASA LOLA terrain. NASA's site selection favours places robust to timing (George et al., NTRS 20250011660).`
       : '';
     if (show && mission === 0 && limit === 2) {
       $('fgNote').textContent = 'A 6 day mission lasts 144 hours, so no darkness inside it can reach 150 hours: every spot passes. Choose a longer mission or a tighter limit.';
@@ -790,7 +788,7 @@ async function renderMargins() {
   if (slip.works) {
     const more = slip.capped ? ' or more' : '';
     headline = `${dayWord(slip.earlier)} early, ${dayWord(slip.later)} late${more}`;
-    slipText = `A ${state.windowDays} day mission that survives ${what} still works if the landing moves up to ${dayWord(slip.earlier)} earlier or ${dayWord(slip.later)} later${more}.`;
+    slipText = `A ${state.windowDays} day mission that survives ${what} still works landing up to ${dayWord(slip.earlier)} earlier or ${dayWord(slip.later)} later${more}.`;
   } else {
     headline = 'Fails on this date';
     slipText = slip.nearestDay
@@ -800,9 +798,9 @@ async function renderMargins() {
   const budgetText = (landingValues) => {
     const b = uncertaintyBudget(slip, 7, landingValues, 250, current.range, sum, mode);
     const parts = b.parts.map((p) => `${p.label}: ${fmtDuration(p.hours)}`).join('; ');
-    if (!b.largest) return `None of these moves the longest gap by more than half an hour here. ${parts}.`;
+    if (!b.largest) return `No single risk moves the longest darkness by more than half an hour here (${parts}).`;
     const name = { date: 'the landing date', landing: 'where exactly it lands', map: 'the terrain map' }[b.largest];
-    return `What moves the longest gap most here: ${name}. ${parts}.`;
+    return `Biggest risk here: ${name} (${parts}).`;
   };
   const canLanding = state.hasTerrain && hz.terrain && def.lat < -80.5;
   set(headline, slipText, canLanding ? 'Checking landing error…' : 'Landing error: needs terrain around the point, available near the south pole.', budgetText(null));

@@ -102,15 +102,15 @@
       </div>
     </div>
 
-    <div class="page light skyBg" data-page="tool">
+    <div class="page dusk" data-page="tool">
       <section class="section" id="tool" aria-labelledby="toolTitle">
         <p class="eyebrow">The tool</p>
         <h2 class="sectionTitle" id="toolTitle">Try a landing</h2>
         <ol class="steps">
-          <li><b>1</b><span><strong>Pick a place.</strong> A listed site, a point on the map or your own coordinates.</span></li>
-          <li><b>2</b><span><strong>Pick a date.</strong> When the lander touches down and how long the mission lasts.</span></li>
-          <li><b>3</b><span><strong>Read the margin.</strong> How many days and metres the landing can miss by and still survive.</span></li>
-        </ol>
+            <li><b>1</b><strong>Pick a place</strong></li>
+            <li><b>2</b><strong>Pick a date</strong></li>
+            <li><b>3</b><strong>Read the margin</strong></li>
+          </ol>
 
         <div class="toolGrid">
           <aside class="toolSide" aria-label="Scenario settings">
@@ -157,8 +157,10 @@
                 <option value="365">1 year</option>
               </select>
             </div>
+            <details class="field wide advanced">
+            <summary>Advanced settings</summary>
             <div class="field">
-              <label for="earthMask">Earth counts as in view when its centre is</label>
+              <label for="earthMask">Earth in view when its centre is</label>
               <select id="earthMask">
                 <option value="0" selected>above the horizon</option>
                 <option value="1">1° above the horizon</option>
@@ -175,11 +177,11 @@
               </select>
             </div>
             <div class="field">
-              <label for="height">Panel and antenna height above ground, m</label>
+              <label for="height">Panel and antenna height, m</label>
               <input id="height" type="number" min="0" max="50" step="0.5" value="2">
             </div>
             <div class="field">
-              <label for="horizonErr">Show the range if the horizon is off by</label>
+              <label for="horizonErr">Range for a horizon error of</label>
               <select id="horizonErr">
                 <option value="0">nothing, no range</option>
                 <option value="0.05">0.05°</option>
@@ -189,6 +191,7 @@
                 <option value="1">1°</option>
               </select>
             </div>
+          </details>
           </section>
           </aside>
 
@@ -234,8 +237,7 @@
               </select>
             </div>
             <div class="fgLegend" id="fgLegend" hidden><span>no landing day</span><i></i><span>every landing day</span></div>
-                <p class="hint">Click anywhere on the map. The page reads NASA LOLA terrain around that point and works out its real horizon, so two points a few hundred metres apart can give very different answers.</p>
-                <p class="hint">Blue dots are the listed sites. The white mark is the landing point on screen. The picture is shaded relief for orientation, not real lighting.</p>
+                <p class="hint">Click anywhere to land there: the page works out the real horizon of that spot from NASA LOLA terrain. Blue dots are listed sites; the grey relief is for orientation, not lighting.</p>
                 <p class="hint" id="fgNote" hidden></p>
                 <div id="around" hidden>
                   <h3>What if the landing is a little off target?</h3>
@@ -254,7 +256,7 @@
                     <canvas id="aroundCanvas"></canvas>
                     <div>
                       <p id="aroundText" class="aroundText"></p>
-                      <p class="hint">Each square is a landing spot, laid out like the map. Colour and the first number: share of the mission with sunlight. Second number: longest darkness. The white frame is the target. Click a square to move the landing there. The terrain maps have 20 m pixels near the pole and 80 m pixels further out, so this shows how the answer changes across the ground, not the effect of boulders or small craters.</p>
+                      <p class="hint">Each square is a landing spot, laid out like the map: colour and first number are the share of the mission in sunlight, the second the longest darkness. Click one to land there. Terrain pixels are 20 m near the pole, so boulders are not included.</p>
                     </div>
                   </div>
                 </div>
@@ -285,7 +287,7 @@
               <h2>The mission, day by day</h2>
               <div class="row">
                 <button type="button" id="playBtn">Play</button>
-                <p class="hint">Click or drag on the bars to move through time.</p>
+                <p class="hint">Drag on the bars to move through time.</p>
               </div>
             </div>
             <canvas id="tl" role="img" tabindex="0" aria-label="Mission timeline"></canvas>
@@ -317,7 +319,7 @@
               <button type="button" class="preset" data-hours="150" data-mode="dark" title="Artemis Lunar Surface Data Book: about 150 continuous hours without sunlight in south pole winter. NASA NTRS 20230007818.">Artemis data book, 150 h</button>
               <button type="button" class="preset" data-hours="" data-mode="dark">Clear</button>
             </div>
-            <p class="hint">The same mission, landed on a different day: 30 days earlier to 90 days later. Click a day to move the landing there.</p>
+            <p class="hint">Each bar is the same mission landed on another day, from 30 days earlier to 90 days later. Click one to land then.</p>
             <canvas id="slip" role="img" aria-label="Longest darkness for each landing day; the text below gives the numbers"></canvas>
             <p class="hint" id="slipNote"></p>
             <div class="row">
@@ -331,7 +333,7 @@
               <h2>Compare scenarios</h2>
               <button type="button" id="addScenario">Add this scenario</button>
             </div>
-            <p class="hint" id="compareHint">Change the site or the date, then add again. Each row keeps its own numbers.</p>
+            <p class="hint" id="compareHint">Change the site or the date and add again to compare.</p>
             <div class="tableWrap">
               <table id="scenarioTable" hidden>
                 <thead>
@@ -349,7 +351,7 @@
       </section>
     </div>
 
-    <div class="page light skyBg" data-page="proof">
+    <div class="page dusk" data-page="proof">
       <section class="section" id="proof" aria-labelledby="proofTitle">
         <p class="eyebrow">The proof</p>
         <h2 class="sectionTitle" id="proofTitle">Checked against NASA numbers and a real mission</h2>
@@ -429,11 +431,11 @@
       const names = pages.map((p) => p.dataset.page);
       let current = 'info';
       let queued = false;
-      // The menu bar follows what is behind it: clear over the night sky, light frosted glass from the
-      // moment the light fact cards reach it, and on the pages that are all day sky.
+      // The menu bar follows what is behind it: clear over the night sky and the dusk of the tool and
+      // checks pages, light frosted glass once the light fact cards of the overview reach it.
       const updateBar = () => {
         queued = false;
-        const light = current !== 'info' || facts.getBoundingClientRect().top <= nav.offsetHeight;
+        const light = current === 'info' && facts.getBoundingClientRect().top <= nav.offsetHeight;
         nav.classList.toggle('onLight', light);
       };
       const queue = () => { if (!queued) { queued = true; requestAnimationFrame(updateBar); } };
