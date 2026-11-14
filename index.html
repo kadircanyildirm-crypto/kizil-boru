@@ -10,388 +10,401 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <a class="skip" href="#tool">Skip to the tool</a>
+  <a class="skip" href="?view=tool" data-go="tool">Skip to the tool</a>
 
-  <nav class="nav" aria-label="Page sections">
+  <nav class="nav" aria-label="Pages">
     <div class="navInner">
-      <a class="brand" href="#top"><span class="brandMark" aria-hidden="true"></span>Lunar Landing Site Navigator</a>
+      <a class="brand" href="?view=info" data-go="info" aria-label="Lunar Landing Site Navigator, overview"><span class="brandMark" aria-hidden="true"></span><span class="brandText">Lunar Landing Site Navigator</span></a>
       <div class="navLinks">
-        <a href="#why">Why it is hard</a>
-        <a href="#tool">The tool</a>
-        <a href="#proof">Checked against NASA</a>
-        <a href="#how">Method</a>
+        <a href="?view=info" data-go="info">Overview</a>
+        <a href="?view=tool" data-go="tool">The tool</a>
+        <a href="?view=proof" data-go="proof">Checked against NASA</a>
       </div>
-      <a class="btn primary small navCta" href="#tool">Open the tool</a>
+      <a class="btn primary small navCta" href="?view=tool" data-go="tool">Open the tool</a>
     </div>
   </nav>
 
-  <header class="hero" id="top">
-    <div class="heroInner">
-      <div class="heroText">
-      <ul class="badges" aria-label="Built on">
-        <li>JPL DE440 ephemeris</li>
-        <li>NASA LOLA terrain</li>
-        <li>Checked against NASA studies</li>
-      </ul>
-      <h1 id="appTitle">If the landing slips, will your lander <span class="accent">survive?</span></h1>
-      <p class="lead">Pick a place near the Moon's south pole and a landing date. See the Sun and the Earth over the real horizon, how long power and a direct link last, and how many days and metres the landing can miss by.</p>
-      <div class="ctas">
-        <a class="btn primary" href="#tool">Open the tool</a>
-        <a class="btn" href="#pickerPanel">See the forgiveness map</a>
-        <a class="btn" href="#proof">How we checked it</a>
-      </div>
-      </div>
-      <dl class="proofStats">
-        <div><dt>0.0002°</dt><dd>largest gap from JPL Horizons, in 6,430 directions of the Sun and the Earth</dd></div>
-        <div><dt>0.2 points</dt><dd>largest gap from a published study of the best lit ridges, at 3 of its 4 points</dd></div>
-        <div><dt>1 minute</dt><dd>largest gap from the eclipse times Firefly published for Blue Ghost Mission 1</dd></div>
-      </dl>
-    </div>
-    <svg class="ridge" viewBox="0 0 1440 140" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
-      <defs>
-        <radialGradient id="sunGlow">
-          <stop offset="0" stop-color="#ffd27a" stop-opacity="0.5"/>
-          <stop offset="1" stop-color="#ffb04f" stop-opacity="0"/>
-        </radialGradient>
-        <linearGradient id="rimLight" x1="0" y1="0" x2="1440" y2="0" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stop-color="#ffcf80" stop-opacity="0"/>
-          <stop offset="0.65" stop-color="#ffcf80" stop-opacity="0.12"/>
-          <stop offset="0.8" stop-color="#ffd690" stop-opacity="0.9"/>
-          <stop offset="0.93" stop-color="#ffcf80" stop-opacity="0.12"/>
-          <stop offset="1" stop-color="#ffcf80" stop-opacity="0"/>
-        </linearGradient>
-      </defs>
-      <circle cx="1150" cy="66" r="130" fill="url(#sunGlow)"/>
-      <circle cx="1150" cy="66" r="14" fill="#ffe7a8"/>
-      <path fill="#06080d" d="M0 140 L0 98 L70 92 L130 100 L200 86 L260 94 L330 80 L390 88 L460 74 L530 84 L600 80 L660 92 L730 78 L790 84 L835 70 L870 66 L905 72 L950 52 L990 60 L1040 56 L1090 74 L1160 68 L1230 82 L1300 74 L1370 88 L1440 82 L1440 140 Z"/>
-      <path fill="none" stroke="url(#rimLight)" stroke-width="1.5" d="M0 98 L70 92 L130 100 L200 86 L260 94 L330 80 L390 88 L460 74 L530 84 L600 80 L660 92 L730 78 L790 84 L835 70 L870 66 L905 72 L950 52 L990 60 L1040 56 L1090 74 L1160 68 L1230 82 L1300 74 L1370 88 L1440 82"/>
-    </svg>
-  </header>
-
-  <main class="light">
-    <section class="why" id="why" aria-labelledby="whyTitle">
-      <div class="whyInner">
-        <!-- Every number here comes from validation/explainer_facts.mjs (result_explainer_facts.json). -->
-        <p class="eyebrow">The problem</p>
-        <h2 class="sectionTitle" id="whyTitle">Why landing near the south pole is hard</h2>
-        <p class="sectionLead">On Earth the Sun rises and sets every day. Near the Moon's south pole it does not. Six facts, each measured with this page:</p>
-        <ol class="facts">
-          <li><span class="num">1.6°</span><strong>The Sun stays low.</strong> At the pole it never climbs more than 1.6° above the level line; at the Apollo 11 site it gets almost overhead. A 50 m hill then throws a shadow nearly 2 km long.</li>
-          <li><span class="num">29.5 days</span><strong>The Sun goes round, not up and down.</strong> It circles the horizon once every 29.5 Earth days, so a ridge in one direction can hide it for days.</li>
-          <li class="earth"><span class="num">−7° to +6°</span><strong>The Earth bobs up and down.</strong> Seen from Shackleton's rim it moves between 7° below and 6° above the level line each month, so a direct link comes and goes.</li>
-          <li><span class="num">100 m</span><strong>A hundred metres can change everything.</strong> A 14 day mission landing on Shackleton's rim on 10 December 2026 sees no darkness at all; at one of six spots 100 m away it faces more than 7 days of it.</li>
-          <li><span class="num">1 day early</span><strong>So can a few days.</strong> On Mons Mouton, where IM-2 Athena landed, the same mission still works if it lands up to 12 days late, but only 1 day early.</li>
-          <li><span class="num">0.38 km²</span><strong>Few places forgive both.</strong> In the 80 km by 80 km square around the pole, 0.38 km² of 6,400 km² lets a 14 day mission that survives 150 hours of darkness live through 9 in 10 landing days of a year. If the landing can be 250 m off, no spot does.</li>
-        </ol>
-      </div>
-    </section>
-
-    <section class="section" id="tool" aria-labelledby="toolTitle">
-      <p class="eyebrow">The tool</p>
-      <h2 class="sectionTitle" id="toolTitle">Try a landing</h2>
-      <ol class="steps">
-        <li><b>1</b><span><strong>Pick a place.</strong> A listed site, a point on the map or your own coordinates.</span></li>
-        <li><b>2</b><span><strong>Pick a date.</strong> When the lander touches down and how long the mission lasts.</span></li>
-        <li><b>3</b><span><strong>Read the margin.</strong> How many days and metres the landing can miss by and still survive.</span></li>
-      </ol>
-
-      <div class="toolGrid">
-        <aside class="toolSide" aria-label="Scenario settings">
-        <section class="panel controls" aria-label="Scenario">
-          <div class="field wide">
-            <label for="site">Landing site</label>
-            <select id="site"></select>
-            <p class="hint" id="siteInfo"></p>
+  <main>
+    <div class="page" data-page="info">
+      <header class="hero" id="top">
+        <div class="heroInner">
+          <div class="heroText">
+          <ul class="badges" aria-label="Built on">
+            <li>JPL DE440 ephemeris</li>
+            <li>NASA LOLA terrain</li>
+            <li>Checked against NASA studies</li>
+          </ul>
+          <h1 id="appTitle">If the landing slips, will your lander <span class="accent">survive?</span></h1>
+          <p class="lead">Pick a place near the Moon's south pole and a landing date. See the Sun and the Earth over the real horizon, how long power and a direct link last, and how many days and metres the landing can miss by.</p>
+          <div class="ctas">
+            <a class="btn primary" href="?view=tool" data-go="tool">Open the tool</a>
+            <a class="btn" href="?view=tool" data-go="tool" data-target="mapArea">See the forgiveness map</a>
+            <a class="btn" href="?view=proof" data-go="proof">How we checked it</a>
           </div>
-          <div class="field" id="customBox" hidden>
-            <label for="lat">Latitude, north positive</label>
-            <input id="lat" type="number" min="-90" max="90" step="0.0001" value="-89.5">
-            <label for="lon">Longitude, east positive</label>
-            <input id="lon" type="number" min="-360" max="360" step="0.0001" value="0">
           </div>
-          <div class="field">
-            <label for="date">Landing date and time, UTC</label>
-            <input id="date" type="datetime-local">
-            <div class="row">
-              <button type="button" id="nowBtn">Now</button>
-              <button type="button" id="landingBtn" hidden>Real touchdown</button>
-            </div>
-          </div>
-          <div class="field">
-            <label>What if the date slips?</label>
-            <div class="row slips">
-              <button type="button" class="slip" data-hours="-168">−7 d</button>
-              <button type="button" class="slip" data-hours="-24">−1 d</button>
-              <button type="button" class="slip" data-hours="-6">−6 h</button>
-              <button type="button" class="slip" data-hours="6">+6 h</button>
-              <button type="button" class="slip" data-hours="24">+1 d</button>
-              <button type="button" class="slip" data-hours="168">+7 d</button>
-            </div>
-          </div>
-          <div class="field">
-            <label for="window">Mission length</label>
-            <select id="window">
-              <option value="6">6 days</option>
-              <option value="10">10 days</option>
-              <option value="14">14 days</option>
-              <option value="30" selected>30 days</option>
-              <option value="60">60 days</option>
-              <option value="180">180 days</option>
-              <option value="365">1 year</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="earthMask">Earth counts as in view when its centre is</label>
-            <select id="earthMask">
-              <option value="0" selected>above the horizon</option>
-              <option value="1">1° above the horizon</option>
-              <option value="2">2° above the horizon</option>
-              <option value="5">5° above the horizon</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="sunRule">Sun counts as up when</label>
-            <select id="sunRule">
-              <option value="0" selected>any part of the disc shows</option>
-              <option value="0.5">half of the disc shows</option>
-              <option value="0.999">the whole disc shows</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="height">Panel and antenna height above ground, m</label>
-            <input id="height" type="number" min="0" max="50" step="0.5" value="2">
-          </div>
-          <div class="field">
-            <label for="horizonErr">Show the range if the horizon is off by</label>
-            <select id="horizonErr">
-              <option value="0">nothing, no range</option>
-              <option value="0.05">0.05°</option>
-              <option value="0.1" selected>0.1°, typical map difference</option>
-              <option value="0.25">0.25°, 95% of map differences</option>
-              <option value="0.5">0.5°</option>
-              <option value="1">1°</option>
-            </select>
+          <dl class="proofStats">
+            <div><dt>0.0002°</dt><dd>largest gap from JPL Horizons, in 6,430 directions of the Sun and the Earth</dd></div>
+            <div><dt>0.2 points</dt><dd>largest gap from a published study of the best lit ridges, at 3 of its 4 points</dd></div>
+            <div><dt>1 minute</dt><dd>largest gap from the eclipse times Firefly published for Blue Ghost Mission 1</dd></div>
+          </dl>
+        </div>
+        <svg class="ridge" viewBox="0 0 1440 140" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+          <defs>
+            <radialGradient id="sunGlow">
+              <stop offset="0" stop-color="#ffd27a" stop-opacity="0.5"/>
+              <stop offset="1" stop-color="#ffb04f" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="rimLight" x1="0" y1="0" x2="1440" y2="0" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#ffcf80" stop-opacity="0"/>
+              <stop offset="0.65" stop-color="#ffcf80" stop-opacity="0.12"/>
+              <stop offset="0.8" stop-color="#ffd690" stop-opacity="0.9"/>
+              <stop offset="0.93" stop-color="#ffcf80" stop-opacity="0.12"/>
+              <stop offset="1" stop-color="#ffcf80" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <circle cx="1150" cy="66" r="130" fill="url(#sunGlow)"/>
+          <circle cx="1150" cy="66" r="14" fill="#ffe7a8"/>
+          <path fill="#06080d" d="M0 140 L0 98 L70 92 L130 100 L200 86 L260 94 L330 80 L390 88 L460 74 L530 84 L600 80 L660 92 L730 78 L790 84 L835 70 L870 66 L905 72 L950 52 L990 60 L1040 56 L1090 74 L1160 68 L1230 82 L1300 74 L1370 88 L1440 82 L1440 140 Z"/>
+          <path fill="none" stroke="url(#rimLight)" stroke-width="1.5" d="M0 98 L70 92 L130 100 L200 86 L260 94 L330 80 L390 88 L460 74 L530 84 L600 80 L660 92 L730 78 L790 84 L835 70 L870 66 L905 72 L950 52 L990 60 L1040 56 L1090 74 L1160 68 L1230 82 L1300 74 L1370 88 L1440 82"/>
+        </svg>
+      </header>
+      <div class="light skyBg">
+        <section class="why" id="why" aria-labelledby="whyTitle">
+          <div class="whyInner">
+            <!-- Every number here comes from validation/explainer_facts.mjs (result_explainer_facts.json). -->
+            <p class="eyebrow">The problem</p>
+            <h2 class="sectionTitle" id="whyTitle">Why landing near the south pole is hard</h2>
+            <p class="sectionLead">On Earth the Sun rises and sets every day. Near the Moon's south pole it does not. Six facts, each measured with this page:</p>
+            <ol class="facts">
+              <li><span class="num">1.6°</span><strong>The Sun stays low.</strong> At the pole it never climbs more than 1.6° above the level line; at the Apollo 11 site it gets almost overhead. A 50 m hill then throws a shadow nearly 2 km long.</li>
+              <li><span class="num">29.5 days</span><strong>The Sun goes round, not up and down.</strong> It circles the horizon once every 29.5 Earth days, so a ridge in one direction can hide it for days.</li>
+              <li class="earth"><span class="num">−7° to +6°</span><strong>The Earth bobs up and down.</strong> Seen from Shackleton's rim it moves between 7° below and 6° above the level line each month, so a direct link comes and goes.</li>
+              <li><span class="num">100 m</span><strong>A hundred metres can change everything.</strong> A 14 day mission landing on Shackleton's rim on 10 December 2026 sees no darkness at all; at one of six spots 100 m away it faces more than 7 days of it.</li>
+              <li><span class="num">1 day early</span><strong>So can a few days.</strong> On Mons Mouton, where IM-2 Athena landed, the same mission still works if it lands up to 12 days late, but only 1 day early.</li>
+              <li><span class="num">0.38 km²</span><strong>Few places forgive both.</strong> In the 80 km by 80 km square around the pole, 0.38 km² of 6,400 km² lets a 14 day mission that survives 150 hours of darkness live through 9 in 10 landing days of a year. If the landing can be 250 m off, no spot does.</li>
+            </ol>
           </div>
         </section>
-        </aside>
+      <section class="section infoNext" aria-label="Next">
+        <h2 class="sectionTitle">See it for any place and date</h2>
+        <div class="ctas">
+          <a class="btn primary" href="?view=tool" data-go="tool">Open the tool</a>
+          <a class="btn" href="?view=proof" data-go="proof">How we checked it</a>
+        </div>
+      </section>
+      </div>
+    </div>
 
-        <div class="toolMain">
-        <div class="mapAndResults">
-          <article class="card" id="marginCard"><h2>Margin</h2><p class="state"></p><p class="detail"></p><p class="next"></p><p class="budget"></p></article>
-        <section class="panel" id="pickerPanel" aria-label="Map" hidden>
-          <div class="panelHead">
-            <h2>The forgiveness map</h2>
-            <div class="row">
-              <button type="button" class="mapZoom on" data-view="pole">Around the pole</button>
-              <button type="button" class="mapZoom" data-view="mouton">Mons Mouton</button>
-              <button type="button" class="mapZoom" data-view="cap">80° S to the pole</button>
+    <div class="page light skyBg" data-page="tool">
+      <section class="section" id="tool" aria-labelledby="toolTitle">
+        <p class="eyebrow">The tool</p>
+        <h2 class="sectionTitle" id="toolTitle">Try a landing</h2>
+        <ol class="steps">
+          <li><b>1</b><span><strong>Pick a place.</strong> A listed site, a point on the map or your own coordinates.</span></li>
+          <li><b>2</b><span><strong>Pick a date.</strong> When the lander touches down and how long the mission lasts.</span></li>
+          <li><b>3</b><span><strong>Read the margin.</strong> How many days and metres the landing can miss by and still survive.</span></li>
+        </ol>
+
+        <div class="toolGrid">
+          <aside class="toolSide" aria-label="Scenario settings">
+          <section class="panel controls" aria-label="Scenario">
+            <div class="field wide">
+              <label for="site">Landing site</label>
+              <select id="site"></select>
+              <p class="hint" id="siteInfo"></p>
             </div>
-          </div>
-          <div class="pickerBody">
-            <canvas id="map" role="img" aria-label="Map of the south polar region. To choose a point without a mouse, pick Custom coordinates in the landing site list."></canvas>
-            <div class="pickerSide">
-              <p id="mapHover" class="mapHover"></p>
-          <div class="row fgControls" id="fgControls" hidden>
-            <label class="inline" for="mapLayer">Colour the map by</label>
-            <select id="mapLayer" class="auto">
-              <option value="forgive" selected>how forgiving each spot is</option>
-              <option value="relief">terrain only</option>
-            </select>
-            <label class="inline" for="fgMission">mission</label>
-            <select id="fgMission" class="auto">
-              <option value="0">6 days</option>
-              <option value="1" selected>14 days</option>
-              <option value="2">30 days</option>
-            </select>
-            <label class="inline" for="fgLimit">the lander survives</label>
-            <select id="fgLimit" class="auto">
-              <option value="0">50 h dark with the Earth hidden (VIPER)</option>
-              <option value="1">85 h of darkness (Artemis data book)</option>
-              <option value="2" selected>150 h of darkness (Artemis data book)</option>
-            </select>
-            <label class="inline" for="fgAccuracy">landing anywhere within</label>
-            <select id="fgAccuracy" class="auto">
-              <option value="0">the exact spot</option>
-              <option value="1" selected>250 m</option>
-              <option value="2">500 m</option>
-            </select>
-          </div>
-          <div class="fgLegend" id="fgLegend" hidden><span>no landing day</span><i></i><span>every landing day</span></div>
-              <p class="hint">Click anywhere on the map. The page reads NASA LOLA terrain around that point and works out its real horizon, so two points a few hundred metres apart can give very different answers.</p>
-              <p class="hint">Blue dots are the listed sites. The white mark is the landing point on screen. The picture is shaded relief for orientation, not real lighting.</p>
-              <p class="hint" id="fgNote" hidden></p>
-              <div id="around" hidden>
-                <h3>What if the landing is a little off target?</h3>
-                <div class="row">
-                  <label class="inline" for="aroundRadius">Check landing spots up to</label>
-                  <select id="aroundRadius" class="auto">
-                    <option value="100">100 m</option>
-                    <option value="250" selected>250 m</option>
-                    <option value="500">500 m</option>
-                    <option value="1000">1 km</option>
-                  </select>
-                  <span class="hint">away</span>
-                  <button type="button" id="aroundBtn">Check</button>
-                </div>
-                <div class="aroundBody" id="aroundBody" hidden>
-                  <canvas id="aroundCanvas"></canvas>
-                  <div>
-                    <p id="aroundText" class="aroundText"></p>
-                    <p class="hint">Each square is a landing spot, laid out like the map. Colour and the first number: share of the mission with sunlight. Second number: longest darkness. The white frame is the target. Click a square to move the landing there. The terrain maps have 20 m pixels near the pole and 80 m pixels further out, so this shows how the answer changes across the ground, not the effect of boulders or small craters.</p>
+            <div class="field" id="customBox" hidden>
+              <label for="lat">Latitude, north positive</label>
+              <input id="lat" type="number" min="-90" max="90" step="0.0001" value="-89.5">
+              <label for="lon">Longitude, east positive</label>
+              <input id="lon" type="number" min="-360" max="360" step="0.0001" value="0">
+            </div>
+            <div class="field">
+              <label for="date">Landing date and time, UTC</label>
+              <input id="date" type="datetime-local">
+              <div class="row">
+                <button type="button" id="nowBtn">Now</button>
+                <button type="button" id="landingBtn" hidden>Real touchdown</button>
+              </div>
+            </div>
+            <div class="field">
+              <label>What if the date slips?</label>
+              <div class="row slips">
+                <button type="button" class="slip" data-hours="-168">−7 d</button>
+                <button type="button" class="slip" data-hours="-24">−1 d</button>
+                <button type="button" class="slip" data-hours="-6">−6 h</button>
+                <button type="button" class="slip" data-hours="6">+6 h</button>
+                <button type="button" class="slip" data-hours="24">+1 d</button>
+                <button type="button" class="slip" data-hours="168">+7 d</button>
+              </div>
+            </div>
+            <div class="field">
+              <label for="window">Mission length</label>
+              <select id="window">
+                <option value="6">6 days</option>
+                <option value="10">10 days</option>
+                <option value="14">14 days</option>
+                <option value="30" selected>30 days</option>
+                <option value="60">60 days</option>
+                <option value="180">180 days</option>
+                <option value="365">1 year</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="earthMask">Earth counts as in view when its centre is</label>
+              <select id="earthMask">
+                <option value="0" selected>above the horizon</option>
+                <option value="1">1° above the horizon</option>
+                <option value="2">2° above the horizon</option>
+                <option value="5">5° above the horizon</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="sunRule">Sun counts as up when</label>
+              <select id="sunRule">
+                <option value="0" selected>any part of the disc shows</option>
+                <option value="0.5">half of the disc shows</option>
+                <option value="0.999">the whole disc shows</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="height">Panel and antenna height above ground, m</label>
+              <input id="height" type="number" min="0" max="50" step="0.5" value="2">
+            </div>
+            <div class="field">
+              <label for="horizonErr">Show the range if the horizon is off by</label>
+              <select id="horizonErr">
+                <option value="0">nothing, no range</option>
+                <option value="0.05">0.05°</option>
+                <option value="0.1" selected>0.1°, typical map difference</option>
+                <option value="0.25">0.25°, 95% of map differences</option>
+                <option value="0.5">0.5°</option>
+                <option value="1">1°</option>
+              </select>
+            </div>
+          </section>
+          </aside>
+
+          <div class="toolMain">
+          <div class="mapAndResults" id="mapArea">
+            <article class="card" id="marginCard"><h2>Margin</h2><p class="state"></p><p class="detail"></p><p class="next"></p><p class="budget"></p></article>
+          <section class="panel" id="pickerPanel" aria-label="Map" hidden>
+            <div class="panelHead">
+              <h2>The forgiveness map</h2>
+              <div class="row">
+                <button type="button" class="mapZoom on" data-view="pole">Around the pole</button>
+                <button type="button" class="mapZoom" data-view="mouton">Mons Mouton</button>
+                <button type="button" class="mapZoom" data-view="cap">80° S to the pole</button>
+              </div>
+            </div>
+            <div class="pickerBody">
+              <canvas id="map" role="img" aria-label="Map of the south polar region. To choose a point without a mouse, pick Custom coordinates in the landing site list."></canvas>
+              <div class="pickerSide">
+                <p id="mapHover" class="mapHover"></p>
+            <div class="row fgControls" id="fgControls" hidden>
+              <label class="inline" for="mapLayer">Colour the map by</label>
+              <select id="mapLayer" class="auto">
+                <option value="forgive" selected>how forgiving each spot is</option>
+                <option value="relief">terrain only</option>
+              </select>
+              <label class="inline" for="fgMission">mission</label>
+              <select id="fgMission" class="auto">
+                <option value="0">6 days</option>
+                <option value="1" selected>14 days</option>
+                <option value="2">30 days</option>
+              </select>
+              <label class="inline" for="fgLimit">the lander survives</label>
+              <select id="fgLimit" class="auto">
+                <option value="0">50 h dark with the Earth hidden (VIPER)</option>
+                <option value="1">85 h of darkness (Artemis data book)</option>
+                <option value="2" selected>150 h of darkness (Artemis data book)</option>
+              </select>
+              <label class="inline" for="fgAccuracy">landing anywhere within</label>
+              <select id="fgAccuracy" class="auto">
+                <option value="0">the exact spot</option>
+                <option value="1" selected>250 m</option>
+                <option value="2">500 m</option>
+              </select>
+            </div>
+            <div class="fgLegend" id="fgLegend" hidden><span>no landing day</span><i></i><span>every landing day</span></div>
+                <p class="hint">Click anywhere on the map. The page reads NASA LOLA terrain around that point and works out its real horizon, so two points a few hundred metres apart can give very different answers.</p>
+                <p class="hint">Blue dots are the listed sites. The white mark is the landing point on screen. The picture is shaded relief for orientation, not real lighting.</p>
+                <p class="hint" id="fgNote" hidden></p>
+                <div id="around" hidden>
+                  <h3>What if the landing is a little off target?</h3>
+                  <div class="row">
+                    <label class="inline" for="aroundRadius">Check landing spots up to</label>
+                    <select id="aroundRadius" class="auto">
+                      <option value="100">100 m</option>
+                      <option value="250" selected>250 m</option>
+                      <option value="500">500 m</option>
+                      <option value="1000">1 km</option>
+                    </select>
+                    <span class="hint">away</span>
+                    <button type="button" id="aroundBtn">Check</button>
+                  </div>
+                  <div class="aroundBody" id="aroundBody" hidden>
+                    <canvas id="aroundCanvas"></canvas>
+                    <div>
+                      <p id="aroundText" class="aroundText"></p>
+                      <p class="hint">Each square is a landing spot, laid out like the map. Colour and the first number: share of the mission with sunlight. Second number: longest darkness. The white frame is the target. Click a square to move the landing there. The terrain maps have 20 m pixels near the pole and 80 m pixels further out, so this shows how the answer changes across the ground, not the effect of boulders or small craters.</p>
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
-          </div>
-        </section>
+          </section>
 
-        <div class="resultsCol">
-        <section class="panel" aria-label="Sky">
-          <div class="panelHead">
-            <h2>The horizon, all the way round</h2>
-            <p class="hint" id="momentLabel"></p>
-          </div>
-          <canvas id="sky" role="img" aria-label="Horizon panorama"></canvas>
-          <p class="hint" id="skyNote"></p>
-        </section>
-        <section class="cards" aria-label="Right now">
-          <article class="card" id="sunCard"><h2>Sun</h2><p class="state"></p><p class="detail"></p><p class="next"></p></article>
-          <article class="card" id="earthCard"><h2>Earth</h2><p class="state"></p><p class="detail"></p><p class="next"></p></article>
-          <article class="card" id="linkCard"><h2>Power and contact</h2><p class="state"></p><p class="detail"></p><p class="next"></p></article>
-        </section>
-        </div>
-        </div>
-
-
-        <section class="panel" aria-label="Timeline">
-          <div class="panelHead">
-            <h2>The mission, day by day</h2>
-            <div class="row">
-              <button type="button" id="playBtn">Play</button>
-              <p class="hint">Click or drag on the bars to move through time.</p>
+          <div class="resultsCol">
+          <section class="panel" aria-label="Sky">
+            <div class="panelHead">
+              <h2>The horizon, all the way round</h2>
+              <p class="hint" id="momentLabel"></p>
             </div>
+            <canvas id="sky" role="img" aria-label="Horizon panorama"></canvas>
+            <p class="hint" id="skyNote"></p>
+          </section>
+          <section class="cards" aria-label="Right now">
+            <article class="card" id="sunCard"><h2>Sun</h2><p class="state"></p><p class="detail"></p><p class="next"></p></article>
+            <article class="card" id="earthCard"><h2>Earth</h2><p class="state"></p><p class="detail"></p><p class="next"></p></article>
+            <article class="card" id="linkCard"><h2>Power and contact</h2><p class="state"></p><p class="detail"></p><p class="next"></p></article>
+          </section>
           </div>
-          <canvas id="tl" role="img" tabindex="0" aria-label="Mission timeline"></canvas>
-          <div class="metrics" id="metrics"></div>
-          <p class="hint exports">Download this scenario as CSV:
-            <a href="#" id="exportTimeline">timeline</a> ·
-            <a href="#" id="exportWindows">windows</a> ·
-            <a href="#" id="exportHorizon">horizon profile</a>
-          </p>
-        </section>
+          </div>
 
-        <section class="panel" aria-label="Date slip">
-          <div class="panelHead">
-            <h2>What if the landing slips?</h2>
-            <div class="row">
-              <label for="limit" class="inline">The vehicle survives</label>
-              <input id="limit" type="number" min="0" max="2000" step="1" placeholder="hours" class="short">
-              <label for="limitMode" class="inline">hours of</label>
-              <select id="limitMode" class="auto">
-                <option value="dark" selected>darkness</option>
-                <option value="neither">darkness while the Earth is hidden</option>
-              </select>
+
+          <section class="panel" aria-label="Timeline">
+            <div class="panelHead">
+              <h2>The mission, day by day</h2>
+              <div class="row">
+                <button type="button" id="playBtn">Play</button>
+                <p class="hint">Click or drag on the bars to move through time.</p>
+              </div>
             </div>
-          </div>
-          <div class="row presets">
-            <span class="hint">Real planning numbers:</span>
-            <button type="button" class="preset" data-hours="50" data-mode="neither" title="VIPER mission planning: a rover that can survive 50 hours in shadow in a low power mode while the Earth is below the horizon. NASA NTRS 20220008301.">VIPER rover, 50 h</button>
-            <button type="button" class="preset" data-hours="85" data-mode="dark" title="Artemis Lunar Surface Data Book, Appendix E: 85 hour shadow survival. NASA NTRS 20230007818.">Artemis data book, 85 h</button>
-            <button type="button" class="preset" data-hours="150" data-mode="dark" title="Artemis Lunar Surface Data Book: about 150 continuous hours without sunlight in south pole winter. NASA NTRS 20230007818.">Artemis data book, 150 h</button>
-            <button type="button" class="preset" data-hours="" data-mode="dark">Clear</button>
-          </div>
-          <p class="hint">The same mission, landed on a different day: 30 days earlier to 90 days later. Click a day to move the landing there.</p>
-          <canvas id="slip" role="img" aria-label="Longest darkness for each landing day; the text below gives the numbers"></canvas>
-          <p class="hint" id="slipNote"></p>
-          <div class="row">
-            <button type="button" id="bestBtn">Find the best landing days in the next 12 months</button>
-          </div>
-          <div id="bestDays" class="bestDays"></div>
-        </section>
+            <canvas id="tl" role="img" tabindex="0" aria-label="Mission timeline"></canvas>
+            <div class="metrics" id="metrics"></div>
+            <p class="hint exports">Download this scenario as CSV:
+              <a href="#" id="exportTimeline">timeline</a> ·
+              <a href="#" id="exportWindows">windows</a> ·
+              <a href="#" id="exportHorizon">horizon profile</a>
+            </p>
+          </section>
 
-        <section class="panel" aria-label="Comparison">
-          <div class="panelHead">
-            <h2>Compare scenarios</h2>
-            <button type="button" id="addScenario">Add this scenario</button>
+          <section class="panel" aria-label="Date slip">
+            <div class="panelHead">
+              <h2>What if the landing slips?</h2>
+              <div class="row">
+                <label for="limit" class="inline">The vehicle survives</label>
+                <input id="limit" type="number" min="0" max="2000" step="1" placeholder="hours" class="short">
+                <label for="limitMode" class="inline">hours of</label>
+                <select id="limitMode" class="auto">
+                  <option value="dark" selected>darkness</option>
+                  <option value="neither">darkness while the Earth is hidden</option>
+                </select>
+              </div>
+            </div>
+            <div class="row presets">
+              <span class="hint">Real planning numbers:</span>
+              <button type="button" class="preset" data-hours="50" data-mode="neither" title="VIPER mission planning: a rover that can survive 50 hours in shadow in a low power mode while the Earth is below the horizon. NASA NTRS 20220008301.">VIPER rover, 50 h</button>
+              <button type="button" class="preset" data-hours="85" data-mode="dark" title="Artemis Lunar Surface Data Book, Appendix E: 85 hour shadow survival. NASA NTRS 20230007818.">Artemis data book, 85 h</button>
+              <button type="button" class="preset" data-hours="150" data-mode="dark" title="Artemis Lunar Surface Data Book: about 150 continuous hours without sunlight in south pole winter. NASA NTRS 20230007818.">Artemis data book, 150 h</button>
+              <button type="button" class="preset" data-hours="" data-mode="dark">Clear</button>
+            </div>
+            <p class="hint">The same mission, landed on a different day: 30 days earlier to 90 days later. Click a day to move the landing there.</p>
+            <canvas id="slip" role="img" aria-label="Longest darkness for each landing day; the text below gives the numbers"></canvas>
+            <p class="hint" id="slipNote"></p>
+            <div class="row">
+              <button type="button" id="bestBtn">Find the best landing days in the next 12 months</button>
+            </div>
+            <div id="bestDays" class="bestDays"></div>
+          </section>
+
+          <section class="panel" aria-label="Comparison">
+            <div class="panelHead">
+              <h2>Compare scenarios</h2>
+              <button type="button" id="addScenario">Add this scenario</button>
+            </div>
+            <p class="hint" id="compareHint">Change the site or the date, then add again. Each row keeps its own numbers.</p>
+            <div class="tableWrap">
+              <table id="scenarioTable" hidden>
+                <thead>
+                  <tr>
+                    <th>Scenario</th><th>Timeline</th><th>Sunlight</th><th>Longest darkness</th>
+                    <th>Earth in view</th><th>Longest without Earth</th><th>Longest with neither</th><th></th>
+                  </tr>
+                </thead>
+                <tbody id="scenarios"></tbody>
+              </table>
+            </div>
+          </section>
           </div>
-          <p class="hint" id="compareHint">Change the site or the date, then add again. Each row keeps its own numbers.</p>
+        </div>
+      </section>
+    </div>
+
+    <div class="page light skyBg" data-page="proof">
+      <section class="section" id="proof" aria-labelledby="proofTitle">
+        <p class="eyebrow">The proof</p>
+        <h2 class="sectionTitle" id="proofTitle">Checked against NASA numbers and a real mission</h2>
+        <p class="sectionLead">Each check puts this page next to an independent source: JPL Horizons, NASA reports and maps, a published study of the polar ridges, and the times Firefly Aerospace published for Blue Ghost Mission 1.</p>
+        <div class="panel" aria-label="Validation">
+          <p class="hint" id="validationMade"></p>
           <div class="tableWrap">
-            <table id="scenarioTable" hidden>
-              <thead>
-                <tr>
-                  <th>Scenario</th><th>Timeline</th><th>Sunlight</th><th>Longest darkness</th>
-                  <th>Earth in view</th><th>Longest without Earth</th><th>Longest with neither</th><th></th>
-                </tr>
-              </thead>
-              <tbody id="scenarios"></tbody>
+            <table id="validationTable">
+              <thead><tr><th>What we checked</th><th>Published value</th><th>Our value</th><th>Difference</th></tr></thead>
+              <tbody id="validationRows"></tbody>
             </table>
           </div>
-        </section>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="proof" aria-labelledby="proofTitle">
-      <p class="eyebrow">The proof</p>
-      <h2 class="sectionTitle" id="proofTitle">Checked against NASA numbers and a real mission</h2>
-      <p class="sectionLead">Each check puts this page next to an independent source: JPL Horizons, NASA reports and maps, a published study of the polar ridges, and the times Firefly Aerospace published for Blue Ghost Mission 1.</p>
-      <div class="panel" aria-label="Validation">
-        <p class="hint" id="validationMade"></p>
-        <div class="tableWrap">
-          <table id="validationTable">
-            <thead><tr><th>What we checked</th><th>Published value</th><th>Our value</th><th>Difference</th></tr></thead>
-            <tbody id="validationRows"></tbody>
-          </table>
-        </div>
-        <div class="hint" id="validationNote"></div>
-        <div id="ridges" hidden>
-          <h3>The best lit ridges near the south pole, against a published study</h3>
-          <p class="hint" id="ridgesIntro"></p>
-          <div class="tableWrap">
-            <table id="ridgesTable">
-              <thead>
-                <tr>
-                  <th rowspan="2">Point, 2 m above the ground</th>
-                  <th colspan="2">Average illumination</th>
-                  <th colspan="2">Sun at least partly visible</th>
-                  <th colspan="2">Longest time in shadow</th>
-                </tr>
-                <tr><th>Published</th><th>Ours</th><th>Published</th><th>Ours</th><th>Published</th><th>Ours</th></tr>
-              </thead>
-              <tbody id="ridgesRows"></tbody>
-            </table>
+          <div class="hint" id="validationNote"></div>
+          <div id="ridges" hidden>
+            <h3>The best lit ridges near the south pole, against a published study</h3>
+            <p class="hint" id="ridgesIntro"></p>
+            <div class="tableWrap">
+              <table id="ridgesTable">
+                <thead>
+                  <tr>
+                    <th rowspan="2">Point, 2 m above the ground</th>
+                    <th colspan="2">Average illumination</th>
+                    <th colspan="2">Sun at least partly visible</th>
+                    <th colspan="2">Longest time in shadow</th>
+                  </tr>
+                  <tr><th>Published</th><th>Ours</th><th>Published</th><th>Ours</th><th>Published</th><th>Ours</th></tr>
+                </thead>
+                <tbody id="ridgesRows"></tbody>
+              </table>
+            </div>
+            <p class="hint" id="ridgesNote"></p>
           </div>
-          <p class="hint" id="ridgesNote"></p>
-        </div>
-        <div id="longTerm" hidden>
-          <h3>Long-term averages against NASA's polar illumination maps</h3>
-          <p class="hint" id="longTermIntro"></p>
-          <div class="tableWrap">
-            <table id="longTermTable">
-              <thead>
-                <tr>
-                  <th rowspan="2">Site</th>
-                  <th colspan="4">Share of time with any part of the Sun in view</th>
-                  <th colspan="2">Share of time with any part of the Earth in view</th>
-                </tr>
-                <tr>
-                  <th>NASA map, this pixel</th><th>NASA map, the 8 pixels around it</th><th>Ours, 2 m above ground</th><th>Ours, on the ground and at 10 m</th>
-                  <th>NASA map</th><th>Ours, 2 m</th>
-                </tr>
-              </thead>
-              <tbody id="longTermRows"></tbody>
-            </table>
+          <div id="longTerm" hidden>
+            <h3>Long-term averages against NASA's polar illumination maps</h3>
+            <p class="hint" id="longTermIntro"></p>
+            <div class="tableWrap">
+              <table id="longTermTable">
+                <thead>
+                  <tr>
+                    <th rowspan="2">Site</th>
+                    <th colspan="4">Share of time with any part of the Sun in view</th>
+                    <th colspan="2">Share of time with any part of the Earth in view</th>
+                  </tr>
+                  <tr>
+                    <th>NASA map, this pixel</th><th>NASA map, the 8 pixels around it</th><th>Ours, 2 m above ground</th><th>Ours, on the ground and at 10 m</th>
+                    <th>NASA map</th><th>Ours, 2 m</th>
+                  </tr>
+                </thead>
+                <tbody id="longTermRows"></tbody>
+              </table>
+            </div>
+            <p class="hint" id="longTermNote"></p>
           </div>
-          <p class="hint" id="longTermNote"></p>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section class="section" id="how" aria-labelledby="howTitle">
-      <p class="eyebrow">Method and limits</p>
-      <h2 class="sectionTitle" id="howTitle">How this is computed, and how far to trust it</h2>
-      <div class="panel method"><div id="method"></div></div>
-    </section>
+      <section class="section" id="how" aria-labelledby="howTitle">
+        <p class="eyebrow">Method and limits</p>
+        <h2 class="sectionTitle" id="howTitle">How this is computed, and how far to trust it</h2>
+        <div class="panel method"><div id="method"></div></div>
+      </section>
+    </div>
   </main>
 
   <footer class="foot light">
@@ -400,21 +413,57 @@
   </footer>
 
   <script>
-    // The menu bar follows what is behind it: clear over the night sky, light frosted glass from the
-    // moment the light fact cards of the first section reach it, and on down the morning sky.
+    // Three pages in one document: overview, the tool and the checks. The hidden pages stay laid out
+    // (height 0, inert), so the tool's maps and charts keep their sizes and drawings while away.
     (() => {
       const nav = document.querySelector('.nav');
       const facts = document.querySelector('#why .facts');
-      if (!nav || !facts) return;
+      const pages = [...document.querySelectorAll('.page')];
+      const names = pages.map((p) => p.dataset.page);
+      let current = 'info';
       let queued = false;
-      const update = () => {
+      // The menu bar follows what is behind it: clear over the night sky, light frosted glass from the
+      // moment the light fact cards reach it, and on the pages that are all day sky.
+      const updateBar = () => {
         queued = false;
-        nav.classList.toggle('onLight', facts.getBoundingClientRect().top <= nav.offsetHeight);
+        const light = current !== 'info' || facts.getBoundingClientRect().top <= nav.offsetHeight;
+        nav.classList.toggle('onLight', light);
       };
-      const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+      const queue = () => { if (!queued) { queued = true; requestAnimationFrame(updateBar); } };
+      const show = (name, target) => {
+        current = names.includes(name) ? name : 'info';
+        for (const p of pages) {
+          const on = p.dataset.page === current;
+          p.classList.toggle('isHidden', !on);
+          p.inert = !on;
+        }
+        for (const a of document.querySelectorAll('.navLinks [data-go]')) {
+          if (a.dataset.go === current) a.setAttribute('aria-current', 'page');
+          else a.removeAttribute('aria-current');
+        }
+        document.body.dataset.page = current;
+        const url = new URL(location.href);
+        if (current === 'info') url.searchParams.delete('view');
+        else url.searchParams.set('view', current);
+        history.replaceState(history.state, '', url);
+        const el = target && document.getElementById(target);
+        if (el) el.scrollIntoView({ block: 'start' });
+        else window.scrollTo(0, 0);
+        updateBar();
+        // Let the tool redraw its panorama and charts at their size on screen.
+        window.dispatchEvent(new Event('resize'));
+      };
+      document.addEventListener('click', (e) => {
+        const a = e.target.closest('[data-go]');
+        if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return;
+        e.preventDefault();
+        show(a.dataset.go, a.dataset.target);
+      });
       addEventListener('scroll', queue, { passive: true });
       addEventListener('resize', queue);
-      update();
+      // A shared scenario (a link with #site=...) opens the tool; otherwise the page asked for, or the overview.
+      const asked = new URLSearchParams(location.search).get('view');
+      show(asked || (location.hash.length > 1 ? 'tool' : 'info'));
     })();
   </script>
   <script type="module" src="src/ui/app.js"></script>
