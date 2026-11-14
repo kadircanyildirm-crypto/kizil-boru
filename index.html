@@ -106,7 +106,27 @@
           <p id="mapHover" class="mapHover"></p>
           <p class="hint">Click anywhere on the map. The page reads NASA LOLA terrain around that point and works out its real horizon, so two points a few hundred metres apart can give very different answers.</p>
           <p class="hint">Blue dots are the listed sites. The yellow mark is the landing point on screen. The picture is shaded relief for orientation, not real lighting.</p>
-          <div id="around"></div>
+          <div id="around" hidden>
+            <h3>What if the landing is a little off target?</h3>
+            <div class="row">
+              <label class="inline" for="aroundRadius">Check landing spots up to</label>
+              <select id="aroundRadius" class="auto">
+                <option value="100">100 m</option>
+                <option value="250" selected>250 m</option>
+                <option value="500">500 m</option>
+                <option value="1000">1 km</option>
+              </select>
+              <span class="hint">away</span>
+              <button type="button" id="aroundBtn">Check</button>
+            </div>
+            <div class="aroundBody" id="aroundBody" hidden>
+              <canvas id="aroundCanvas"></canvas>
+              <div>
+                <p id="aroundText" class="aroundText"></p>
+                <p class="hint">Each square is a landing spot, laid out like the map. Colour and the first number: share of the mission with sunlight. Second number: longest darkness. The white frame is the target. Click a square to move the landing there. The terrain map has 80 m pixels, so this shows how the answer changes across the ground, not the effect of boulders or small craters.</p>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>

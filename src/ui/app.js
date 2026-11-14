@@ -5,8 +5,9 @@ import { LUNAR_DAY_H } from '../engine/constants.js';
 import { loadEphemeris } from '../engine/ephemeris.js';
 import { Horizon } from '../engine/horizon.js';
 import { makeSite } from '../engine/sky.js';
-import { loadTerrain, project, terrainHorizon } from '../engine/terrain.js';
+import { loadTerrain, project, terrainHorizon, unproject } from '../engine/terrain.js';
 import { DEFAULT_RULES, scan, slipSweep, stateAt, summarize, untilChange } from '../engine/timeline.js';
+import { drawAround } from './aroundview.js';
 import { fmtDate, fmtDeg, fmtDuration, fmtLatLon, fmtPct, fromInputValue, toInputValue } from './format.js';
 import { MapView } from './mapview.js';
 import { drawSky } from './skyview.js';
@@ -516,6 +517,71 @@ function renderSlip() {
   $('slipNote').textContent = text;
 }
 
+// ---------- landing a little off target ----------
+
+let aroundCells = null;
+let aroundGeom = null;
+let aroundRun = 0;
+
+function renderAround() {
+  if (!aroundCells) return;
+  const key = state.limitMode === 'neither' ? 'neitherH' : 'darkH';
+  aroundGeom = drawAround($('aroundCanvas'), aroundCells, 5, state.limitH, key);
+  const ok = aroundCells.filter(Boolean);
+  if (!ok.length) return;
+  const sun = ok.map((c) => c.sunShare);
+  const dark = ok.map((c) => c.darkH);
+  const radius = Number($('aroundRadius').value);
+  let text = `Within ${radius >= 1000 ? radius / 1000 + ' km' : radius + ' m'} of the target, sunlight over the mission ranges from ${fmtPct(Math.min(...sun))} to ${fmtPct(Math.max(...sun))}, and the longest darkness from ${fmtDuration(Math.min(...dark))} to ${fmtDuration(Math.max(...dark))}.`;
+  if (state.limitH) {
+    const good = ok.filter((c) => c[key] <= state.limitH).length;
+    text += ` With the ${state.limitH} hour limit, ${good} of ${ok.length} landing spots keep the vehicle alive (green bars).`;
+  }
+  $('aroundText').textContent = text;
+}
+
+async function checkAround() {
+  if (!current) return;
+  const run = ++aroundRun;
+  const terrain = await getTerrain();
+  if (!terrain) return;
+  const radius = Number($('aroundRadius').value);
+  const n = 5;
+  const { def, sc } = current;
+  const [cx, cy] = project(def.lat, def.lon);
+  $('aroundBody').hidden = false;
+  $('aroundText').textContent = 'Reading the terrain for 25 landing spots…';
+  const cells = [];
+  for (let iy = 0; iy < n; iy++) {
+    for (let ix = 0; ix < n; ix++) {
+      const x = cx + ((ix - 2) * radius) / 2;
+      const y = cy + ((2 - iy) * radius) / 2;
+      if (!terrain.tiles.covers(x, y, (terrain.use.near_km + 1) * 1000)) {
+        cells.push(null);
+        continue;
+      }
+      const p = unproject(x, y);
+      const hz = await terrainHorizon(terrain, p.lat, p.lon, state.heightM, 360);
+      if (run !== aroundRun) return; // a newer check has started
+      const site = makeSite(p.lat, p.lon, hz.groundM, state.heightM);
+      const horizon = new Horizon(hz.horizonDeg);
+      const s = scan(state.eph, site, horizon, sc.t0, sc.t1, Math.max(1200, sc.stepS), state.rules);
+      const m = summarize(state.eph, site, horizon, s);
+      cells.push({
+        lat: p.lat,
+        lon: p.lon,
+        sunShare: m.sunHours / m.hours,
+        darkH: m.longestDark ? m.longestDark.hours : 0,
+        neitherH: m.longestNeither ? m.longestNeither.hours : 0,
+      });
+    }
+    // Let the page breathe between rows.
+    await new Promise((r) => setTimeout(r, 0));
+  }
+  aroundCells = cells;
+  renderAround();
+}
+
 function drawMap() {
   if (!state.map || !current) return;
   state.map.draw({
@@ -527,6 +593,11 @@ function drawMap() {
 function renderAll() {
   $('date').value = toInputValue(state.t0);
   drawMap();
+  // The surroundings check belongs to one scenario; a new scenario clears it.
+  $('around').hidden = !(state.hasTerrain && current.hz.terrain);
+  $('aroundBody').hidden = true;
+  aroundCells = null;
+  aroundRun++;
   renderSiteInfo();
   renderMetrics();
   renderMethod();
@@ -644,6 +715,7 @@ function bind() {
       b.classList.toggle('on', b.dataset.hours !== '' && Number(b.dataset.hours) === state.limitH && b.dataset.mode === state.limitMode),
     );
     if (current) renderSlip();
+    renderAround();
   };
   $('limit').addEventListener('input', readLimit);
   $('limitMode').addEventListener('change', readLimit);
@@ -684,6 +756,21 @@ function bind() {
     const p = state.map.pick(e.clientX, e.clientY);
     state.siteId = 'custom';
     state.custom = { lat: Number(p.lat.toFixed(5)), lon: Number(p.lon.toFixed(5)) };
+    $('site').value = 'custom';
+    $('lat').value = state.custom.lat;
+    $('lon').value = state.custom.lon;
+    recompute();
+  });
+  $('aroundBtn').addEventListener('click', checkAround);
+  $('aroundCanvas').addEventListener('click', (e) => {
+    if (!aroundCells || !aroundGeom) return;
+    const r = $('aroundCanvas').getBoundingClientRect();
+    const ix = Math.floor((e.clientX - r.left) / aroundGeom.size);
+    const iy = Math.floor((e.clientY - r.top) / aroundGeom.size);
+    const c = aroundCells[iy * aroundGeom.n + ix];
+    if (!c) return;
+    state.siteId = 'custom';
+    state.custom = { lat: Number(c.lat.toFixed(5)), lon: Number(c.lon.toFixed(5)) };
     $('site').value = 'custom';
     $('lat').value = state.custom.lat;
     $('lon').value = state.custom.lon;
