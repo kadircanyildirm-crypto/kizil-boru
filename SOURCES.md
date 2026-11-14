@@ -1,17 +1,30 @@
 # Data, tools and references
 
-Everything this project uses that we did not make ourselves. The list grows as
-the work goes on.
+Everything this project uses that we did not make ourselves. Each item says what
+it is used for. Addresses were read during the hackathon, on 14 November 2026.
 
 ## NASA data and resources
 
 | What | Used for | Where |
 |---|---|---|
-| JPL Horizons System (API) | Reference values for the direction of the Sun and the Earth from points on the Moon. Our engine is tested against them. | https://ssd.jpl.nasa.gov/horizons/ |
+| JPL Horizons System (API) | Reference directions of the Sun and the Earth from points on the Moon. Our engine is tested against 6,430 of its values. | https://ssd.jpl.nasa.gov/horizons/ |
 | JPL DE440 planetary and lunar ephemeris (`de440s.bsp`) | Positions of the Sun, Earth and Moon behind the tables in `data/eph/`. | https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/planets/ |
 | DE440 lunar orientation (`moon_pa_de440_200625.bpc`, `moon_de440_250416.tf`) | Rotation and libration of the Moon, MOON_ME frame. | https://naif.jpl.nasa.gov/pub/naif/generic_kernels/ |
 | NAIF generic kernels `naif0012.tls`, `pck00011.tpc` | Leap seconds and body constants. | https://naif.jpl.nasa.gov/pub/naif/generic_kernels/ |
 | NAIF SPICE Toolkit | Reading the kernels above. | https://naif.jpl.nasa.gov/naif/toolkit.html |
+| LOLA south pole elevation models `LDEM_80S_80MPP_ADJ.TIF` and `LDEM_60S_240MPP_ADJ.TIF`, NASA Goddard PGDA, "A New View of the Lunar South Pole from LOLA" | Terrain horizons in `data/horizons/`. | https://pgda.gsfc.nasa.gov/products/90 |
+| Lunar Polar Illumination maps `AVGVISIB_*`, NASA Goddard PGDA | Published long-term sunlight and Earth visibility, compared with ours in the validation table. Only the pixels around our sites were read. | https://pgda.gsfc.nasa.gov/products/69 |
+| NASA SP-4029, Apollo by the Numbers, table "LM Lunar Landing" and the Apollo 16 summary | Landing times and Sun angles of the Apollo landings. | https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_18-27_LM_Lunar_Landing.htm |
+| NASA NSSDCA, lunar landing site coordinates | Coordinates of the Apollo Lunar Modules. | https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_sites.html |
+| LROC image releases 1407 and 1408 (NASA/GSFC/Arizona State University) | Coordinates of the Blue Ghost Mission 1 and IM-2 Athena landers. | https://lroc.im-ldi.com/images/1407 and https://lroc.im-ldi.com/images/1408 |
+| NASA, "NASA's LRO Images Intuitive Machines' Odysseus Lander" | Coordinates and elevation of the IM-1 Odysseus lander. | https://www.nasa.gov/missions/lro/nasas-lro-images-intuitive-machines-odysseus-lander/ |
+| NASA Moon Trek and LROC QuickMap | Linked from every site so the place can be inspected in NASA's own tools. | https://trek.nasa.gov/moon/ and https://quickmap.lroc.im-ldi.com/ |
+
+## Other sources
+
+| What | Used for | Where |
+|---|---|---|
+| Firefly Aerospace, Blue Ghost Mission 1 live updates | Published times of the eclipse of 14 March 2025 at the landing site, and the hours of daylight of the mission. | https://fireflyspace.com/news/blue-ghost-mission-1-live-updates/ |
 
 ## Software
 
@@ -19,15 +32,45 @@ the work goes on.
 |---|---|---|
 | Python 3.12, NumPy | PSF, BSD | data preparation and validation scripts |
 | SpiceyPy (Python wrapper of the SPICE Toolkit) | MIT | data preparation and validation scripts |
-| Node.js | MIT | running the tests |
+| Rasterio (GDAL) | BSD, MIT | reading the elevation and illumination maps |
+| Node.js | MIT | running the tests and building the validation table |
+
+The page itself uses no third party library.
+
+## References
+
+- Barker, M. K., et al. (2023). A New View of the Lunar South Pole from the Lunar
+  Orbiter Laser Altimeter (LOLA). Planetary Science Journal, 4, 183.
+  https://doi.org/10.3847/PSJ/acf3e1 . The elevation models.
+- Mazarico, E., et al. (2011). Illumination conditions of the lunar polar regions
+  using LOLA topography. Icarus, 211, 1066-1081.
+  https://doi.org/10.1016/j.icarus.2010.10.030 . The illumination maps.
+- Gläser, P., et al. Illumination conditions at the lunar poles: Implications for
+  future exploration. NASA NTRS 20170007365.
+  https://ntrs.nasa.gov/citations/20170007365 . Coordinates of the well lit ridge
+  sites (Table 1).
+- Shirley, M., Balaban, E. (2022). An Overview of Mission Planning for the VIPER
+  Rover. NASA NTRS 20220008301. https://ntrs.nasa.gov/citations/20220008301 .
+  The 50 hour shadow survival example and the constraint "lighting when Earth
+  below horizon".
+- NASA (2023). Lunar Surface Data Book, ACD-50044 Revision A. NASA NTRS
+  20230007818. https://ntrs.nasa.gov/citations/20230007818 . The 85 hour and
+  150 hour darkness figures.
+
+## Notes on frames and definitions
+
+- The elevation models are in the MOON_ME frame of the DE421 ephemeris. Our Sun
+  and Earth positions are in the MOON_ME frame of the NAIF kernel
+  `moon_de440_250416.tf`, which that kernel defines as "closely aligned with the
+  lunar mean Earth/polar axis frame associated with the planetary ephemeris
+  DE421". So the terrain and the sky are in the same frame.
+- Heights are above a sphere of 1737.4 km.
+- "Sun up" by default means any part of the solar disc is above the terrain, the
+  definition NASA's illumination maps use. The page lets you change it.
 
 ## Material prepared before the hackathon
 
 The rules allow studying the topic before the start. We read NASA reports and
 papers and wrote study notes and small learning exercises. None of that code is
-in this repository. Sources that shaped a statement or a number in the project are
-cited next to it and listed here.
-
-## References
-
-(added as they are used)
+in this repository. Sources that shaped a statement or a number in the project
+are listed above.

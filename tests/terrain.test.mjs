@@ -1,0 +1,65 @@
+// Tests of the in-browser terrain horizon. Run with:  node --test tests/*.test.mjs
+// Written during the hackathon (14 Nov 2026) with AI assistance (Claude).
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
+import test from 'node:test';
+
+import { Grid, TileSet, project, terrainHorizon, unproject } from '../src/engine/terrain.js';
+import { readJson } from './helpers.mjs';
+
+const root = new URL('..', import.meta.url);
+const haveTerrain = existsSync(new URL('data/terrain/manifest.json', root));
+
+function int16(relPath) {
+  const b = readFileSync(new URL(relPath, root));
+  return new Int16Array(b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength));
+}
+
+function loadTerrainFromDisk() {
+  const manifest = readJson('data/terrain/manifest.json');
+  const grid = (g) => new Grid(int16('data/terrain/' + g.file), g.n, g.pixel_m, g.x0, g.y0);
+  const tiles = new TileSet(manifest.tiles, async (name) => {
+    const b = readFileSync(new URL('data/terrain/' + manifest.tiles.folder + name, root));
+    return new Uint16Array(b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength));
+  });
+  return { manifest, tiles, mid: grid(manifest.mid), far: grid(manifest.far), use: manifest.use };
+}
+
+test('projection round trip', () => {
+  for (const [lat, lon] of [[-89.5, 10], [-85, -120], [-80.2, 179], [-88, 0]]) {
+    const [x, y] = project(lat, lon);
+    const back = unproject(x, y);
+    assert.ok(Math.abs(back.lat - lat) < 1e-9);
+    assert.ok(Math.abs(((back.lon - lon + 540) % 360) - 180) < 1e-9);
+  }
+  // Longitude 0 points up the map (+y), longitude 90 east points right (+x).
+  assert.ok(project(-85, 0)[1] > 0 && Math.abs(project(-85, 0)[0]) < 1e-6);
+  assert.ok(project(-85, 90)[0] > 0);
+});
+
+test('browser horizon agrees with the horizon from the full maps', { skip: !haveTerrain }, async () => {
+  const terrain = loadTerrainFromDisk();
+  const index = readJson('data/horizons/index.json');
+  const sites = readJson('data/sites.json').sites.filter((s) => index[s.id]);
+  let sumSq = 0;
+  let count = 0;
+  let worst = 0;
+  for (const s of sites) {
+    const ref = readJson('data/horizons/' + index[s.id]);
+    const got = await terrainHorizon(terrain, s.lat, s.lon, 2);
+    assert.ok(Math.abs(got.groundM - ref.ground_m) < 1.0, `${s.id} ground ${got.groundM} vs ${ref.ground_m}`);
+    let siteWorst = 0;
+    for (let k = 0; k < 720; k++) {
+      const d = got.horizonDeg[k] - ref.horizon_deg[k];
+      sumSq += d * d;
+      count++;
+      siteWorst = Math.max(siteWorst, Math.abs(d));
+    }
+    worst = Math.max(worst, siteWorst);
+    console.log(`${s.id.padEnd(22)} worst difference ${siteWorst.toFixed(3)} deg`);
+  }
+  const rms = Math.sqrt(sumSq / count);
+  console.log(`all sites: rms ${rms.toFixed(3)} deg, worst ${worst.toFixed(3)} deg`);
+  assert.ok(rms < 0.05, `rms ${rms}`);
+  assert.ok(worst < 0.3, `worst ${worst}`);
+});

@@ -121,6 +121,12 @@ canvas { display: block; width: 100%; border-radius: 8px; }
 #sky { height: 340px; }
 #tl { height: 150px; cursor: ew-resize; touch-action: none; }
 #slip { height: 220px; cursor: pointer; margin-top: 8px; }
+.pickerBody { display: grid; grid-template-columns: minmax(260px, 460px) 1fr; gap: 18px; align-items: start; }
+#map { aspect-ratio: 1; height: auto; cursor: crosshair; touch-action: none; }
+.mapHover { margin: 0 0 6px; font-size: 14px; min-height: 22px; }
+.mapZoom.on { border-color: var(--earth); color: var(--earth); }
+code { background: #141a27; border-radius: 4px; padding: 1px 5px; font-size: 12px; }
+@media (max-width: 980px) { .pickerBody { grid-template-columns: 1fr; } }
 label.inline { color: var(--muted); font-size: 12.5px; }
 input.short { width: 84px; }
 select.auto { width: auto; }

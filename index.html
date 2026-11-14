@@ -92,6 +92,25 @@
       </div>
     </section>
 
+    <section class="panel" id="pickerPanel" aria-label="Map" hidden>
+      <div class="panelHead">
+        <h2>Or pick any point near the south pole</h2>
+        <div class="row">
+          <button type="button" class="mapZoom on" data-view="pole">Around the pole</button>
+          <button type="button" class="mapZoom" data-view="cap">80° S to the pole</button>
+        </div>
+      </div>
+      <div class="pickerBody">
+        <canvas id="map"></canvas>
+        <div class="pickerSide">
+          <p id="mapHover" class="mapHover"></p>
+          <p class="hint">Click anywhere on the map. The page reads NASA LOLA terrain around that point and works out its real horizon, so two points a few hundred metres apart can give very different answers.</p>
+          <p class="hint">Blue dots are the listed sites. The yellow mark is the landing point on screen. The picture is shaded relief for orientation, not real lighting.</p>
+          <div id="around"></div>
+        </div>
+      </div>
+    </section>
+
     <section class="cards" aria-label="Right now">
       <article class="card" id="sunCard"><h2>Sun</h2><p class="state"></p><p class="detail"></p><p class="next"></p></article>
       <article class="card" id="earthCard"><h2>Earth</h2><p class="state"></p><p class="detail"></p><p class="next"></p></article>

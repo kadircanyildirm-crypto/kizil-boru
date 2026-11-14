@@ -88,7 +88,8 @@ def destination(lat, lon, az, theta):
     return lat2, lon2
 
 
-def horizon(dems, lat_deg, lon_deg, mast_m=2.0, n_az=720, near_km=150.0, far_km=350.0, far_step_m=240.0):
+def horizon(dems, lat_deg, lon_deg, mast_m=2.0, n_az=720, near_km=150.0, far_km=350.0, far_step_m=240.0,
+            distances_m=None):
     """Horizon of a site.
 
     dems: list of PolarDem, finest first. Each sample uses the first map that has
@@ -113,10 +114,14 @@ def horizon(dems, lat_deg, lon_deg, mast_m=2.0, n_az=720, near_km=150.0, far_km=
     r0 = R_M + ground + mast_m
     az = np.arange(n_az) * (2 * np.pi / n_az)
     step = dems[0].pixel_m
-    s = np.concatenate([
-        np.arange(step / 2, near_km * 1000.0, step),
-        np.arange(near_km * 1000.0, far_km * 1000.0, far_step_m),
-    ])
+    if distances_m is not None:
+        # The caller decides exactly where along each direction the ground is read.
+        s = np.asarray(distances_m, dtype=np.float64)
+    else:
+        s = np.concatenate([
+            np.arange(step / 2, near_km * 1000.0, step),
+            np.arange(near_km * 1000.0, far_km * 1000.0, far_step_m),
+        ])
     best = np.full(n_az, -np.inf)
     best_s = np.zeros(n_az)
     missing = 0

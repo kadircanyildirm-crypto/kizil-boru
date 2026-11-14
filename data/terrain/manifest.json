@@ -1,0 +1,72 @@
+{
+ "what": "NASA LOLA south pole elevation models, cut and thinned for the browser",
+ "source": "NASA Goddard PGDA, A New View of the Lunar South Pole from LOLA (Barker et al. 2023): LDEM_80S_80MPP_ADJ.TIF and LDEM_60S_240MPP_ADJ.TIF",
+ "projection": "south polar stereographic, x = rho sin(lon), y = rho cos(lon), rho = 2 R tan((90 + lat) / 2), R = 1737400 m",
+ "units": "heights above the 1737.4 km sphere, row 0 at the top (largest y). mid and far: int16 metres, -32768 means no data. tiles: uint16, height = value * scale + offset",
+ "tiles": {
+  "folder": "tiles/",
+  "name": "RR_CC.bin (row, column)",
+  "tile_px": 256,
+  "count": 30,
+  "pixel_m": 80.0,
+  "x0": -304000.0,
+  "y0": 304000.0,
+  "map_px": 7600,
+  "dtype": "uint16 little endian",
+  "scale": 0.25,
+  "offset": -7500.0,
+  "nodata": 65535
+ },
+ "mid": {
+  "file": "mid.bin",
+  "n": 1266,
+  "pixel_m": 480.0,
+  "x0": -304000.0,
+  "y0": 304000.0,
+  "made_by": "6x6 block mean of the 80 m map"
+ },
+ "far": {
+  "file": "far.bin",
+  "n": 1268,
+  "pixel_m": 960.0,
+  "x0": -608640.0,
+  "y0": 608640.0,
+  "made_by": "4x4 block mean of the 240 m map"
+ },
+ "relief": {
+  "file": "relief.png",
+  "n": 760,
+  "pixel_m": 800.0,
+  "x0": -304000.0,
+  "y0": 304000.0,
+  "note": "shaded relief for orientation, not real lighting"
+ },
+ "relief_pole": {
+  "file": "relief_pole.png",
+  "n": 760,
+  "pixel_m": 240.0,
+  "x0": -91200.0,
+  "y0": 91200.0,
+  "note": "shaded relief for orientation, not real lighting"
+ },
+ "use": {
+  "near_km": 12.0,
+  "mid_km": 150.0,
+  "far_km": 350.0,
+  "steps_m": {
+   "near": [
+    40.0,
+    80.0
+   ],
+   "mid": 240.0,
+   "far": 960.0
+  }
+ },
+ "horizon_error_vs_full_maps_deg": {
+  "rms": 0.022,
+  "p95": 0.05,
+  "worst": 0.184,
+  "sites": 5,
+  "directions_per_site": 720
+ }
+}

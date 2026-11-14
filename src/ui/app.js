@@ -5,8 +5,10 @@ import { LUNAR_DAY_H } from '../engine/constants.js';
 import { loadEphemeris } from '../engine/ephemeris.js';
 import { Horizon } from '../engine/horizon.js';
 import { makeSite } from '../engine/sky.js';
+import { loadTerrain, project, terrainHorizon } from '../engine/terrain.js';
 import { DEFAULT_RULES, scan, slipSweep, stateAt, summarize, untilChange } from '../engine/timeline.js';
 import { fmtDate, fmtDeg, fmtDuration, fmtLatLon, fmtPct, fromInputValue, toInputValue } from './format.js';
+import { MapView } from './mapview.js';
 import { drawSky } from './skyview.js';
 import { drawSlip } from './slipview.js';
 import { drawMiniTimeline, drawTimeline } from './timelineview.js';
@@ -25,6 +27,11 @@ const state = {
   rules: { ...DEFAULT_RULES },
   scenarios: [],
   horizons: new Map(),
+  /** terrain read in the browser: loaded on first use */
+  hasTerrain: false,
+  terrainPromise: null,
+  live: new Map(),
+  map: null,
   /** hours the vehicle survives; null when the user gave none */
   limitH: null,
   /** 'dark': any darkness counts. 'neither': only darkness while the Earth is hidden. */
@@ -48,23 +55,56 @@ function siteDef() {
   return state.sites.find((s) => s.id === state.siteId) || state.sites[0];
 }
 
+function getTerrain() {
+  if (!state.terrainPromise) {
+    state.terrainPromise = loadTerrain('data/terrain/').catch((err) => {
+      console.warn('terrain could not be loaded', err);
+      return null;
+    });
+  }
+  return state.terrainPromise;
+}
+
 async function horizonFor(def) {
+  // 1. A horizon worked out beforehand from the full maps, when the height matches.
   if (def.horizonFile) {
     if (!state.horizons.has(def.id)) {
       state.horizons.set(def.id, await (await fetch('data/horizons/' + def.horizonFile)).json());
     }
     const j = state.horizons.get(def.id);
-    // Terrain horizons exist for a few observer heights; use the closest one.
-    let mast = j.mast_m;
-    let profile = j.horizon_deg;
-    if (j.masts) {
-      const keys = Object.keys(j.masts).map(Number);
-      mast = keys.reduce((a, b) => (Math.abs(b - state.heightM) < Math.abs(a - state.heightM) ? b : a));
-      profile = j.masts[String(mast)];
+    const key = String(state.heightM);
+    if (j.masts && j.masts[key]) {
+      return { horizon: new Horizon(j.masts[key], { kind: 'terrain' }), groundM: j.ground_m, heightM: state.heightM, terrain: true, live: false, info: j };
     }
-    return { horizon: new Horizon(profile, { kind: 'terrain' }), groundM: j.ground_m, heightM: mast, terrain: true, info: j };
   }
-  return { horizon: Horizon.smooth(state.heightM), groundM: def.groundM || 0, heightM: state.heightM, terrain: false, info: null };
+  // 2. Terrain read in the browser, for any point the maps reach.
+  if (state.hasTerrain && def.lat < -75) {
+    const key = `${def.lat.toFixed(5)},${def.lon.toFixed(5)},${state.heightM}`;
+    if (!state.live.has(key)) {
+      $('momentLabel').textContent = 'Reading the terrain around this point…';
+      const terrain = await getTerrain();
+      const [x, y] = project(def.lat, def.lon);
+      if (terrain && terrain.tiles.covers(x, y, (terrain.use.near_km + 1) * 1000)) {
+        const res = await terrainHorizon(terrain, def.lat, def.lon, state.heightM);
+        state.live.set(key, { res, err: terrain.manifest.horizon_error_vs_full_maps_deg });
+      } else {
+        state.live.set(key, null);
+      }
+    }
+    const hit = state.live.get(key);
+    if (hit) {
+      return {
+        horizon: new Horizon(hit.res.horizonDeg, { kind: 'terrain' }),
+        groundM: hit.res.groundM,
+        heightM: state.heightM,
+        terrain: true,
+        live: true,
+        info: { horizon_dist_km: hit.res.distKm, err: hit.err },
+      };
+    }
+  }
+  // 3. Otherwise a smooth Moon.
+  return { horizon: Horizon.smooth(state.heightM), groundM: def.groundM || 0, heightM: state.heightM, terrain: false, live: false, info: null };
 }
 
 function tableEnd(t) {
@@ -102,6 +142,10 @@ async function recompute() {
     return;
   }
   current = res;
+  if (state.map && state.map.view === 'pole' && state.map.viewFor(def.lat, def.lon) === 'cap' && def.lat < -79) {
+    state.map.view = 'cap';
+    document.querySelectorAll('.mapZoom').forEach((o) => o.classList.toggle('on', o.dataset.view === 'cap'));
+  }
   if (state.t < res.sc.t0 || state.t > res.sc.t1) state.t = res.sc.t0;
   renderAll();
   writeHash();
@@ -299,13 +343,16 @@ function renderSiteInfo() {
   $('siteInfo').innerHTML = `${fmtLatLon(def.lat, def.lon)}${src}${tools}`;
   $('landingBtn').hidden = !def.landed;
   $('customBox').hidden = state.siteId !== 'custom';
-  $('height').title = current.hz.terrain && current.hz.info.masts
-    ? `Terrain horizons exist for ${Object.keys(current.hz.info.masts).join(', ')} m. The closest one is used.`
-    : '';
   const hz = current.hz;
-  $('skyNote').textContent = hz.terrain
-    ? `Horizon from NASA LOLA terrain (${hz.info.dem.join(', ')}), seen from ${hz.heightM} m above the ground. Features smaller than the map pixels are not in it. Up and across are drawn at different scales.`
-    : `Horizon of a smooth Moon, seen from ${hz.heightM} m above the ground. Real terrain is not included for this point yet, so real sunrise and sunset can differ a lot near the poles. Up and across are drawn at different scales.`;
+  const seen = `Seen from ${hz.heightM} m above the ground`;
+  const scale = 'Up and across are drawn at different scales.';
+  if (!hz.terrain) {
+    $('skyNote').textContent = `Horizon of a smooth Moon. ${seen}. Our terrain maps cover the south polar cap down to 80° S; elsewhere real hills can shift sunrise and sunset by hours. ${scale}`;
+  } else if (hz.live) {
+    $('skyNote').textContent = `Horizon from NASA LOLA terrain, read in your browser: the 80 m map within 12 km of the point, thinned copies beyond. Against the full maps this horizon is off by ${hz.info.err.rms}° on average and ${hz.info.err.worst}° at worst. ${seen}, ground at ${Math.round(hz.groundM)} m. ${scale}`;
+  } else {
+    $('skyNote').textContent = `Horizon from NASA LOLA terrain (${hz.info.dem.join(', ')}). ${seen}, ground at ${Math.round(hz.groundM)} m. Features smaller than the map pixels are not in it. ${scale}`;
+  }
 }
 
 function renderMethod() {
@@ -315,7 +362,7 @@ function renderMethod() {
       We checked 6,430 values against the <a href="https://ssd.jpl.nasa.gov/horizons/" target="_blank" rel="noopener">JPL Horizons System</a>: the largest difference is 0.0002°.</li>
     <li><strong>Durations</strong> were checked against an independent step by step SPICE calculation over 90 days: the largest difference is a quarter of an hour.</li>
     <li><strong>No atmosphere, no refraction.</strong> The horizon is the terrain or the edge of the lunar sphere.</li>
-    <li><strong>Horizon used here:</strong> ${hz.terrain ? 'NASA LOLA terrain, 720 directions.' : 'a smooth Moon. Terrain is not included for this point yet.'}</li>
+    <li><strong>Horizon used here:</strong> ${hz.terrain ? 'NASA LOLA terrain, 720 directions.' : 'a smooth Moon. Our terrain maps cover the south polar cap down to 80° S.'}</li>
     <li><strong>Eclipses are included.</strong> When the Earth passes in front of the Sun the sunlight drops, even with the Sun high in the sky.</li>
     <li><strong>Not included:</strong> lander tilt, panel pointing, temperature, relay satellites and ground station schedules.</li>
   </ul>`;
@@ -469,8 +516,17 @@ function renderSlip() {
   $('slipNote').textContent = text;
 }
 
+function drawMap() {
+  if (!state.map || !current) return;
+  state.map.draw({
+    sites: state.sites.filter((x) => x.lat < -79),
+    selected: { lat: current.def.lat, lon: current.def.lon },
+  });
+}
+
 function renderAll() {
   $('date').value = toInputValue(state.t0);
+  drawMap();
   renderSiteInfo();
   renderMetrics();
   renderMethod();
@@ -612,6 +668,35 @@ function bind() {
     recompute();
   });
 
+  // The site picker.
+  const mapHint = 'Move over the map to read coordinates.';
+  $('mapHover').textContent = mapHint;
+  $('map').addEventListener('pointermove', (e) => {
+    if (!state.map) return;
+    const p = state.map.pick(e.clientX, e.clientY);
+    $('mapHover').textContent = `${fmtLatLon(p.lat, p.lon)}. Click to land here.`;
+  });
+  $('map').addEventListener('pointerleave', () => {
+    $('mapHover').textContent = mapHint;
+  });
+  $('map').addEventListener('click', (e) => {
+    if (!state.map) return;
+    const p = state.map.pick(e.clientX, e.clientY);
+    state.siteId = 'custom';
+    state.custom = { lat: Number(p.lat.toFixed(5)), lon: Number(p.lon.toFixed(5)) };
+    $('site').value = 'custom';
+    $('lat').value = state.custom.lat;
+    $('lon').value = state.custom.lon;
+    recompute();
+  });
+  document.querySelectorAll('.mapZoom').forEach((b) =>
+    b.addEventListener('click', () => {
+      if (!state.map) return;
+      state.map.setView(b.dataset.view);
+      document.querySelectorAll('.mapZoom').forEach((o) => o.classList.toggle('on', o === b));
+    }),
+  );
+
   // Scrub the timeline.
   const tl = $('tl');
   const seek = (e) => {
@@ -682,6 +767,14 @@ async function main() {
   state.eph = eph;
   state.sites = sites.sites;
   state.validation = await fetch('data/validation.json').then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  // The site picker needs only the terrain manifest and two pictures; the grids load on first use.
+  const tm = await fetch('data/terrain/manifest.json').then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  if (tm) {
+    state.hasTerrain = true;
+    state.map = new MapView($('map'), tm, 'data/terrain/');
+    state.map.ready.then(drawMap).catch((err) => console.warn(err));
+    $('pickerPanel').hidden = false;
+  }
   // Terrain horizons exist for some sites; the index tells which.
   try {
     const index = await fetch('data/horizons/index.json').then((r) => (r.ok ? r.json() : {}));
