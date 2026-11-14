@@ -1,5 +1,5 @@
 {
- "made": "2026-11-14T13:23Z",
+ "made": "2026-11-14T13:57Z",
  "longTerm": {
   "made": "2026-11-14T13:22Z",
   "definition": "share of hourly steps with any part of the disc above the terrain",
@@ -152,6 +152,96 @@
      }
     }
    }
+  ]
+ },
+ "longTermRandom": {
+  "source": "NASA Goddard PGDA product 69, AVGVISIB_85S_060M_201608 (Sun) and _EARTH",
+  "sourceUrl": "https://pgda.gsfc.nasa.gov/products/69",
+  "points": 150,
+  "within_km_of_pole": 140,
+  "span": "18.6 years from 2021-01-01, 163048 hourly steps",
+  "definition": "share of steps with any part of the disc above the terrain",
+  "results": {
+   "mast_0_m": {
+    "sun_all_points": {
+     "n": 150,
+     "mean_difference_points": 0.28,
+     "rms_points": 1.98,
+     "median_abs_points": 0.2,
+     "within_5_points": 0.96,
+     "within_10_points": 0.987,
+     "correlation": 0.991
+    },
+    "sun_where_nasa_neighbours_agree_within_5_points": {
+     "n": 114,
+     "mean_difference_points": 0.26,
+     "rms_points": 0.74,
+     "median_abs_points": 0.11,
+     "within_5_points": 1,
+     "within_10_points": 1,
+     "correlation": 0.999
+    },
+    "sun_where_nasa_neighbours_differ_more": {
+     "n": 36,
+     "mean_difference_points": 0.36,
+     "rms_points": 3.83,
+     "median_abs_points": 1.38,
+     "within_5_points": 0.833,
+     "within_10_points": 0.944,
+     "correlation": 0.948
+    },
+    "earth_all_points": {
+     "n": 150,
+     "mean_difference_points": 0.02,
+     "rms_points": 2.51,
+     "median_abs_points": 0.16,
+     "within_5_points": 0.967,
+     "within_10_points": 0.987,
+     "correlation": 0.993
+    }
+   },
+   "mast_2_m": {
+    "sun_all_points": {
+     "n": 150,
+     "mean_difference_points": 1.35,
+     "rms_points": 3.03,
+     "median_abs_points": 0.29,
+     "within_5_points": 0.92,
+     "within_10_points": 0.98,
+     "correlation": 0.983
+    },
+    "sun_where_nasa_neighbours_agree_within_5_points": {
+     "n": 114,
+     "mean_difference_points": 0.54,
+     "rms_points": 1,
+     "median_abs_points": 0.2,
+     "within_5_points": 0.991,
+     "within_10_points": 1,
+     "correlation": 0.999
+    },
+    "sun_where_nasa_neighbours_differ_more": {
+     "n": 36,
+     "mean_difference_points": 3.9,
+     "rms_points": 5.92,
+     "median_abs_points": 2.92,
+     "within_5_points": 0.694,
+     "within_10_points": 0.917,
+     "correlation": 0.929
+    },
+    "earth_all_points": {
+     "n": 150,
+     "mean_difference_points": 0.89,
+     "rms_points": 2.93,
+     "median_abs_points": 0.19,
+     "within_5_points": 0.947,
+     "within_10_points": 0.973,
+     "correlation": 0.991
+    }
+   }
+  },
+  "nasa_sun_share_range": [
+   0,
+   0.5
   ]
  },
  "horizons": {

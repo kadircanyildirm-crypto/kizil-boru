@@ -439,6 +439,11 @@ function renderValidation() {
         <td>${pct(r.nasaEarth)}</td><td>${pct(o['2'].earth)}</td></tr>`;
     })
     .join('');
+  const rr = v.longTermRandom;
+  if (rr) {
+    const g = rr.results.mast_0_m;
+    $('longTermIntro').innerHTML += ` At ${rr.points} random points within ${rr.within_km_of_pole} km of the pole, for an observer on the ground, our sunlight share differs from NASA's map by ${g.sun_all_points.median_abs_points} points in the middle case, ${Math.round(100 * g.sun_all_points.within_5_points)}% of the points are within 5 points, and the correlation is ${g.sun_all_points.correlation}. For Earth visibility the middle difference is ${g.earth_all_points.median_abs_points} points. The table below shows our listed sites, which include the hardest cases.`;
+  }
   $('longTermNote').textContent =
     'Earth visibility agrees to about one point everywhere. Sunlight agrees to a few points on plains and slopes. On the sharp, well lit ridges it does not, and it cannot: there NASA\'s own neighbouring pixels differ by tens of points, and so do our numbers for a panel on the ground and one 10 m up. On those ridges a few metres decide the answer, and no single percentage should be trusted.';
 }

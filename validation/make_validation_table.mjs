@@ -167,9 +167,13 @@ function durationCheck() {
 // Made by validation/compare_pgda.mjs; included here when that has been run.
 const longTerm = existsSync(new URL('./result_pgda.json', import.meta.url)) ? readJson('validation/result_pgda.json') : null;
 
+// 6. The same comparison at random points (validation/compare_pgda_random.*).
+const longTermRandom = existsSync(new URL('./result_pgda_random.json', import.meta.url)) ? readJson('validation/result_pgda_random.json') : null;
+
 const out = {
   made: new Date().toISOString().slice(0, 16) + 'Z',
   longTerm,
+  longTermRandom,
   horizons: horizonsCheck(),
   apollo: apolloCheck(),
   eclipse: eclipseCheck(),
