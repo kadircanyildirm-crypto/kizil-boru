@@ -170,8 +170,27 @@ for (const key of ['c1_2m', 'c2_2m', 's_2m_illum', 's_2m_visib']) {
   console.log(`  within 100 m: average illumination ${r1(lo)}% to ${r1(hi)}%`);
 }
 
+// The same points with NASA's 10 m map near the observer (validation/glaser_points_10m.py).
+const results10m = [];
+for (const key of ['c1_2m', 'c2_2m', 's_2m_illum', 's_2m_visib']) {
+  const path = `validation/cache/glaser10m_${key}.json`;
+  if (!existsSync(new URL('../' + path, import.meta.url))) continue;
+  const f = readJson(path);
+  const track = sunTrack(f.lat, f.lon, f.centre['2'].ground_m);
+  const atPoint = measure(track, new Horizon(f.centre['2'].horizon_deg));
+  let best = null;
+  for (const p of f.grid) {
+    const m = measure(track, new Horizon(p.horizon_deg), 9);
+    if (!best || m.avgIllum > best.m.avgIllum) best = { p, m };
+  }
+  results10m.push({ key, published: f.published_2m, ours: atPoint, bestWithin100m: { ...best.m, offset_m: Math.round(Math.hypot(best.p.dx, best.p.dy)) } });
+  const g = f.published_2m;
+  console.log(`10 m map, ${key.padEnd(11)} Gläser ${g[0]}% ${g[1]}% ${g[2]} h | ours at the point ${r1(atPoint.avgIllum)}% ${r1(atPoint.visibility)}% ${atPoint.maxShadowH} h | best within 100 m ${r1(best.m.avgIllum)}% ${r1(best.m.visibility)}% ${best.m.maxShadowH} h`);
+}
+
 writeFileSync(new URL('./result_glaser.json', import.meta.url), JSON.stringify({
   results2m,
+  results10m,
   made: new Date().toISOString().slice(0, 16) + 'Z',
   source: 'Gläser et al., Illumination conditions at the lunar poles: implications for future exploration, Table 1',
   sourceUrl: 'https://ntrs.nasa.gov/citations/20170007365',

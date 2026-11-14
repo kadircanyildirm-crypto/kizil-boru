@@ -394,7 +394,7 @@ function renderSiteInfo() {
       : 'the 80 m map within 12 km of the point, thinned copies beyond';
     $('skyNote').textContent = `Horizon from NASA LOLA terrain, read in your browser: ${maps}. Against horizons from the full maps this one is off by about ${hz.info.err.rms}° on average and ${hz.info.err.worst}° at worst. ${seen}, ground at ${Math.round(hz.groundM)} m. ${scale}`;
   } else {
-    $('skyNote').textContent = `Horizon from NASA LOLA terrain (${hz.info.dem.join(', ')}). ${seen}, ground at ${Math.round(hz.groundM)} m. Features smaller than the map pixels are not in it. ${scale}`;
+    $('skyNote').textContent = `Horizon from terrain maps (${hz.info.dem.join('; ')}). ${seen}, ground at ${Math.round(hz.groundM)} m. Features smaller than the map pixels are not in it. ${scale}`;
   }
 }
 
@@ -405,7 +405,8 @@ function renderMethod() {
       We checked 6,430 values against the <a href="https://ssd.jpl.nasa.gov/horizons/" target="_blank" rel="noopener">JPL Horizons System</a>: the largest difference is 0.0002°.</li>
     <li><strong>Durations</strong> were checked against an independent step by step SPICE calculation over 90 days: the largest difference is a quarter of an hour.</li>
     <li><strong>No atmosphere, no refraction.</strong> The horizon is the terrain or the edge of the lunar sphere.</li>
-    <li><strong>Horizon used here:</strong> ${hz.terrain ? 'NASA LOLA terrain, 720 directions.' : 'a smooth Moon. Our terrain maps cover the south polar cap down to 80° S.'}</li>
+    <li><strong>Horizon used here:</strong> ${hz.terrain ? 'terrain maps, 720 directions: NASA LOLA near the south pole, SLDEM2015 (LOLA combined with JAXA Kaguya images) elsewhere.' : 'a smooth Moon. Terrain is included for the listed sites and for points you click near the south pole.'}</li>
+    <li><strong>Why the range uses 0.1°:</strong> on the polar ridges, going from NASA's 20 m map to its 10 m map moves the horizon by 0.09° on average (95% of directions within 0.24°).</li>
     <li><strong>Eclipses are included.</strong> When the Earth passes in front of the Sun the sunlight drops, even with the Sun high in the sky.</li>
     <li><strong>Not included:</strong> lander tilt, panel pointing, temperature, relay satellites and ground station schedules.</li>
   </ul>`;
@@ -451,7 +452,7 @@ function renderValidation() {
   rows.push([
     'Daylight from touchdown to sunset, Blue Ghost Mission 1 ***',
     `${d.publishedHours} h · ${link('Firefly Aerospace', d.sourceUrl)}`,
-    `${d.oursHours} h on a smooth Moon`,
+    d.terrain ? `${d.oursHours} h with terrain (${d.smoothHours} h on a smooth Moon)` : `${d.oursHours} h on a smooth Moon`,
     signed(Number((d.oursHours - d.publishedHours).toFixed(1)), ' h'),
   ]);
   rows.push([
@@ -465,7 +466,7 @@ function renderValidation() {
   $('validationNote').innerHTML = `
     <p>* NASA's Apollo 16 summary says the launch window aimed at a Sun elevation of 11.9° and that the lander stayed in orbit six hours longer than planned. Our value is for the real touchdown time. Six hours of slip moved the Sun by almost 3°.</p>
     <p>** Firefly's page gives the times as CST. Texas was on daylight time that day, and NASA's times for this eclipse only fit UTC−5, so we read 12 am as 05:00 UTC.</p>
-    <p>*** We have no terrain for this site. A western horizon about 1° high would explain the gap. That is our reading, not a published number.</p>`;
+    <p>*** ${d.terrain ? `With the SLDEM2015 terrain horizon the gap shrank from ${(d.smoothHours - d.publishedHours).toFixed(1)} h to ${(d.oursHours - d.publishedHours).toFixed(1)} h. Firefly does not say how it counted daylight; counting until half of the Sun is gone gives ${d.oursHalfDiscHours} h.` : 'We have no terrain for this site.'}</p>`;
 
   const rg = v.ridges;
   if (rg && rg.results2m && rg.results2m.length) {
@@ -660,7 +661,8 @@ function renderAll() {
   $('date').value = toInputValue(state.t0);
   drawMap();
   // The surroundings check belongs to one scenario; a new scenario clears it.
-  $('around').hidden = !(state.hasTerrain && current.hz.terrain);
+  // The browser can read terrain only inside the south polar cap.
+  $('around').hidden = !(state.hasTerrain && current.hz.terrain && current.def.lat < -80.5);
   $('aroundBody').hidden = true;
   aroundCells = null;
   aroundRun++;

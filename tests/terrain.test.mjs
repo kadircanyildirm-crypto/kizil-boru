@@ -80,7 +80,9 @@ test('browser horizon agrees with the horizon from the full maps', { skip: !have
   const terrain = loadTerrainFromDisk();
   terrain.tiles20 = null; // this test covers the 80 m path, used away from the pole
   const index = readJson('data/horizons/index.json');
-  const sites = readJson('data/sites.json').sites.filter((s) => index[s.id]);
+  const sites = readJson('data/sites.json').sites.filter(
+    (s) => index[s.id] && existsSync(new URL('tests/fixtures/horizons80/' + index[s.id], root)),
+  );
   let sumSq = 0;
   let count = 0;
   let worst = 0;

@@ -86,8 +86,8 @@
         <select id="horizonErr">
           <option value="0">nothing, no range</option>
           <option value="0.05">0.05°</option>
-          <option value="0.1" selected>0.1°</option>
-          <option value="0.25">0.25°</option>
+          <option value="0.1" selected>0.1°, typical map difference</option>
+          <option value="0.25">0.25°, 95% of map differences</option>
           <option value="0.5">0.5°</option>
           <option value="1">1°</option>
         </select>
@@ -125,7 +125,7 @@
               <canvas id="aroundCanvas"></canvas>
               <div>
                 <p id="aroundText" class="aroundText"></p>
-                <p class="hint">Each square is a landing spot, laid out like the map. Colour and the first number: share of the mission with sunlight. Second number: longest darkness. The white frame is the target. Click a square to move the landing there. The terrain map has 80 m pixels, so this shows how the answer changes across the ground, not the effect of boulders or small craters.</p>
+                <p class="hint">Each square is a landing spot, laid out like the map. Colour and the first number: share of the mission with sunlight. Second number: longest darkness. The white frame is the target. Click a square to move the landing there. The terrain maps have 20 m pixels near the pole and 80 m pixels further out, so this shows how the answer changes across the ground, not the effect of boulders or small craters.</p>
               </div>
             </div>
           </div>

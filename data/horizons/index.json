@@ -3,5 +3,17 @@
  "connecting-ridge-c1": "connecting-ridge-c1.json",
  "connecting-ridge-c2": "connecting-ridge-c2.json",
  "im2-athena": "im2-athena.json",
- "im1-odysseus": "im1-odysseus.json"
+ "im1-odysseus": "im1-odysseus.json",
+ "apollo-11": "apollo-11.json",
+ "apollo-12": "apollo-12.json",
+ "apollo-14": "apollo-14.json",
+ "apollo-15": "apollo-15.json",
+ "apollo-16": "apollo-16.json",
+ "apollo-17": "apollo-17.json",
+ "blue-ghost-1": "blue-ghost-1.json",
+ "slim": "slim.json",
+ "hakuto-r-m1": "hakuto-r-m1.json",
+ "reiner-gamma": "reiner-gamma.json",
+ "change-6": "change-6.json",
+ "chandrayaan-3": "chandrayaan-3.json"
 }

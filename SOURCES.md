@@ -24,6 +24,9 @@ it is used for. Addresses were read during the hackathon, on 14 November 2026.
 | NASA CLPS press kit, February 2025 | Landing sites of upcoming CLPS flights: Reiner Gamma for IM-3, Mons Mouton for Griffin Mission 1. | https://nasa.gov/wp-content/uploads/2025/02/np-2025-02-005-jsc-clps-intuitive-machines-press-kit-508-2-25-25.pdf |
 | NASA mission blog, 6 March 2025, and NASA's Odysseus image release | Touchdown times of IM-2 Athena and IM-1 Odysseus. | https://www.nasa.gov/blogs/missions/2025/03/06/intuitive-machines-mission-lands-near-south-pole-carrying-nasa-science/ |
 | USGS Gazetteer of Planetary Nomenclature (IAU names) | Centre of Reiner Gamma. | https://planetarynames.wr.usgs.gov/Feature/4987 |
+| SLDEM2015, the merged LOLA and SELENE (Kaguya) Terrain Camera elevation model, 512 and 128 pixels per degree, NASA PDS Geosciences Node data at MIT | Terrain horizons of the listed sites between 60 S and 60 N. Read over HTTP range requests, only around each site (about 15 MB per site). Kaguya is a JAXA mission. | https://pgda.gsfc.nasa.gov/products/54 and http://imbrium.mit.edu/DATA/SLDEM2015/ |
+| LOLA 60 m south pole elevation model `LDEM_60S_60MPP_ADJ.TIF`, NASA Goddard PGDA | Ground within 25 km of Chandrayaan-3. | https://pgda.gsfc.nasa.gov/products/90 |
+| LOLA 10 m south pole elevation model `LDEM_83S_10MPP_ADJ.TIF`, NASA Goddard PGDA | Measuring how much the ridge horizons change from the 20 m to the 10 m map; that measured change sets the default range on the page. | https://pgda.gsfc.nasa.gov/products/90 |
 
 ## Other sources
 
@@ -59,6 +62,9 @@ The page itself uses no third party library.
   Rover. NASA NTRS 20220008301. https://ntrs.nasa.gov/citations/20220008301 .
   The 50 hour shadow survival example and the constraint "lighting when Earth
   below horizon".
+- Barker, M. K., et al. (2016). A new lunar digital elevation model from the Lunar
+  Orbiter Laser Altimeter and SELENE Terrain Camera. Icarus, 273, 346-355.
+  https://doi.org/10.1016/j.icarus.2015.07.039 . SLDEM2015.
 - NASA (2023). Lunar Surface Data Book, ACD-50044 Revision A. NASA NTRS
   20230007818. https://ntrs.nasa.gov/citations/20230007818 . The 85 hour and
   150 hour darkness figures.

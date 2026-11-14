@@ -117,19 +117,35 @@ function eclipseCheck() {
   };
 }
 
-// 3b. Daylight from touchdown to sunset at the Blue Ghost site, on a smooth Moon.
+// 3b. Daylight from touchdown to sunset at the Blue Ghost site: on a smooth Moon,
+// and with the SLDEM2015 terrain horizon (pipeline/make_horizons_sldem.py).
 function daylightCheck() {
   const s = sites['blue-ghost-1'];
-  const site = makeSite(s.lat, s.lon, s.groundM || 0, 2);
-  const flat = Horizon.smooth(2);
   const landing = Date.parse(s.landed) / 1000;
-  const sc = scan(eph, site, flat, Date.parse('2025-03-15T00:00:00Z') / 1000, Date.parse('2025-03-18T00:00:00Z') / 1000, 600, DEFAULT_RULES);
-  const sunset = summarize(eph, site, flat, sc).intervals.sun[0].end;
+  const sunsetWith = (horizon, groundM, rules) => {
+    const site = makeSite(s.lat, s.lon, groundM, 2);
+    const sc = scan(eph, site, horizon, Date.parse('2025-03-15T00:00:00Z') / 1000, Date.parse('2025-03-18T00:00:00Z') / 1000, 300, rules);
+    return summarize(eph, site, horizon, sc).intervals.sun[0].end;
+  };
+  const smooth = sunsetWith(Horizon.smooth(2), s.groundM || 0, DEFAULT_RULES);
+  const terrainFile = new URL('../data/horizons/blue-ghost-1.json', import.meta.url);
+  let terrain = null;
+  let terrainHalf = null;
+  if (existsSync(terrainFile)) {
+    const hz = readJson('data/horizons/blue-ghost-1.json');
+    terrain = sunsetWith(new Horizon(hz.masts['2']), hz.ground_m, DEFAULT_RULES);
+    terrainHalf = sunsetWith(new Horizon(hz.masts['2']), hz.ground_m, { ...DEFAULT_RULES, sunMinFraction: 0.5 });
+  }
+  const h = (t) => Number(((t - landing) / 3600).toFixed(1));
   return {
     site: s.name,
     landing: s.landed,
-    sunsetSmoothMoon: iso(sunset),
-    oursHours: Number(((sunset - landing) / 3600).toFixed(1)),
+    sunsetSmoothMoon: iso(smooth),
+    smoothHours: h(smooth),
+    sunsetTerrain: terrain ? iso(terrain) : null,
+    oursHours: terrain ? h(terrain) : h(smooth),
+    oursHalfDiscHours: terrainHalf ? h(terrainHalf) : null,
+    terrain: !!terrain,
     // Same page: "completing more than 14 days of surface operations (346 hours of daylight)"
     publishedHours: 346,
     source: 'Firefly Aerospace, Blue Ghost Mission 1 live updates',

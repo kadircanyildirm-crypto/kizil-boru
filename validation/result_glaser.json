@@ -125,7 +125,85 @@
    ]
   }
  ],
- "made": "2026-11-14T14:34Z",
+ "results10m": [
+  {
+   "key": "c1_2m",
+   "published": [
+    88,
+    92.1,
+    112
+   ],
+   "ours": {
+    "avgIllum": 86.98323421179316,
+    "visibility": 91.60848733744011,
+    "maxShadowH": 114
+   },
+   "bestWithin100m": {
+    "avgIllum": 87.56535816680602,
+    "visibility": 91.59936116814967,
+    "maxShadowH": 184,
+    "offset_m": 28
+   }
+  },
+  {
+   "key": "c2_2m",
+   "published": [
+    78.1,
+    82,
+    165
+   ],
+   "ours": {
+    "avgIllum": 78.07337397223827,
+    "visibility": 82.04312114989733,
+    "maxShadowH": 165
+   },
+   "bestWithin100m": {
+    "avgIllum": 78.10835848591543,
+    "visibility": 82.07278120009126,
+    "maxShadowH": 164,
+    "offset_m": 20
+   }
+  },
+  {
+   "key": "s_2m_illum",
+   "published": [
+    85.5,
+    89.4,
+    66
+   ],
+   "ours": {
+    "avgIllum": 84.00673857519332,
+    "visibility": 88.94763860369609,
+    "maxShadowH": 67
+   },
+   "bestWithin100m": {
+    "avgIllum": 85.23162256134201,
+    "visibility": 89.46269678302532,
+    "maxShadowH": 66,
+    "offset_m": 28
+   }
+  },
+  {
+   "key": "s_2m_visib",
+   "published": [
+    82.1,
+    89.8,
+    65
+   ],
+   "ours": {
+    "avgIllum": 81.1250755179405,
+    "visibility": 88.24036048368697,
+    "maxShadowH": 81
+   },
+   "bestWithin100m": {
+    "avgIllum": 83.60300106937748,
+    "visibility": 89.29557380789413,
+    "maxShadowH": 100,
+    "offset_m": 113
+   }
+  }
+ ],
+ "made": "2026-11-14T15:04Z",
  "source": "Gläser et al., Illumination conditions at the lunar poles: implications for future exploration, Table 1",
  "sourceUrl": "https://ntrs.nasa.gov/citations/20170007365",
  "span": "2017-01-01 to 2037-01-01, hourly, surface level unless stated",
@@ -158,14 +236,14 @@
    },
    "ours": {
     "map80_ground": {
-     "avgIllum": 67.43555183639826,
-     "visibility": 73.27344284736482,
-     "maxShadowH": 308
+     "avgIllum": 46.07855204445156,
+     "visibility": 53.51300479123888,
+     "maxShadowH": 699
     },
     "map80_2m": {
-     "avgIllum": 85.19343962397305,
-     "visibility": 89.87109285877253,
-     "maxShadowH": 129
+     "avgIllum": 85.63932545202022,
+     "visibility": 90.4072553045859,
+     "maxShadowH": 127
     },
     "map20_ground": {
      "avgIllum": 46.07855204445156,
@@ -221,13 +299,13 @@
    },
    "ours": {
     "map80_ground": {
-     "avgIllum": 60.685609028358535,
-     "visibility": 66.86116814966918,
-     "maxShadowH": 549
+     "avgIllum": 54.74394377858075,
+     "visibility": 61.10825918320785,
+     "maxShadowH": 702
     },
     "map80_2m": {
-     "avgIllum": 77.90825064541565,
-     "visibility": 81.8896874287018,
+     "avgIllum": 78.00281506699457,
+     "visibility": 81.96554871092859,
      "maxShadowH": 165
     },
     "map20_ground": {
@@ -292,14 +370,14 @@
    },
    "ours": {
     "map80_ground": {
-     "avgIllum": 48.739670354254,
-     "visibility": 51.50981063198722,
-     "maxShadowH": 386
+     "avgIllum": 74.25229614150392,
+     "visibility": 79.7056810403833,
+     "maxShadowH": 284
     },
     "map80_2m": {
-     "avgIllum": 61.57654148735716,
-     "visibility": 65.94455852156058,
-     "maxShadowH": 307
+     "avgIllum": 83.75222802545296,
+     "visibility": 88.49075975359342,
+     "maxShadowH": 151
     },
     "map20_ground": {
      "avgIllum": 74.25229614150392,
