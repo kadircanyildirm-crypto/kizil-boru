@@ -84,3 +84,7 @@ def main():
 
 if __name__ == "__main__":
     main()
+    # GDAL's network layer can keep Python from exiting on Windows; leave directly.
+    import sys
+    sys.stdout.flush()
+    os._exit(0)
