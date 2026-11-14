@@ -133,6 +133,20 @@ The page's default range ("horizon off by 0.1 deg") is the measured 20 m to
 10 m difference. The finer map does not bring us closer to the published
 ridge values, because that study used a 20 m map too.
 
+## The forgiveness map
+
+| What | Value |
+|---|---|
+| Points | 102,400 around the pole, 25,600 on Mons Mouton, 250 m apart |
+| Landing days per point | 365, from 1 December 2026 to 30 November 2027 |
+| Computing time | 14 minutes and 3 minutes on 12 processor threads |
+| Agreement with the page's own engine, 24 random cells | 96.6% of the 58 non-trivial values within 5 points, median difference 0; worst 15 points, on Mons Mouton, where the map uses the 20 m map and the browser the 80 m map |
+| Around the pole, 14 day mission, 150 hour limit | the median spot survives on 13% of the landing days; the best spots on all of them |
+| At the IM-2 Athena landing site, same mission, landing within 250 m | 35% of the landing days |
+
+A 6 day mission cannot hold 150 hours of darkness, so that combination is met
+everywhere; the page says so.
+
 ## What we could not measure
 
 Whether people find it useful. That needs people. A short test with a
