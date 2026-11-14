@@ -112,15 +112,21 @@ export function drawSky(canvas, m) {
   const w = W - padL - padR;
   const h = H - padT - padB;
 
-  // Vertical range: the horizon, the Sun and the Earth, with a little room.
+  // Vertical range: the horizon and the Sun's path decide it, so the band where sunlight is won or
+  // lost stays large. Near the pole the Earth swings about 7° up and down each month; letting that set
+  // the scale squeezed the horizon into a thin strip. Its path is cut at the edges instead, and when the
+  // Earth itself is out of the picture an arrow at the edge and its label say so.
   let hi = Math.max(m.horizon.max, 2);
   let lo = Math.min(m.horizon.min, -1);
-  for (const p of m.sunTrack) hi = Math.max(hi, p.el);
-  for (const p of m.earthTrack) hi = Math.max(hi, p.el);
-  // Keep the Earth and the Sun in the picture when they are a little below the
-  // horizon, which is when people most want to see them.
-  for (const b of [m.sun, m.earth]) if (b.el > -10) lo = Math.min(lo, b.el - b.radius);
-  for (const p of m.earthTrack) if (p.el > -10) lo = Math.min(lo, p.el);
+  for (const p of m.sunTrack) {
+    hi = Math.max(hi, p.el);
+    if (p.el > -10) lo = Math.min(lo, p.el);
+  }
+  if (m.sun.el > -10) lo = Math.min(lo, m.sun.el - m.sun.radius);
+  // Away from the pole the Earth stands high; keep it in the picture there.
+  if (Math.abs(m.earth.el) > 15) {
+    for (const p of m.earthTrack) if (p.el > -10) hi = Math.max(hi, p.el);
+  }
   const room = Math.max(1, 0.12 * (hi - lo));
   hi = Math.min(90, hi + room);
   lo = Math.max(-12, lo - room);
@@ -162,7 +168,7 @@ export function drawSky(canvas, m) {
     const level = Math.abs(e) < 1e-9;
     ctx.strokeStyle = level ? C.level : C.grid;
     ctx.lineWidth = 1;
-    ctx.setLineDash(level ? [5, 4] : []);
+    ctx.setLineDash([]);
     ctx.beginPath();
     ctx.moveTo(padL, y);
     ctx.lineTo(padL + w, y);
@@ -178,6 +184,68 @@ export function drawSky(canvas, m) {
   ctx.beginPath();
   ctx.rect(padL, padT, w, h);
   ctx.clip();
+
+  // Labels do not overlap: each takes a box. The Sun's and the Earth's labels are placed first;
+  // the others move up or down to fit, and optional ones are left out when there is no room.
+  const placed = [];
+  const boxFor = (text, x, y, align, font) => {
+    ctx.font = font;
+    const tw = ctx.measureText(text).width;
+    const fs = Number((/(\d+(?:\.\d+)?)px/.exec(font) || [0, 12])[1]);
+    const x0 = align === 'left' ? x : align === 'right' ? x - tw : x - tw / 2;
+    return { x0: x0 - 4, x1: x0 + tw + 4, y0: y - fs * 0.7, y1: y + fs * 0.7 };
+  };
+  const free = (b) => !placed.some((p) => b.x0 < p.x1 && b.x1 > p.x0 && b.y0 < p.y1 && b.y1 > p.y0);
+  const inside = (b) => b.y0 >= padT && b.y1 <= padT + h;
+  const place = (text, x, y, color, align, font, optional, shifts = [0, -16, 16, -32, 32]) => {
+    for (const dy of optional ? [0] : shifts) {
+      const b = boxFor(text, x, y + dy, align, font);
+      if (!inside(b) || !free(b)) continue;
+      placed.push(b);
+      label(ctx, text, x, y + dy, color, align, font);
+      return true;
+    }
+    if (optional) return false;
+    placed.push(boxFor(text, x, y, align, font));
+    label(ctx, text, x, y, color, align, font);
+    return true;
+  };
+
+  // Names and how far above or below the horizon each body is.
+  const describe = (b, name) => {
+    const c = b.clearance;
+    if (b.up) return `${name} · ${Math.abs(c).toFixed(1)}° above the horizon`;
+    if (name === 'Sun' && b.eclipsed >= 1 && b.overHorizon > 0) return 'Sun · hidden by the Earth (eclipse)';
+    return `${name} · hidden, ${Math.abs(c).toFixed(1)}° below the horizon`;
+  };
+  const posOf = (b) => ({ x: X(b.az), y: Y(b.el), r: Math.max(4.5, Math.min(40, b.radius * ppd)) });
+  const reserve = (b, name, color) => {
+    const pos = posOf(b);
+    const font = '600 12px system-ui, sans-serif';
+    let text = describe(b, name);
+    const x = Math.min(Math.max(pos.x, padL + 120), padL + w - 120);
+    let ys;
+    if (pos.y > padT + h) {
+      text += ', below the picture';
+      ys = [padT + h - 12, padT + h - 28];
+    } else if (pos.y < padT) {
+      text += ', above the picture';
+      ys = [padT + 12, padT + 28];
+    } else {
+      ys = [pos.y - pos.r - 12, pos.y + pos.r + 16, pos.y - pos.r - 28, pos.y + pos.r + 32];
+    }
+    for (const y of ys) {
+      const bx = boxFor(text, x, y, 'center', font);
+      if (inside(bx) && free(bx)) {
+        placed.push(bx);
+        return { text, x, y, color, font };
+      }
+    }
+    placed.push(boxFor(text, x, ys[0], 'center', font));
+    return { text, x, y: ys[0], color, font };
+  };
+  const sunLabel = reserve(m.sun, 'Sun', C.sun);
+  const earthLabel = reserve(m.earth, 'Earth', C.earth);
 
   // Ground, with the horizon line on top.
   const groundPath = () => {
@@ -256,7 +324,7 @@ export function drawSky(canvas, m) {
       ctx.fill();
       if (p.label && weekLabels) {
         ctx.globalAlpha = p.up ? 0.85 : 0.55;
-        label(ctx, p.label, X(p.az), Y(p.el) - 10, color, 'center', '10.5px system-ui, sans-serif');
+        place(p.label, X(p.az), Y(p.el) - 10, color, 'center', '10.5px system-ui, sans-serif', true);
       }
     }
     ctx.globalAlpha = 1;
@@ -266,7 +334,6 @@ export function drawSky(canvas, m) {
   drawTrack(m.sunTrack, C.sun, true);
 
   // Where the next set or rise happens.
-  const used = [];
   const eventMark = (ev, color) => {
     if (!ev) return;
     const x = X(ev.az);
@@ -276,11 +343,8 @@ export function drawSky(canvas, m) {
     ctx.beginPath();
     ctx.arc(x, y, 5.5, 0, 6.2832);
     ctx.stroke();
-    let ly = y - 14;
-    for (const u of used) if (Math.abs(u[0] - x) < 150 && Math.abs(u[1] - ly) < 14) ly -= 16;
-    used.push([x, ly]);
     const align = x < padL + 90 ? 'left' : x > padL + w - 90 ? 'right' : 'center';
-    label(ctx, ev.text, x, ly, color, align, '600 11.5px system-ui, sans-serif');
+    place(ev.text, x, y - 14, color, align, '600 11.5px system-ui, sans-serif', false, [0, -16, 30, -32, 46]);
   };
   eventMark(m.earthEvent, C.earth);
   eventMark(m.sunEvent, C.sun);
@@ -311,7 +375,7 @@ export function drawSky(canvas, m) {
       const d = m.distKm[k];
       const txt = d < 1 ? `ridge ${Math.round(d * 1000)} m away` : `ridge ${d.toFixed(d < 10 ? 1 : 0)} km away`;
       const right = x > padL + w - 120;
-      label(ctx, txt, right ? x - 6 : x + 6, yh + 13, C.strong, right ? 'right' : 'left', '10.5px system-ui, sans-serif');
+      place(txt, right ? x - 6 : x + 6, yh + 13, C.strong, right ? 'right' : 'left', '10.5px system-ui, sans-serif', true);
     }
   };
   toRidge(m.earth, C.earth, false);
@@ -322,6 +386,18 @@ export function drawSky(canvas, m) {
     const x = X(b.az);
     const y = Y(b.el);
     const r = Math.max(4.5, Math.min(40, b.radius * ppd));
+    if (y < padT - r || y > padT + h + r) {
+      const up = y < padT;
+      const ey = up ? padT + 8 : padT + h - 8;
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.moveTo(x, ey + (up ? -6 : 6));
+      ctx.lineTo(x - 6, ey + (up ? 4 : -4));
+      ctx.lineTo(x + 6, ey + (up ? 4 : -4));
+      ctx.closePath();
+      ctx.fill();
+      return { x, y: up ? padT : padT + h, r };
+    }
     if (b.up && glow) {
       const g = ctx.createRadialGradient(x, y, r * 0.5, x, y, r * 4);
       g.addColorStop(0, 'rgba(255, 220, 110, 0.55)');
@@ -380,25 +456,7 @@ export function drawSky(canvas, m) {
   const ep = disc(m.earth, C.earth, false);
   const sp = disc(m.sun, C.sun, true);
 
-  // Names and how far above or below the horizon each body is.
-  const describe = (b, name) => {
-    const c = b.clearance;
-    if (b.up) return `${name} · ${Math.abs(c).toFixed(1)}° above the horizon`;
-    if (name === 'Sun' && b.eclipsed >= 1 && b.overHorizon > 0) return 'Sun · hidden by the Earth (eclipse)';
-    return `${name} · hidden, ${Math.abs(c).toFixed(1)}° below the horizon`;
-  };
-  const bodyLabel = (pos, b, name, color) => {
-    if (pos.y > padT + h - 4) {
-      label(ctx, `${name} · ${Math.abs(b.el).toFixed(1)}° below this picture`, Math.min(Math.max(pos.x, padL + 110), padL + w - 110), padT + h - 12, color, 'center', '600 12px system-ui, sans-serif');
-      return;
-    }
-    const above = pos.y - pos.r - 12 > padT + 10;
-    const y = above ? pos.y - pos.r - 12 : pos.y + pos.r + 16;
-    const x = Math.min(Math.max(pos.x, padL + 110), padL + w - 110);
-    label(ctx, describe(b, name), x, y, color, 'center', '600 12px system-ui, sans-serif');
-  };
-  bodyLabel(ep, m.earth, 'Earth', C.earth);
-  bodyLabel(sp, m.sun, 'Sun', C.sun);
+  for (const L of [earthLabel, sunLabel]) label(ctx, L.text, L.x, L.y, L.color, 'center', L.font);
   ctx.restore();
 
   // Compass along the bottom.
