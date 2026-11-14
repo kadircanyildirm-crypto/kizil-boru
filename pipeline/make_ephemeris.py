@@ -26,7 +26,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 import spice_ref  # noqa: E402
 
 STEP_S = 6 * 3600
-RANGES = [(1968, 1973), (2020, 2041)]  # [first year, year after the last one)
+RANGES = [(1968, 1973), (2016, 2041)]  # [first year, year after the last one)
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "eph")
 EPOCH = datetime.datetime(1970, 1, 1)
 

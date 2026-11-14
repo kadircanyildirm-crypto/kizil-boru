@@ -1,0 +1,344 @@
+{
+ "results2m": [
+  {
+   "key": "c1_2m",
+   "lat": -89.4398,
+   "lon": 222.83,
+   "published": [
+    88,
+    92.1,
+    112
+   ],
+   "ours": {
+    "avgIllum": 87.82122065116727,
+    "visibility": 92.08247775496235,
+    "maxShadowH": 112
+   },
+   "bestWithin100m": {
+    "avgIllum": 88.28111660105016,
+    "visibility": 91.98266027834816,
+    "maxShadowH": 179,
+    "offset_m": 28
+   },
+   "bestVisibilityWithin100m": {
+    "avgIllum": 87.82784376446116,
+    "visibility": 92.1024412502852,
+    "maxShadowH": 112,
+    "offset_m": 0
+   },
+   "spreadWithin100m": [
+    48.366948175958974,
+    88.28111660105016
+   ]
+  },
+  {
+   "key": "c2_2m",
+   "lat": -89.313,
+   "lon": 245.98,
+   "published": [
+    78.1,
+    82,
+    165
+   ],
+   "ours": {
+    "avgIllum": 78.06462670132504,
+    "visibility": 82.04312114989733,
+    "maxShadowH": 164
+   },
+   "bestWithin100m": {
+    "avgIllum": 78.10519256414186,
+    "visibility": 82.07221081451061,
+    "maxShadowH": 164,
+    "offset_m": 20
+   },
+   "bestVisibilityWithin100m": {
+    "avgIllum": 78.10519256414186,
+    "visibility": 82.07221081451061,
+    "maxShadowH": 164,
+    "offset_m": 20
+   },
+   "spreadWithin100m": [
+    2.5178274512994205,
+    78.10519256414186
+   ]
+  },
+  {
+   "key": "s_2m_illum",
+   "lat": -89.6866,
+   "lon": 197.19,
+   "published": [
+    85.5,
+    89.4,
+    66
+   ],
+   "ours": {
+    "avgIllum": 85.29367942841421,
+    "visibility": 89.42676249144422,
+    "maxShadowH": 66
+   },
+   "bestWithin100m": {
+    "avgIllum": 85.30661597074793,
+    "visibility": 89.4341775039927,
+    "maxShadowH": 67,
+    "offset_m": 0
+   },
+   "bestVisibilityWithin100m": {
+    "avgIllum": 85.02188188562224,
+    "visibility": 89.46098562628337,
+    "maxShadowH": 66,
+    "offset_m": 45
+   },
+   "spreadWithin100m": [
+    26.254918859110028,
+    85.30661597074793
+   ]
+  },
+  {
+   "key": "s_2m_visib",
+   "lat": -89.7815,
+   "lon": 204.7,
+   "published": [
+    82.1,
+    89.8,
+    65
+   ],
+   "ours": {
+    "avgIllum": 80.81985152641114,
+    "visibility": 87.45836185261237,
+    "maxShadowH": 100
+   },
+   "bestWithin100m": {
+    "avgIllum": 83.71373108482344,
+    "visibility": 89.48266027834816,
+    "maxShadowH": 100,
+    "offset_m": 113
+   },
+   "bestVisibilityWithin100m": {
+    "avgIllum": 83.71373108482344,
+    "visibility": 89.48266027834816,
+    "maxShadowH": 100,
+    "offset_m": 113
+   },
+   "spreadWithin100m": [
+    0,
+    83.71373108482344
+   ]
+  }
+ ],
+ "made": "2026-11-14T14:34Z",
+ "source": "Gläser et al., Illumination conditions at the lunar poles: implications for future exploration, Table 1",
+ "sourceUrl": "https://ntrs.nasa.gov/citations/20170007365",
+ "span": "2017-01-01 to 2037-01-01, hourly, surface level unless stated",
+ "definitions": {
+  "avgIllum": "mean visible fraction of the solar disc, percent",
+  "visibility": "share of hours with any part of the Sun visible, percent",
+  "maxShadowH": "longest unbroken run of hours with no part of the Sun visible"
+ },
+ "results": [
+  {
+   "id": "connecting-ridge-c1",
+   "lat": -89.4505,
+   "lon": 222.84,
+   "published": {
+    "glaser": [
+     76,
+     81.3,
+     268
+    ],
+    "mazarico": [
+     89,
+     92.7,
+     141.12
+    ],
+    "speyerer": [
+     64.2,
+     null,
+     308
+    ]
+   },
+   "ours": {
+    "map80_ground": {
+     "avgIllum": 67.43555183639826,
+     "visibility": 73.27344284736482,
+     "maxShadowH": 308
+    },
+    "map80_2m": {
+     "avgIllum": 85.19343962397305,
+     "visibility": 89.87109285877253,
+     "maxShadowH": 129
+    },
+    "map20_ground": {
+     "avgIllum": 46.07855204445156,
+     "visibility": 53.51300479123888,
+     "maxShadowH": 699
+    },
+    "map20_2m": {
+     "avgIllum": 85.63932545202022,
+     "visibility": 90.4072553045859,
+     "maxShadowH": 127
+    },
+    "map20_best_within_100m": {
+     "avgIllum": 70.92479945971101,
+     "visibility": 76.83664156970111,
+     "maxShadowH": 484,
+     "dx": 20,
+     "dy": 40,
+     "offset_m": 45
+    },
+    "map20_spread_within_100m": {
+     "avgIllumMin": 0,
+     "avgIllumMax": 70.92479945971101
+    },
+    "map20_from_error_map": {
+     "avgIllum": [
+      22.98308678276095,
+      74.18213333632599
+     ],
+     "visibility": [
+      27.211955281770475,
+      79.14385124344057
+     ],
+     "maxShadowH": [
+      314,
+      1418
+     ],
+     "medianShiftDeg": 1.4182870986804823
+    }
+   }
+  },
+  {
+   "id": "connecting-ridge-c2",
+   "lat": -89.3157,
+   "lon": 245.94,
+   "published": {
+    "glaser": [
+     75.6,
+     80.6,
+     166
+    ],
+    "mazarico": null,
+    "speyerer": null
+   },
+   "ours": {
+    "map80_ground": {
+     "avgIllum": 60.685609028358535,
+     "visibility": 66.86116814966918,
+     "maxShadowH": 549
+    },
+    "map80_2m": {
+     "avgIllum": 77.90825064541565,
+     "visibility": 81.8896874287018,
+     "maxShadowH": 165
+    },
+    "map20_ground": {
+     "avgIllum": 54.74394377858075,
+     "visibility": 61.10825918320785,
+     "maxShadowH": 702
+    },
+    "map20_2m": {
+     "avgIllum": 78.00281506699457,
+     "visibility": 81.96554871092859,
+     "maxShadowH": 165
+    },
+    "map20_best_within_100m": {
+     "avgIllum": 54.739930027179916,
+     "visibility": 61.10426648414328,
+     "maxShadowH": 702,
+     "dx": 0,
+     "dy": 0,
+     "offset_m": 0
+    },
+    "map20_spread_within_100m": {
+     "avgIllumMin": 0.11543438160762093,
+     "avgIllumMax": 54.739930027179916
+    },
+    "map20_from_error_map": {
+     "avgIllum": [
+      26.398483069010982,
+      80.03677271830317
+     ],
+     "visibility": [
+      33.67898699520876,
+      83.16278804471823
+     ],
+     "maxShadowH": [
+      162,
+      702
+     ],
+     "medianShiftDeg": 1.7010978323487802
+    }
+   }
+  },
+  {
+   "id": "shackleton-rim",
+   "lat": -89.7849,
+   "lon": 203.97,
+   "published": {
+    "glaser": [
+     81,
+     85.5,
+     221
+    ],
+    "mazarico": [
+     86.7,
+     90.5,
+     null
+    ],
+    "speyerer": [
+     71.6,
+     null,
+     145
+    ]
+   },
+   "ours": {
+    "map80_ground": {
+     "avgIllum": 48.739670354254,
+     "visibility": 51.50981063198722,
+     "maxShadowH": 386
+    },
+    "map80_2m": {
+     "avgIllum": 61.57654148735716,
+     "visibility": 65.94455852156058,
+     "maxShadowH": 307
+    },
+    "map20_ground": {
+     "avgIllum": 74.25229614150392,
+     "visibility": 79.7056810403833,
+     "maxShadowH": 284
+    },
+    "map20_2m": {
+     "avgIllum": 83.75222802545296,
+     "visibility": 88.49075975359342,
+     "maxShadowH": 151
+    },
+    "map20_best_within_100m": {
+     "avgIllum": 74.24823506619326,
+     "visibility": 79.7187999087383,
+     "maxShadowH": 284,
+     "dx": 0,
+     "dy": 0,
+     "offset_m": 0
+    },
+    "map20_spread_within_100m": {
+     "avgIllumMin": 0.08321651563603008,
+     "avgIllumMax": 74.24823506619326
+    },
+    "map20_from_error_map": {
+     "avgIllum": [
+      62.979085423043124,
+      81.89578264157987
+     ],
+     "visibility": [
+      68.68469085101529,
+      86.53319644079397
+     ],
+     "maxShadowH": [
+      147,
+      307
+     ],
+     "medianShiftDeg": 0.0020647134329512475
+    }
+   }
+  }
+ ]
+}

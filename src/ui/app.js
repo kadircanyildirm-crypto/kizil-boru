@@ -140,7 +140,7 @@ async function recompute() {
   const hz = await horizonFor(def);
   const res = compute(def, hz, state.t0, state.windowDays, state.rules, state.horizonErrDeg);
   if (!res) {
-    $('momentLabel').textContent = 'This date is outside our tables. They cover 1968 to 1972 and 2020 to 2040.';
+    $('momentLabel').textContent = 'This date is outside our tables. They cover 1968 to 1972 and 2016 to 2040.';
     return;
   }
   current = res;
@@ -463,6 +463,25 @@ function renderValidation() {
     <p>** Firefly's page gives the times as CST. Texas was on daylight time that day, and NASA's times for this eclipse only fit UTC−5, so we read 12 am as 05:00 UTC.</p>
     <p>*** We have no terrain for this site. A western horizon about 1° high would explain the gap. That is our reading, not a published number.</p>`;
 
+  const rg = v.ridges;
+  if (rg && rg.results2m && rg.results2m.length) {
+    const names = { c1_2m: 'Connecting ridge C1', c2_2m: 'Connecting ridge C2', s_2m_illum: 'Shackleton rim, most light', s_2m_visib: 'Shackleton rim, longest sight of the Sun' };
+    $('ridges').hidden = false;
+    $('ridgesIntro').innerHTML = `${link('Gläser et al., Illumination conditions at the lunar poles', rg.sourceUrl)} list the best lit points near the poles, worked out from a 20 m LOLA map, hourly over ${rg.span.split(',')[0].replace(' to ', ' to ')}. We used the same points, the same period, the same definitions and NASA's newer 20 m map.`;
+    $('ridgesRows').innerHTML = rg.results2m
+      .map((r) => {
+        const p = r.published;
+        const o = r.ours;
+        return `<tr><td>${names[r.key] || r.key} (${r.lat.toFixed(4)}°, ${r.lon.toFixed(2)}° E)</td>
+          <td>${p[0].toFixed(1)}%</td><td>${o.avgIllum.toFixed(1)}%</td>
+          <td>${p[1].toFixed(1)}%</td><td>${o.visibility.toFixed(1)}%</td>
+          <td>${p[2]} h</td><td>${o.maxShadowH} h</td></tr>`;
+      })
+      .join('');
+    $('ridgesNote').textContent =
+      'At ground level the answer on a ridge is decided by the first few tens of metres around the observer, which no map resolves: at Connecting ridge C1 our ground level value moves from 46% to 72% depending on whether the ground within 40 m is counted. A panel two metres up is free of that, which is why the page uses 2 m by default and why the listed sites near the pole use the 20 m map.';
+  }
+
   const lt = v.longTerm;
   if (!lt) return;
   const pct = (x) => `${(100 * x).toFixed(1)}%`;
@@ -483,7 +502,7 @@ function renderValidation() {
     $('longTermIntro').innerHTML += ` At ${rr.points} random points within ${rr.within_km_of_pole} km of the pole, for an observer on the ground, our sunlight share differs from NASA's map by ${g.sun_all_points.median_abs_points} points in the middle case, ${Math.round(100 * g.sun_all_points.within_5_points)}% of the points are within 5 points, and the correlation is ${g.sun_all_points.correlation}. For Earth visibility the middle difference is ${g.earth_all_points.median_abs_points} points. The table below shows our listed sites, which include the hardest cases.`;
   }
   $('longTermNote').textContent =
-    'Earth visibility agrees to about one point everywhere. Sunlight agrees to a few points on plains and slopes. On the sharp, well lit ridges it does not, and it cannot: there NASA\'s own neighbouring pixels differ by tens of points, and so do our numbers for a panel on the ground and one 10 m up. On those ridges a few metres decide the answer, and no single percentage should be trusted.';
+    'These NASA maps are for the ground and were made from coarser terrain. Away from the ridges we agree to a few points. On the ridges NASA\'s own neighbouring pixels differ by tens of points, as do our numbers for the ground and for 2 m up; the study above, at the same 20 m detail as ours, is the fairer test there.';
 }
 
 function renderScenarios() {

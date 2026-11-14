@@ -170,8 +170,12 @@ const longTerm = existsSync(new URL('./result_pgda.json', import.meta.url)) ? re
 // 6. The same comparison at random points (validation/compare_pgda_random.*).
 const longTermRandom = existsSync(new URL('./result_pgda_random.json', import.meta.url)) ? readJson('validation/result_pgda_random.json') : null;
 
+// 7. The best lit ridges against a published study (validation/compare_glaser.mjs).
+const ridges = existsSync(new URL('./result_glaser.json', import.meta.url)) ? readJson('validation/result_glaser.json') : null;
+
 const out = {
   made: new Date().toISOString().slice(0, 16) + 'Z',
+  ridges,
   longTerm,
   longTermRandom,
   horizons: horizonsCheck(),

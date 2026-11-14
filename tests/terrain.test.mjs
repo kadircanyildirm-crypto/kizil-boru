@@ -45,7 +45,9 @@ test('browser horizon agrees with the horizon from the full maps', { skip: !have
   let count = 0;
   let worst = 0;
   for (const s of sites) {
-    const ref = readJson('data/horizons/' + index[s.id]);
+    // The browser path uses the 80 m map, so it is compared with horizons made from
+    // the full 80 m map (the page itself uses 20 m horizons for some listed sites).
+    const ref = readJson('tests/fixtures/horizons80/' + index[s.id]);
     const got = await terrainHorizon(terrain, s.lat, s.lon, 2);
     assert.ok(Math.abs(got.groundM - ref.ground_m) < 1.0, `${s.id} ground ${got.groundM} vs ${ref.ground_m}`);
     let siteWorst = 0;
