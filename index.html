@@ -196,15 +196,21 @@
           </aside>
 
           <div class="toolMain">
-          <div class="mapAndResults" id="mapArea">
+          <section class="cards summary" aria-label="Results">
             <article class="card" id="marginCard"><h2>Margin</h2><p class="state"></p><p class="detail"></p><p class="next"></p><p class="budget"></p></article>
+            <article class="card" id="sunCard"><h2>Sun</h2><p class="state"></p><p class="detail"></p><p class="next"></p></article>
+            <article class="card" id="earthCard"><h2>Earth</h2><p class="state"></p><p class="detail"></p><p class="next"></p></article>
+            <article class="card" id="linkCard"><h2>Power and contact</h2><p class="state"></p><p class="detail"></p><p class="next"></p></article>
+          </section>
+
+          <div class="mapAndResults" id="mapArea">
           <section class="panel" id="pickerPanel" aria-label="Map" hidden>
             <div class="panelHead">
               <h2>The forgiveness map</h2>
               <div class="row">
-                <button type="button" class="mapZoom on" data-view="pole">Around the pole</button>
+                <button type="button" class="mapZoom on" data-view="pole">Pole</button>
                 <button type="button" class="mapZoom" data-view="mouton">Mons Mouton</button>
-                <button type="button" class="mapZoom" data-view="cap">80° S to the pole</button>
+                <button type="button" class="mapZoom" data-view="cap" title="From 80° S to the pole">Polar cap</button>
               </div>
             </div>
             <div class="pickerBody">
@@ -268,25 +274,19 @@
           <section class="panel" aria-label="Sky">
             <div class="panelHead">
               <h2>The horizon, all the way round</h2>
-              <p class="hint" id="momentLabel"></p>
+              <div class="row skyControls">
+                  <p class="hint" id="momentLabel"></p>
+                  <button type="button" id="playBtn" class="playBtn">Play</button>
+                </div>
             </div>
             <canvas id="sky" role="img" aria-label="Horizon panorama"></canvas>
             <p class="hint" id="skyNote"></p>
           </section>
-          <section class="cards" aria-label="Right now">
-            <article class="card" id="sunCard"><h2>Sun</h2><p class="state"></p><p class="detail"></p><p class="next"></p></article>
-            <article class="card" id="earthCard"><h2>Earth</h2><p class="state"></p><p class="detail"></p><p class="next"></p></article>
-            <article class="card" id="linkCard"><h2>Power and contact</h2><p class="state"></p><p class="detail"></p><p class="next"></p></article>
-          </section>
-          </div>
-          </div>
-
-
           <section class="panel" aria-label="Timeline">
             <div class="panelHead">
               <h2>The mission, day by day</h2>
               <div class="row">
-                <button type="button" id="playBtn">Play</button>
+                
                 <p class="hint">Drag on the bars to move through time.</p>
               </div>
             </div>
@@ -298,6 +298,11 @@
               <a href="#" id="exportHorizon">horizon profile</a>
             </p>
           </section>
+          
+          </div>
+          </div>
+
+          
 
           <section class="panel" aria-label="Date slip">
             <div class="panelHead">

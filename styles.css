@@ -163,7 +163,7 @@ a { color: var(--earth); }
 .toolMain { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
 .toolMain > *, .toolSide, .toolMain { min-width: 0; }
 @media (min-width: 1101px) {
-  .toolGrid { grid-template-columns: 330px minmax(0, 1fr); }
+  .toolGrid { grid-template-columns: 300px minmax(0, 1fr); }
   .toolSide { position: sticky; top: calc(var(--nav-h) + 16px); max-height: calc(100vh - var(--nav-h) - 32px); overflow-y: auto; border-radius: var(--radius); scrollbar-width: thin; scrollbar-color: #2a3550 transparent; }
   .toolSide .controls { grid-template-columns: minmax(0, 1fr); }
   .toolSide .field.wide { grid-column: auto; }
@@ -397,33 +397,8 @@ body { background: #9fcbef; }
 /* The charts keep a dark background, like screens showing the lunar sky. */
 #tl, #slip, #aroundCanvas, td canvas { background: #0c1730; }
 
-/* The map beside its answer: the margin, the horizon panorama and the Sun, Earth and link states,
-   so a click on the map shows what changed without scrolling. Decided by the width of the results column. */
-.toolMain { container-type: inline-size; }
-.mapAndResults { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: start; }
-.mapAndResults > *, .resultsCol > * { min-width: 0; }
-.resultsCol { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
-@container (min-width: 860px) {
-  .mapAndResults { grid-template-columns: minmax(0, 0.62fr) minmax(0, 1fr); }
-  .mapAndResults .pickerBody, .mapAndResults .aroundBody { grid-template-columns: minmax(0, 1fr); }
-  .resultsCol { position: sticky; top: calc(var(--nav-h) + 12px); }
-  .resultsCol #sky { height: 220px; }
-  .resultsCol .panel { padding: 14px 16px; }
-  .resultsCol .card { padding: 12px 14px; }
-  .mapAndResults > #marginCard { padding: 12px 16px; }
-  .mapAndResults > #marginCard .state { font-size: 22px; }
-  .mapAndResults:has(> #pickerPanel[hidden]) { grid-template-columns: minmax(0, 1fr); }
-  .mapAndResults:has(> #pickerPanel[hidden]) .resultsCol { position: static; }
-}
 @media (max-width: 700px) {
   .why { padding-bottom: 120px; }
-}
-/* Beside the map: a tighter map header and smaller detail lines, so map, panorama and states fit one screen. */
-@container (min-width: 860px) {
-  .mapAndResults .panelHead h2 { flex-basis: 100%; }
-  .mapAndResults .mapZoom { padding: 5px 9px; font-size: 12.5px; }
-  .resultsCol .card .state { font-size: 19px; }
-  .resultsCol .card .detail { font-size: 12px; }
 }
 
 /* Three pages: the menu shows one at a time. A hidden page stays laid out at zero height, so the
@@ -501,3 +476,34 @@ body[data-page="tool"], body[data-page="proof"] { background: #0a142d; }
 body[data-page="tool"] .foot, body[data-page="proof"] .foot { color: #9fb0cc; border-top-color: rgba(255, 255, 255, 0.08); }
 body[data-page="tool"] .foot strong, body[data-page="proof"] .foot strong { color: #eaf0fb; }
 .metrics { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+
+/* The tool: a summary row (the margin, then the Sun, the Earth and the link), then the map beside the
+   horizon panorama and the timeline, so a click on the map shows its answer and its sky at once.
+   Decided by the width of the results column, with or without the settings panel beside it. */
+.toolMain { container-type: inline-size; }
+.mapAndResults { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: start; }
+.mapAndResults > *, .resultsCol > * { min-width: 0; }
+.resultsCol { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.summary { grid-template-columns: minmax(0, 1fr); }
+.summary .card .state { font-size: 20px; }
+.summary #marginCard .state { font-size: 22px; }
+.skyControls { gap: 12px; margin-top: 0; }
+.playBtn { min-width: 86px; font-weight: 600; border-color: rgba(255, 211, 77, 0.5) !important; color: var(--sun) !important; }
+#mapArea { scroll-margin-top: calc(var(--nav-h) + 12px); }
+@container (min-width: 700px) {
+  .summary { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .summary #marginCard { grid-column: 1 / -1; }
+}
+@container (min-width: 1000px) {
+  .summary { grid-template-columns: minmax(0, 2.2fr) repeat(3, minmax(0, 1fr)); }
+  .summary #marginCard { grid-column: auto; }
+  .summary .card { padding: 14px 16px; }
+  .summary .card .detail { font-size: 12px; }
+  .summary .card:not(#marginCard) .state { font-size: 18px; }
+  .mapAndResults { grid-template-columns: 340px minmax(0, 1fr); }
+  .mapAndResults .pickerBody, .mapAndResults .aroundBody { grid-template-columns: minmax(0, 1fr); }
+  .mapAndResults .panelHead h2 { flex-basis: 100%; }
+  .mapAndResults .mapZoom { padding: 5px 9px; font-size: 12.5px; }
+  .resultsCol #sky { height: 300px; }
+}
+select { max-width: 100%; }
