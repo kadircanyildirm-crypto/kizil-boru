@@ -379,7 +379,8 @@ function renderSiteInfo() {
   const tools =
     ` · see this place in <a href="${moonTrekUrl(def.lat, def.lon)}" target="_blank" rel="noopener">NASA Moon Trek</a>` +
     ` or type <code>${def.lat.toFixed(4)}, ${l.toFixed(4)}</code> into <a href="https://quickmap.lroc.im-ldi.com/" target="_blank" rel="noopener">LROC QuickMap</a>`;
-  $('siteInfo').innerHTML = `${fmtLatLon(def.lat, def.lon)}${src}${tools}`;
+  const note = def.note ? `<br>${def.note}` : '';
+  $('siteInfo').innerHTML = `${fmtLatLon(def.lat, def.lon)}${src}${tools}${note}`;
   $('landingBtn').hidden = !def.landed;
   $('customBox').hidden = state.siteId !== 'custom';
   const hz = current.hz;

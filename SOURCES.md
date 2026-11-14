@@ -19,12 +19,17 @@ it is used for. Addresses were read during the hackathon, on 14 November 2026.
 | LROC image releases 1407 and 1408 (NASA/GSFC/Arizona State University) | Coordinates of the Blue Ghost Mission 1 and IM-2 Athena landers. | https://lroc.im-ldi.com/images/1407 and https://lroc.im-ldi.com/images/1408 |
 | NASA, "NASA's LRO Images Intuitive Machines' Odysseus Lander" | Coordinates and elevation of the IM-1 Odysseus lander. | https://www.nasa.gov/missions/lro/nasas-lro-images-intuitive-machines-odysseus-lander/ |
 | NASA Moon Trek and LROC QuickMap | Linked from every site so the place can be inspected in NASA's own tools. | https://trek.nasa.gov/moon/ and https://quickmap.lroc.im-ldi.com/ |
+| LOLA 20 m south pole elevation model `LDEM_80S_20MPP_ADJ.TIF` and its error map `LDEM_80S_20MPP_ADJ_ERR.TIF`, NASA Goddard PGDA | Horizons of the listed ridge sites and Athena, and terrain tiles for the 100 km square around the pole. Read over HTTP range requests; only small windows were read. | https://pgda.gsfc.nasa.gov/products/90 |
+| LROC image releases 1314, 1358, 1374 and 1302 (NASA/GSFC/Arizona State University) | Coordinates of Chandrayaan-3, SLIM and Chang'e 6, and of the HAKUTO-R Mission 1 impact site; SLIM's touchdown time; the time contact with HAKUTO-R was lost. | https://www.lroc.asu.edu/images/1314 , https://www.lroc.asu.edu/images/1358 , https://lroc.im-ldi.com/images/1374 , https://www.lroc.asu.edu/images/1302 |
+| NASA CLPS press kit, February 2025 | Landing sites of upcoming CLPS flights: Reiner Gamma for IM-3, Mons Mouton for Griffin Mission 1. | https://nasa.gov/wp-content/uploads/2025/02/np-2025-02-005-jsc-clps-intuitive-machines-press-kit-508-2-25-25.pdf |
+| NASA mission blog, 6 March 2025, and NASA's Odysseus image release | Touchdown times of IM-2 Athena and IM-1 Odysseus. | https://www.nasa.gov/blogs/missions/2025/03/06/intuitive-machines-mission-lands-near-south-pole-carrying-nasa-science/ |
+| USGS Gazetteer of Planetary Nomenclature (IAU names) | Centre of Reiner Gamma. | https://planetarynames.wr.usgs.gov/Feature/4987 |
 
 ## Other sources
 
 | What | Used for | Where |
 |---|---|---|
-| Firefly Aerospace, Blue Ghost Mission 1 live updates | Published times of the eclipse of 14 March 2025 at the landing site, and the hours of daylight of the mission. | https://fireflyspace.com/news/blue-ghost-mission-1-live-updates/ |
+| Firefly Aerospace, Blue Ghost Mission 1 live updates | Touchdown time, published times of the eclipse of 14 March 2025 at the landing site, and the hours of daylight of the mission. | https://fireflyspace.com/news/blue-ghost-mission-1-live-updates/ |
 
 ## Software
 
@@ -48,7 +53,8 @@ The page itself uses no third party library.
 - Gläser, P., et al. Illumination conditions at the lunar poles: Implications for
   future exploration. NASA NTRS 20170007365.
   https://ntrs.nasa.gov/citations/20170007365 . Coordinates of the well lit ridge
-  sites (Table 1).
+  sites (Table 1), and the published values our 20 m results are checked against
+  (Tables 1 and 2).
 - Shirley, M., Balaban, E. (2022). An Overview of Mission Planning for the VIPER
   Rover. NASA NTRS 20220008301. https://ntrs.nasa.gov/citations/20220008301 .
   The 50 hour shadow survival example and the constraint "lighting when Earth
