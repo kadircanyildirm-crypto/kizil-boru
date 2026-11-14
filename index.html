@@ -468,9 +468,10 @@
       });
       addEventListener('scroll', queue, { passive: true });
       addEventListener('resize', queue);
-      // A shared scenario (a link with #site=...) opens the tool; otherwise the page asked for, or the overview.
-      const asked = new URLSearchParams(location.search).get('view');
-      show(asked || (location.hash.length > 1 ? 'tool' : 'info'));
+      // The site opens on the overview. Only ?view=tool or ?view=proof opens another page: the address
+      // carries it while that page is shown, so a reload or a link copied there comes back to the same page.
+      // (The scenario after # is always written by the tool, so it cannot decide the page.)
+      show(new URLSearchParams(location.search).get('view') || 'info');
     })();
   </script>
   <script type="module" src="src/ui/app.js"></script>
