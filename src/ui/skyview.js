@@ -297,7 +297,7 @@ export function drawSky(canvas, m) {
   ctx.stroke();
 
   // Paths over the next lunar day: solid where in view, dashed where hidden.
-  const drawTrack = (pts, color, weekLabels) => {
+  const drawTrack = (pts, color, weekLabels, strength = 1) => {
     for (let i = 1; i < pts.length; i++) {
       const a = pts[i - 1];
       const b = pts[i];
@@ -307,7 +307,7 @@ export function drawSky(canvas, m) {
       const seen = a.up && b.up;
       ctx.strokeStyle = color;
       ctx.lineWidth = seen ? 2 : 1.2;
-      ctx.globalAlpha = seen ? 0.9 : 0.5;
+      ctx.globalAlpha = (seen ? 0.9 : 0.5) * strength;
       ctx.setLineDash(seen ? [] : [3, 4]);
       ctx.beginPath();
       ctx.moveTo(xa, Y(a.el));
@@ -330,7 +330,7 @@ export function drawSky(canvas, m) {
     ctx.globalAlpha = 1;
   };
   // The Earth's path is a small loop; week labels there only crowd it.
-  drawTrack(m.earthTrack, C.earth, false);
+  drawTrack(m.earthTrack, C.earth, false, 0.55);
   drawTrack(m.sunTrack, C.sun, true);
 
   // Where the next set or rise happens.

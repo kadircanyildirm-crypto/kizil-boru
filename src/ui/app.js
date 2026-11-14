@@ -215,14 +215,56 @@ function track(body) {
     if (!state.eph.covers(tt)) break;
     const s = stateAt(state.eph, current.site, current.hz.horizon, tt, state.rules)[body];
     pts.push({
+      t: tt,
       az: s.az,
       el: s.el,
       up: s.up,
       dayMark: i > 0 && i % 24 === 0,
-      label: i > 0 && i % 168 === 0 ? `+${i / 24} d` : null,
+      label: i > 0 && i % 168 === 0 ? shortDay(tt) : null,
     });
   }
   return pts;
+}
+
+/** A day as people say it, for instance 21 Nov. */
+function shortDay(t) {
+  return new Date(t * 1000).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+}
+
+function compassWord(az) {
+  return ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'][Math.round((((az % 360) + 360) % 360) / 45) % 8];
+}
+
+/**
+ * What the panorama says, in plain words: when the Sun and the Earth go behind the hills over the
+ * picture's lunar day, from the same hourly paths that are drawn.
+ */
+function skyTakeaway(sunTrack, earthTrack) {
+  const span = `${Math.round(sunTrack.length / 24)} days`;
+  const story = (pts, upWords) => {
+    if (!pts.length) return '';
+    const first = pts[0];
+    const at = pts.findIndex((p) => p.up !== first.up);
+    if (at < 0) return first.up ? upWords.always : upWords.never;
+    let end = at;
+    while (end < pts.length && pts[end].up === pts[at].up) end++;
+    const p = pts[at];
+    const length = `${fmtDuration(end - at)}${end >= pts.length ? ' or more' : ''}`;
+    return first.up ? upWords.goes(compassWord(p.az), shortDay(p.t), length) : upWords.comes(compassWord(p.az), shortDay(p.t));
+  };
+  const sun = story(sunTrack, {
+    always: `stays above the hills for the next ${span}: sunlight all along`,
+    never: `stays behind the hills for the next ${span}`,
+    goes: (dir, day, length) => `goes behind the hills in the ${dir} on ${day}, for ${length}`,
+    comes: (dir, day) => `is behind the hills now and comes back in the ${dir} on ${day}`,
+  });
+  const earth = story(earthTrack, {
+    always: `stays in view for the next ${span}: a direct link all along`,
+    never: `stays below the hills for the next ${span}: no direct link`,
+    goes: (dir, day, length) => `sets behind the hills in the ${dir} on ${day}, out of sight for ${length}`,
+    comes: (dir, day) => `is below the hills now and rises in the ${dir} on ${day}`,
+  });
+  return `<p><span class="dot sun" aria-hidden="true"></span>The Sun ${sun}.</p><p><span class="dot earth" aria-hidden="true"></span>The Earth ${earth}.</p>`;
 }
 
 /** Compass direction of the middle of the Earth's monthly loop, so the panorama is centred on it. */
@@ -266,18 +308,21 @@ function renderMoment() {
     const word = body === 'sun' ? sunChangeWord(nc) : nc.now ? 'Earthset' : 'Earthrise';
     return { az: s.az, el: s.el, text: `${word} ${fmtDate(nc.changeAt)}` };
   };
+  const sunTrack = track('sun');
+  const earthTrack = track('earth');
   drawSky($('sky'), {
     horizon: hz.horizon,
     centerAz: earthMeanAzimuth(site),
     sun: st.sun,
     earth: st.earth,
-    sunTrack: track('sun'),
-    earthTrack: track('earth'),
+    sunTrack,
+    earthTrack,
     sunEvent: eventFor('sun'),
     earthEvent: eventFor('earth'),
     distKm: hz.info && hz.info.horizon_dist_km ? hz.info.horizon_dist_km : null,
     days: LUNAR_DAY_H / 24,
   });
+  $('skyTakeaway').innerHTML = skyTakeaway(sunTrack, earthTrack);
   tlGeom = drawTimeline($('tl'), sc, sum, state.t);
   // Words for screen readers, the same facts the pictures show.
   const compass = (az) => ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'][Math.round((((az % 360) + 360) % 360) / 45) % 8];
