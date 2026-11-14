@@ -7,6 +7,10 @@
   <title>Lunar Landing Site Navigator</title>
   <meta name="description" content="Compare landing sites and dates on the Moon: where the Sun and the Earth are over the real horizon, how long power and direct contact last, and how much a slip of the date or the landing point can cost.">
   <link rel="icon" href="data:,">
+  <!-- Fonts: Inter and Space Grotesk, SIL Open Font License 1.1, served by Google Fonts (see SOURCES.md). -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -29,24 +33,27 @@
       <header class="hero" id="top">
         <div class="heroInner">
           <div class="heroText">
-          <ul class="badges" aria-label="Built on">
-            <li>JPL DE440 ephemeris</li>
-            <li>NASA LOLA terrain</li>
-            <li>Checked against NASA studies</li>
-          </ul>
-          <h1 id="appTitle">If the landing slips, will your lander <span class="accent">survive?</span></h1>
-          <p class="lead">Pick a place near the Moon's south pole and a landing date. See the Sun and the Earth over the real horizon, how long power and a direct link last, and how many days and metres the landing can miss by.</p>
-          <div class="ctas">
-            <a class="btn primary" href="?view=tool" data-go="tool">Open the tool</a>
-            <a class="btn" href="?view=tool" data-go="tool" data-target="mapArea">See the forgiveness map</a>
-            <a class="btn" href="?view=proof" data-go="proof">How we checked it</a>
+            <ul class="badges" aria-label="Built on">
+              <li>JPL DE440 ephemeris</li>
+              <li>NASA LOLA terrain</li>
+              <li>Checked against NASA studies</li>
+            </ul>
+            <h1 id="appTitle">If the landing slips,<br> will your lander <span class="accent">survive?</span></h1>
+            <p class="lead">Pick a place near the Moon's south pole and a landing date. See the Sun and the Earth over the real horizon, how long power and a direct link last, and how many days and metres the landing can miss by.</p>
+            <div class="ctas">
+              <a class="btn primary" href="?view=tool" data-go="tool">Open the tool <span aria-hidden="true">→</span></a>
+              <a class="btn" href="?view=tool" data-go="tool" data-target="mapArea">See the forgiveness map</a>
+            </div>
           </div>
-          </div>
-          <dl class="proofStats">
-            <div><dt>0.0002°</dt><dd>largest gap from JPL Horizons, in 6,430 directions of the Sun and the Earth</dd></div>
-            <div><dt>0.2 points</dt><dd>largest gap from a published study of the best lit ridges, at 3 of its 4 points</dd></div>
-            <div><dt>1 minute</dt><dd>largest gap from the eclipse times Firefly published for Blue Ghost Mission 1</dd></div>
-          </dl>
+          <aside class="proofPanel" aria-labelledby="proofPanelTitle">
+            <p class="proofHead" id="proofPanelTitle">Checked against independent sources</p>
+            <dl class="proofList">
+              <div><dt>0.0002°</dt><dd>largest gap from JPL Horizons, in 6,430 directions of the Sun and the Earth</dd></div>
+              <div><dt>0.2 points</dt><dd>largest gap from a published study of the best lit ridges, at 3 of its 4 points</dd></div>
+              <div><dt>1 minute</dt><dd>largest gap from the eclipse times Firefly published for Blue Ghost Mission 1</dd></div>
+            </dl>
+            <a class="proofMore" href="?view=proof" data-go="proof">How we checked it <span aria-hidden="true">→</span></a>
+          </aside>
         </div>
         <svg class="ridge" viewBox="0 0 1440 140" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
           <defs>
