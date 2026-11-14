@@ -298,7 +298,7 @@ function renderMoment() {
     if (!dist) return '';
     const k = Math.round(((((az % 360) + 360) % 360) / 360) * dist.length) % dist.length;
     const d = dist[k];
-    return ` The horizon in that direction is ground ${d < 1 ? `${Math.round(d * 1000)} m` : `${d.toFixed(1)} km`} away.`;
+    return ` · ridge ${d < 1 ? `${Math.round(d * 1000)} m` : `${d.toFixed(1)} km`} away`;
   };
 
   const sun = nextChange('sun');
@@ -310,8 +310,8 @@ function renderMoment() {
       : st.sun.up
         ? st.sun.fraction > 0.999 ? 'Up' : `Up, ${fmtPct(st.sun.fraction)} of the disc`
         : 'Down',
-    (st.sun.eclipsed > 0 && st.sun.overHorizon > 0 ? `Eclipse: the Earth covers ${fmtPct(st.sun.eclipsed)} of the Sun. ` : '') +
-      `${fmtDeg(Math.abs(st.sun.clearance), 2)} ${st.sun.clearance >= 0 ? 'above' : 'below'} the local horizon. Elevation ${fmtDeg(st.sun.el, 2)}.${ridge(st.sun.az)}`,
+    (st.sun.eclipsed > 0 && st.sun.overHorizon > 0 ? `Eclipse: the Earth covers ${fmtPct(st.sun.eclipsed)} · ` : '') +
+      `${fmtDeg(Math.abs(st.sun.clearance), 2)} ${st.sun.clearance >= 0 ? 'above' : 'below'} the horizon · elevation ${fmtDeg(st.sun.el, 2)}${ridge(st.sun.az)}`,
     sunIn
       ? `${sunChangeWord(sun)} in ${sunIn}`
       : `Stays ${st.sun.up ? 'up' : 'down'} for months`,
@@ -322,7 +322,7 @@ function renderMoment() {
   setCard(
     'earthCard',
     st.earth.up ? 'In view' : 'Hidden',
-    `${fmtDeg(Math.abs(st.earth.clearance), 2)} ${st.earth.clearance >= 0 ? 'above' : 'below'} the local horizon. Elevation ${fmtDeg(st.earth.el, 2)}.${ridge(st.earth.az)}`,
+    `${fmtDeg(Math.abs(st.earth.clearance), 2)} ${st.earth.clearance >= 0 ? 'above' : 'below'} the horizon · elevation ${fmtDeg(st.earth.el, 2)}${ridge(st.earth.az)}`,
     earthIn ? `${st.earth.up ? 'Earthset' : 'Earthrise'} in ${earthIn}` : `Stays ${st.earth.up ? 'in view' : 'hidden'} for months`,
   );
 
@@ -330,19 +330,19 @@ function renderMoment() {
   link.classList.toggle('bad', !st.sun.up && !st.earth.up);
   if (st.sun.up && st.earth.up) {
     const u = inText(nextChange('both').changeAt);
-    setCard('linkCard', 'Sunlight and a direct link', 'Solar power is available and the Earth can be reached directly.', u ? `Both last another ${u}` : 'Both last for months');
+    setCard('linkCard', 'Sunlight and a direct link', 'Solar power, and the Earth can be reached directly.', u ? `Both last another ${u}` : 'Both last for months');
   } else if (st.sun.up) {
-    setCard('linkCard', 'Sunlight, no direct link', 'Solar power is available. The Earth is behind the horizon, so contact needs a relay.', earthIn ? `Direct link returns in ${earthIn}` : '');
+    setCard('linkCard', 'Sunlight, no direct link', 'Solar power; the Earth is hidden, so contact needs a relay.', earthIn ? `Direct link returns in ${earthIn}` : '');
   } else if (st.earth.up) {
-    setCard('linkCard', 'Direct link, no sunlight', 'The Earth can be reached. The lander runs on stored energy.', sunIn ? `Sunlight returns in ${sunIn}` : '');
+    setCard('linkCard', 'Direct link, no sunlight', 'The Earth can be reached; the lander runs on stored energy.', sunIn ? `Sunlight returns in ${sunIn}` : '');
   } else {
     const u = inText(nextChange('neither').changeAt);
-    setCard('linkCard', 'No sunlight, no direct link', 'The lander is on stored energy and cannot reach the Earth directly.', u ? `This ends in ${u}` : 'This lasts for months');
+    setCard('linkCard', 'No sunlight, no direct link', 'Stored energy only, and no direct contact with the Earth.', u ? `This ends in ${u}` : 'This lasts for months');
   }
 }
 
 function metric(cls, k, v, s, r = '') {
-  return `<div class="metric ${cls}"><p class="k">${k}</p><p class="v">${v}</p><p class="s">${s}</p>${r ? `<p class="r">${r}</p>` : ''}</div>`;
+  return `<tr class="${cls}"><th scope="row"><span class="dot" aria-hidden="true"></span>${k}</th><td class="v">${v}</td><td class="s">${s}</td><td class="r">${r || '–'}</td></tr>`;
 }
 
 function span(iv) {
@@ -357,7 +357,7 @@ function dur(iv) {
 
 function renderMetrics() {
   const { sum, range } = current;
-  const tail = ` if the horizon is ${state.horizonErrDeg}° off`;
+  const tail = '';
   const pr = (f) => {
     if (!range) return '';
     const a = f(range.low);
@@ -374,15 +374,16 @@ function renderMetrics() {
     const hi = fmtDuration(Math.max(a, b));
     return lo === hi ? `no change${tail}` : `${lo} to ${hi}${tail}`;
   };
-  $('metrics').innerHTML = [
+  const head = `<thead><tr><th scope="col">Over the mission</th><th scope="col">Value</th><th scope="col">Detail</th><th scope="col">${range ? `If the horizon is ${state.horizonErrDeg}° off` : 'Horizon error'}</th></tr></thead>`;
+  $('metrics').innerHTML = `<table class="metricTable">${head}<tbody>` + [
     metric('sun', 'Sunlight', fmtPct(sum.sunHours / sum.hours), `${fmtDuration(sum.sunHours)} of ${fmtDuration(sum.hours)}`, pr((m) => m.sunHours / m.hours)),
     metric('sun', 'Longest darkness', dur(sum.longestDark), span(sum.longestDark), hr('longestDark')),
     metric('earth', 'Earth in view', fmtPct(sum.earthHours / sum.hours), `${fmtDuration(sum.earthHours)} of ${fmtDuration(sum.hours)}`, pr((m) => m.earthHours / m.hours)),
     metric('earth', 'Longest without Earth', dur(sum.longestNoEarth), span(sum.longestNoEarth), hr('longestNoEarth')),
-    metric('', 'Sun and Earth together', fmtPct(sum.bothHours / sum.hours), `${fmtDuration(sum.bothHours)} of ${fmtDuration(sum.hours)}`, pr((m) => m.bothHours / m.hours)),
+    metric('both', 'Sun and Earth together', fmtPct(sum.bothHours / sum.hours), `${fmtDuration(sum.bothHours)} of ${fmtDuration(sum.hours)}`, pr((m) => m.bothHours / m.hours)),
     metric('gap', 'Longest with neither', dur(sum.longestNeither), span(sum.longestNeither), hr('longestNeither')),
     sunWhileHidden(sum, range, tail),
-  ].join('');
+  ].join('') + '</tbody></table>';
 }
 
 /** VIPER's planners asked: how much is the Sun up while the Earth is down? */
@@ -392,7 +393,7 @@ function sunWhileHidden(sum, range, tail) {
     return hidden > 1e-6 ? (m.sunHours - m.bothHours) / hidden : null;
   };
   const v = share(sum);
-  if (v === null) return metric('', 'Sun while the Earth is hidden', 'n/a', 'the Earth never sets in this mission');
+  if (v === null) return metric('sun', 'Sun while the Earth is hidden', 'n/a', 'the Earth never sets in this mission');
   let r = '';
   if (range) {
     const a = share(range.low);
