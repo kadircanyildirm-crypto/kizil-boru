@@ -187,7 +187,9 @@ function renderMoment() {
         : 'Down',
     (st.sun.eclipsed > 0 && st.sun.overHorizon > 0 ? `Eclipse: the Earth covers ${fmtPct(st.sun.eclipsed)} of the Sun. ` : '') +
       `${fmtDeg(Math.abs(st.sun.clearance), 2)} ${st.sun.clearance >= 0 ? 'above' : 'below'} the local horizon. Elevation ${fmtDeg(st.sun.el, 2)}.`,
-    sunIn ? `${st.sun.up ? 'Sunset' : 'Sunrise'} in ${sunIn}` : `Stays ${st.sun.up ? 'up' : 'down'} for months`,
+    sunIn
+      ? `${st.sun.up ? 'Sunset' : st.sun.eclipsed > 0 && st.sun.overHorizon > 0 ? 'Sunlight returns' : 'Sunrise'} in ${sunIn}`
+      : `Stays ${st.sun.up ? 'up' : 'down'} for months`,
   );
 
   const earth = nextChange('earth');
@@ -281,6 +283,63 @@ function renderMethod() {
     <li><strong>Eclipses are included.</strong> When the Earth passes in front of the Sun the sunlight drops, even with the Sun high in the sky.</li>
     <li><strong>Not included:</strong> lander tilt, panel pointing, temperature, relay satellites and ground station schedules.</li>
   </ul>`;
+}
+
+function renderValidation() {
+  const v = state.validation;
+  if (!v) return;
+  const link = (text, url) => `<a href="${url}" target="_blank" rel="noopener">${text}</a>`;
+  const hm = (iso) => iso.slice(11, 16);
+  const minutes = (a, b) => Math.round((Date.parse(a) - Date.parse(b)) / 60000);
+  const signed = (x, unit) => `${x > 0 ? '+' : x < 0 ? '−' : ''}${Math.abs(x)}${unit}`;
+  const rows = [];
+  rows.push([
+    `Direction of the Sun and the Earth, ${v.horizons.values.toLocaleString('en-US')} values at ${v.horizons.points} points on the Moon`,
+    link('JPL Horizons System', v.horizons.sourceUrl),
+    'same places and instants',
+    `at most ${v.horizons.worstElevationDeg.toFixed(4)}°`,
+  ]);
+  for (const r of v.apollo.rows) {
+    const star = Math.abs(r.differenceDeg) > 1 ? ' *' : '';
+    rows.push([
+      `Sun angle at touchdown, ${r.name}, ${fmtDate(Date.parse(r.landing) / 1000)}${star}`,
+      `${r.publishedSunAngleDeg.toFixed(1)}° · ${link('NASA SP-4029', v.apollo.sourceUrl)}`,
+      `${r.oursDeg.toFixed(2)}°`,
+      `${r.differenceDeg > 0 ? '+' : '−'}${Math.abs(r.differenceDeg).toFixed(2)}°`,
+    ]);
+  }
+  const e = v.eclipse;
+  rows.push([
+    'Eclipse of 14 March 2025 at the Blue Ghost landing site: first and last contact, UTC **',
+    `${hm(e.published.firstContact)} to ${hm(e.published.lastContact)} · ${link('Firefly Aerospace', e.published.sourceUrl)}`,
+    `${hm(e.firstContact)} to ${hm(e.lastContact)}`,
+    `${signed(minutes(e.firstContact, e.published.firstContact), ' min')}, ${signed(minutes(e.lastContact, e.published.lastContact), ' min')}`,
+  ]);
+  rows.push([
+    'Same eclipse: how long the Sun was fully hidden',
+    `about ${fmtDuration(e.published.totalPhaseHours)}`,
+    fmtDuration(e.totalPhaseHours),
+    signed(Math.round((e.totalPhaseHours - e.published.totalPhaseHours) * 60), ' min'),
+  ]);
+  const d = v.daylight;
+  rows.push([
+    'Daylight from touchdown to sunset, Blue Ghost Mission 1 ***',
+    `${d.publishedHours} h · ${link('Firefly Aerospace', d.sourceUrl)}`,
+    `${d.oursHours} h on a smooth Moon`,
+    signed(Number((d.oursHours - d.publishedHours).toFixed(1)), ' h'),
+  ]);
+  rows.push([
+    `Durations over ${v.durations.days} days, ${v.durations.numbers} numbers at 3 points`,
+    'independent step by step SPICE run',
+    'same places and dates',
+    `at most ${v.durations.worstDifferenceHours} h`,
+  ]);
+  $('validationRows').innerHTML = rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('');
+  $('validationMade').textContent = `Numbers regenerated ${v.made.replace('T', ' ').replace('Z', ' UTC')}`;
+  $('validationNote').innerHTML = `
+    <p>* NASA's Apollo 16 summary says the launch window aimed at a Sun elevation of 11.9° and that the lander stayed in orbit six hours longer than planned. Our value is for the real touchdown time. Six hours of slip moved the Sun by almost 3°.</p>
+    <p>** Firefly's page gives the times as CST. Texas was on daylight time that day, and NASA's times for this eclipse only fit UTC−5, so we read 12 am as 05:00 UTC.</p>
+    <p>*** We have no terrain for this site. A western horizon about 1° high would explain the gap. That is our reading, not a published number.</p>`;
 }
 
 function renderScenarios() {
@@ -569,6 +628,14 @@ async function main() {
   const [eph, sites] = await Promise.all([loadEphemeris('data/eph/'), fetch('data/sites.json').then((r) => r.json())]);
   state.eph = eph;
   state.sites = sites.sites;
+  state.validation = await fetch('data/validation.json').then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  // Terrain horizons exist for some sites; the index tells which.
+  try {
+    const index = await fetch('data/horizons/index.json').then((r) => (r.ok ? r.json() : {}));
+    for (const s of state.sites) if (index[s.id]) s.horizonFile = index[s.id];
+  } catch (err) {
+    console.warn('no terrain horizons found', err);
+  }
   state.t0 = Math.floor(Date.now() / 60000) * 60;
   readHash();
   state.t = state.t0;
@@ -579,6 +646,7 @@ async function main() {
   $('lon').value = state.custom.lon;
   $('window').value = String(state.windowDays);
   bind();
+  renderValidation();
   await recompute();
 }
 

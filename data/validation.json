@@ -1,0 +1,99 @@
+{
+ "made": "2026-11-14T13:15Z",
+ "horizons": {
+  "values": 6430,
+  "points": 5,
+  "worstElevationDeg": 0.000205,
+  "worstAzimuthDeg": 0.000207,
+  "source": "JPL Horizons System, observer on the lunar surface, airless apparent azimuth and elevation",
+  "sourceUrl": "https://ssd.jpl.nasa.gov/horizons/"
+ },
+ "apollo": {
+  "source": "NASA SP-4029, Apollo by the Numbers, LM Lunar Landing",
+  "sourceUrl": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_18-27_LM_Lunar_Landing.htm",
+  "coordinates": "NASA NSSDCA, Lunar Module positions",
+  "rows": [
+   {
+    "id": "apollo-11",
+    "name": "Apollo 11",
+    "landing": "1969-07-20T20:17:39Z",
+    "publishedSunAngleDeg": 10.8,
+    "oursDeg": 10.7,
+    "differenceDeg": -0.1
+   },
+   {
+    "id": "apollo-12",
+    "name": "Apollo 12",
+    "landing": "1969-11-19T06:54:36Z",
+    "publishedSunAngleDeg": 5.1,
+    "oursDeg": 5.15,
+    "differenceDeg": 0.05
+   },
+   {
+    "id": "apollo-14",
+    "name": "Apollo 14",
+    "landing": "1971-02-05T09:18:13Z",
+    "publishedSunAngleDeg": 10.3,
+    "oursDeg": 10.35,
+    "differenceDeg": 0.05
+   },
+   {
+    "id": "apollo-15",
+    "name": "Apollo 15",
+    "landing": "1971-07-30T22:16:29Z",
+    "publishedSunAngleDeg": 12.2,
+    "oursDeg": 12.02,
+    "differenceDeg": -0.18
+   },
+   {
+    "id": "apollo-16",
+    "name": "Apollo 16",
+    "landing": "1972-04-21T02:23:35Z",
+    "publishedSunAngleDeg": 11.9,
+    "oursDeg": 14.76,
+    "differenceDeg": 2.86
+   },
+   {
+    "id": "apollo-17",
+    "name": "Apollo 17",
+    "landing": "1972-12-11T19:54:58Z",
+    "publishedSunAngleDeg": 13,
+    "oursDeg": 13.35,
+    "differenceDeg": 0.35
+   }
+  ]
+ },
+ "eclipse": {
+  "site": "Blue Ghost Mission 1, 2025",
+  "firstContact": "2025-03-14T05:00:45Z",
+  "totalStart": "2025-03-14T06:17:25Z",
+  "totalEnd": "2025-03-14T08:34:25Z",
+  "lastContact": "2025-03-14T09:51:10Z",
+  "wholeEventHours": 4.84,
+  "totalPhaseHours": 2.28,
+  "published": {
+   "firstContact": "2025-03-14T05:00:00Z",
+   "totalStart": "2025-03-14T06:18:00Z",
+   "lastContact": "2025-03-14T09:52:00Z",
+   "wholeEventHours": 4.87,
+   "totalPhaseHours": 2.27,
+   "source": "Firefly Aerospace, Blue Ghost Mission 1 live updates",
+   "sourceUrl": "https://fireflyspace.com/news/blue-ghost-mission-1-live-updates/"
+  }
+ },
+ "daylight": {
+  "site": "Blue Ghost Mission 1, 2025",
+  "landing": "2025-03-02T08:34:00Z",
+  "sunsetSmoothMoon": "2025-03-16T20:54:53Z",
+  "oursHours": 348.3,
+  "publishedHours": 346,
+  "source": "Firefly Aerospace, Blue Ghost Mission 1 live updates",
+  "sourceUrl": "https://fireflyspace.com/news/blue-ghost-mission-1-live-updates/"
+ },
+ "durations": {
+  "numbers": 21,
+  "days": 90,
+  "worstDifferenceHours": 0.24,
+  "referenceStepMinutes": 10
+ }
+}
