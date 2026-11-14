@@ -301,13 +301,15 @@ td.best { color: var(--ok); font-weight: 650; }
   .brand { font-size: 14px; }
 }
 
-/* Daylight below the hero: the page starts in the night sky and opens into light as it goes down. */
+/* Daylight below the hero: the night sky brightens slowly across the whole first section. */
 body { background: #f4f7fb; }
-.dawn {
-  height: 200px;
-  margin-top: -1px;
-  background: linear-gradient(180deg, #06080d 0%, #0e1830 22%, #2d4166 45%, #8fa3c0 70%, #dfe7f1 88%, #f4f7fb 100%);
+.nightToDay {
+  padding-bottom: 48px;
+  background: linear-gradient(180deg, #06080d 0%, #0b1220 10%, #142038 20%, #1f3152 30%, #2d456c 40%, #435d86 50%, #5f7aa1 60%, #8199bb 70%, #a9bbd3 80%, #d2dce9 90%, #f4f7fb 100%);
 }
+#why > .eyebrow { color: #ffd34d; }
+#why > .sectionTitle { color: #eef2f8; }
+#why > .sectionLead { color: #a9b6c9; }
 .light {
   --bg: #f4f7fb;
   --panel: #ffffff;
@@ -335,4 +337,3 @@ body { background: #f4f7fb; }
 .light .toolSide { scrollbar-color: #c3cedd transparent; }
 /* The charts keep a dark background, like windows onto the lunar sky. */
 #tl, #slip, #aroundCanvas, td canvas { background: #0b1019; }
-@media (max-width: 700px) { .dawn { height: 140px; } }
