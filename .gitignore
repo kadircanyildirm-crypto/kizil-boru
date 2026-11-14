@@ -1,0 +1,9 @@
+# Large source maps downloaded from NASA; see SOURCES.md for where they come from
+raw/
+# Cached API answers, can be fetched again
+validation/cache/
+__pycache__/
+*.pyc
+node_modules/
+.DS_Store
+Thumbs.db

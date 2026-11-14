@@ -1,0 +1,588 @@
+// The page: reads the controls, runs the engine, draws the views.
+// Written during the hackathon (14 Nov 2026) with AI assistance (Claude).
+
+import { LUNAR_DAY_H } from '../engine/constants.js';
+import { loadEphemeris } from '../engine/ephemeris.js';
+import { Horizon } from '../engine/horizon.js';
+import { makeSite } from '../engine/sky.js';
+import { DEFAULT_RULES, scan, slipSweep, stateAt, summarize, untilChange } from '../engine/timeline.js';
+import { fmtDate, fmtDeg, fmtDuration, fmtLatLon, fmtPct, fromInputValue, toInputValue } from './format.js';
+import { drawSky } from './skyview.js';
+import { drawSlip } from './slipview.js';
+import { drawMiniTimeline, drawTimeline } from './timelineview.js';
+
+const $ = (id) => document.getElementById(id);
+
+const state = {
+  eph: null,
+  sites: [],
+  siteId: 'shackleton-rim',
+  custom: { lat: -89.5, lon: 0 },
+  heightM: 2,
+  t0: 0, // landing: start of the mission window, unix seconds
+  t: 0, // the moment shown in the panorama
+  windowDays: 30,
+  rules: { ...DEFAULT_RULES },
+  scenarios: [],
+  horizons: new Map(),
+  /** hours the vehicle survives; null when the user gave none */
+  limitH: null,
+  /** 'dark': any darkness counts. 'neither': only darkness while the Earth is hidden. */
+  limitMode: 'dark',
+  /** "what if the horizon is this many degrees off"; 0 switches the ranges off */
+  horizonErrDeg: 0.1,
+};
+
+/** Everything computed for the scenario on screen. */
+let current = null;
+let tlGeom = null;
+let slipGeom = null;
+let playTimer = null;
+
+// ---------- scenario ----------
+
+function siteDef() {
+  if (state.siteId === 'custom') {
+    return { id: 'custom', name: 'Custom point', lat: state.custom.lat, lon: state.custom.lon };
+  }
+  return state.sites.find((s) => s.id === state.siteId) || state.sites[0];
+}
+
+async function horizonFor(def) {
+  if (def.horizonFile) {
+    if (!state.horizons.has(def.id)) {
+      state.horizons.set(def.id, await (await fetch('data/horizons/' + def.horizonFile)).json());
+    }
+    const j = state.horizons.get(def.id);
+    return { horizon: new Horizon(j.horizon_deg, j), groundM: j.ground_m, heightM: j.mast_m, terrain: true, info: j };
+  }
+  return { horizon: Horizon.smooth(state.heightM), groundM: def.groundM || 0, heightM: state.heightM, terrain: false, info: null };
+}
+
+function tableEnd(t) {
+  for (const [a, b] of state.eph.ranges()) if (t >= a && t <= b) return b;
+  return null;
+}
+
+function compute(def, hz, t0, windowDays, rules, errDeg = 0) {
+  const site = makeSite(def.lat, def.lon, hz.groundM, hz.heightM);
+  const end = tableEnd(t0);
+  if (end === null) return null;
+  const t1 = Math.min(t0 + windowDays * 86400, end);
+  const stepS = windowDays <= 60 ? 600 : windowDays <= 200 ? 1800 : 3600;
+  const sc = scan(state.eph, site, hz.horizon, t0, t1, stepS, rules);
+  const sum = summarize(state.eph, site, hz.horizon, sc);
+  // The same mission with the horizon a little lower and a little higher.
+  let range = null;
+  if (errDeg > 0) {
+    const lower = hz.horizon.shifted(-errDeg);
+    const higher = hz.horizon.shifted(errDeg);
+    range = {
+      low: summarize(state.eph, site, lower, scan(state.eph, site, lower, t0, t1, stepS, rules)),
+      high: summarize(state.eph, site, higher, scan(state.eph, site, higher, t0, t1, stepS, rules)),
+    };
+  }
+  return { def, hz, site, sc, sum, range, tail: {} };
+}
+
+async function recompute() {
+  const def = siteDef();
+  const hz = await horizonFor(def);
+  const res = compute(def, hz, state.t0, state.windowDays, state.rules, state.horizonErrDeg);
+  if (!res) {
+    $('momentLabel').textContent = 'This date is outside our tables. They cover 1968 to 1972 and 2020 to 2040.';
+    return;
+  }
+  current = res;
+  if (state.t < res.sc.t0 || state.t > res.sc.t1) state.t = res.sc.t0;
+  renderAll();
+  writeHash();
+}
+
+// ---------- "how long until" using the stretches already found ----------
+
+function tailChange(which) {
+  if (!(which in current.tail)) {
+    const u = untilChange(state.eph, current.site, current.hz.horizon, current.sc.t1, which, state.rules, 120);
+    current.tail[which] = u.changeAt;
+  }
+  return current.tail[which];
+}
+
+/** Is the condition true at the cursor, and when does that change? */
+function nextChange(which) {
+  const t = state.t;
+  for (const iv of current.sum.intervals[which]) {
+    if (t >= iv.start && t < iv.end) return { now: true, changeAt: iv.openEnd ? tailChange(which) : iv.end };
+    if (iv.start > t) return { now: false, changeAt: iv.start };
+  }
+  return { now: false, changeAt: tailChange(which) };
+}
+
+function inText(changeAt) {
+  if (changeAt == null) return null;
+  return `${fmtDuration((changeAt - state.t) / 3600)} · ${fmtDate(changeAt)}`;
+}
+
+// ---------- drawing ----------
+
+function track(body) {
+  const pts = [];
+  const n = Math.round(LUNAR_DAY_H);
+  for (let i = 0; i <= n; i++) {
+    const tt = state.t + i * 3600;
+    if (!state.eph.covers(tt)) break;
+    const s = stateAt(state.eph, current.site, current.hz.horizon, tt, state.rules)[body];
+    pts.push({
+      az: s.az,
+      el: s.el,
+      up: s.up,
+      dayMark: i > 0 && i % 24 === 0,
+      label: i > 0 && i % 168 === 0 ? `+${i / 24} d` : null,
+    });
+  }
+  return pts;
+}
+
+/** Compass direction of the middle of the Earth's monthly loop, so the panorama is centred on it. */
+function earthMeanAzimuth(site) {
+  // The Earth hovers around the point of the sky above lunar longitude 0, latitude 0.
+  const d = [384400 - site.pos[0], -site.pos[1], -site.pos[2]];
+  const e = d[0] * site.east[0] + d[1] * site.east[1] + d[2] * site.east[2];
+  const n = d[0] * site.north[0] + d[1] * site.north[1] + d[2] * site.north[2];
+  return (Math.atan2(e, n) * 180) / Math.PI;
+}
+
+function setCard(id, stateText, detail, next) {
+  const el = $(id);
+  el.querySelector('.state').textContent = stateText;
+  el.querySelector('.detail').textContent = detail;
+  el.querySelector('.next').textContent = next;
+}
+
+function renderMoment() {
+  if (!current) return;
+  const { def, hz, site, sc, sum } = current;
+  const st = stateAt(state.eph, site, hz.horizon, state.t, state.rules);
+
+  drawSky($('sky'), {
+    horizon: hz.horizon,
+    centerAz: earthMeanAzimuth(site),
+    sun: st.sun,
+    earth: st.earth,
+    sunTrack: track('sun'),
+    earthTrack: track('earth'),
+  });
+  tlGeom = drawTimeline($('tl'), sc, sum, state.t);
+  $('momentLabel').textContent = `Showing ${fmtDate(state.t)}, ${fmtDuration((state.t - sc.t0) / 3600)} after landing. Lines show the next lunar day.`;
+
+  const sun = nextChange('sun');
+  const sunIn = inText(sun.changeAt);
+  setCard(
+    'sunCard',
+    st.sun.eclipsed >= 1 && st.sun.overHorizon > 0
+      ? 'Hidden by the Earth'
+      : st.sun.up
+        ? st.sun.fraction > 0.999 ? 'Up' : `Up, ${fmtPct(st.sun.fraction)} of the disc`
+        : 'Down',
+    (st.sun.eclipsed > 0 && st.sun.overHorizon > 0 ? `Eclipse: the Earth covers ${fmtPct(st.sun.eclipsed)} of the Sun. ` : '') +
+      `${fmtDeg(Math.abs(st.sun.clearance), 2)} ${st.sun.clearance >= 0 ? 'above' : 'below'} the local horizon. Elevation ${fmtDeg(st.sun.el, 2)}.`,
+    sunIn ? `${st.sun.up ? 'Sunset' : 'Sunrise'} in ${sunIn}` : `Stays ${st.sun.up ? 'up' : 'down'} for months`,
+  );
+
+  const earth = nextChange('earth');
+  const earthIn = inText(earth.changeAt);
+  setCard(
+    'earthCard',
+    st.earth.up ? 'In view' : 'Hidden',
+    `${fmtDeg(Math.abs(st.earth.clearance), 2)} ${st.earth.clearance >= 0 ? 'above' : 'below'} the local horizon. Elevation ${fmtDeg(st.earth.el, 2)}.`,
+    earthIn ? `${st.earth.up ? 'Earthset' : 'Earthrise'} in ${earthIn}` : `Stays ${st.earth.up ? 'in view' : 'hidden'} for months`,
+  );
+
+  const link = $('linkCard');
+  link.classList.toggle('bad', !st.sun.up && !st.earth.up);
+  if (st.sun.up && st.earth.up) {
+    const u = inText(nextChange('both').changeAt);
+    setCard('linkCard', 'Sunlight and a direct link', 'Solar power is available and the Earth can be reached directly.', u ? `Both last another ${u}` : 'Both last for months');
+  } else if (st.sun.up) {
+    setCard('linkCard', 'Sunlight, no direct link', 'Solar power is available. The Earth is behind the horizon, so contact needs a relay.', earthIn ? `Direct link returns in ${earthIn}` : '');
+  } else if (st.earth.up) {
+    setCard('linkCard', 'Direct link, no sunlight', 'The Earth can be reached. The lander runs on stored energy.', sunIn ? `Sunlight returns in ${sunIn}` : '');
+  } else {
+    const u = inText(nextChange('neither').changeAt);
+    setCard('linkCard', 'No sunlight, no direct link', 'The lander is on stored energy and cannot reach the Earth directly.', u ? `This ends in ${u}` : 'This lasts for months');
+  }
+}
+
+function metric(cls, k, v, s, r = '') {
+  return `<div class="metric ${cls}"><p class="k">${k}</p><p class="v">${v}</p><p class="s">${s}</p>${r ? `<p class="r">${r}</p>` : ''}</div>`;
+}
+
+function span(iv) {
+  if (!iv || iv.hours <= 0) return 'never in this mission';
+  return `${fmtDate(iv.start, false)} to ${fmtDate(iv.end, false)}${iv.openEnd ? ', still going at the end' : ''}${iv.openStart ? ', already going at landing' : ''}`;
+}
+
+function dur(iv) {
+  if (!iv || iv.hours <= 0) return 'none';
+  return fmtDuration(iv.hours) + (iv.openEnd || iv.openStart ? ' or more' : '');
+}
+
+function renderMetrics() {
+  const { sum, range } = current;
+  const tail = ` if the horizon is ${state.horizonErrDeg}° off`;
+  const pr = (f) => {
+    if (!range) return '';
+    const a = f(range.low);
+    const b = f(range.high);
+    const lo = fmtPct(Math.min(a, b));
+    const hi = fmtPct(Math.max(a, b));
+    return lo === hi ? `no change${tail}` : `${lo} to ${hi}${tail}`;
+  };
+  const hr = (key) => {
+    if (!range) return '';
+    const a = range.low[key] ? range.low[key].hours : 0;
+    const b = range.high[key] ? range.high[key].hours : 0;
+    const lo = fmtDuration(Math.min(a, b));
+    const hi = fmtDuration(Math.max(a, b));
+    return lo === hi ? `no change${tail}` : `${lo} to ${hi}${tail}`;
+  };
+  $('metrics').innerHTML = [
+    metric('sun', 'Sunlight', fmtPct(sum.sunHours / sum.hours), `${fmtDuration(sum.sunHours)} of ${fmtDuration(sum.hours)}`, pr((m) => m.sunHours / m.hours)),
+    metric('sun', 'Longest darkness', dur(sum.longestDark), span(sum.longestDark), hr('longestDark')),
+    metric('earth', 'Earth in view', fmtPct(sum.earthHours / sum.hours), `${fmtDuration(sum.earthHours)} of ${fmtDuration(sum.hours)}`, pr((m) => m.earthHours / m.hours)),
+    metric('earth', 'Longest without Earth', dur(sum.longestNoEarth), span(sum.longestNoEarth), hr('longestNoEarth')),
+    metric('', 'Sun and Earth together', fmtPct(sum.bothHours / sum.hours), `${fmtDuration(sum.bothHours)} of ${fmtDuration(sum.hours)}`, pr((m) => m.bothHours / m.hours)),
+    metric('gap', 'Longest with neither', dur(sum.longestNeither), span(sum.longestNeither), hr('longestNeither')),
+  ].join('');
+}
+
+function renderSiteInfo() {
+  const def = current.def;
+  const src = def.sourceUrl ? ` · coordinates: <a href="${def.sourceUrl}" target="_blank" rel="noopener">${def.source}</a>` : '';
+  $('siteInfo').innerHTML = `${fmtLatLon(def.lat, def.lon)}${src}`;
+  $('landingBtn').hidden = !def.landed;
+  $('customBox').hidden = state.siteId !== 'custom';
+  $('height').disabled = current.hz.terrain;
+  const hz = current.hz;
+  $('skyNote').textContent = hz.terrain
+    ? `Horizon from NASA LOLA terrain (${hz.info.dem.join(', ')}), seen from ${hz.heightM} m above the ground. Features smaller than the map pixels are not in it. Up and across are drawn at different scales.`
+    : `Horizon of a smooth Moon, seen from ${hz.heightM} m above the ground. Real terrain is not included for this point yet, so real sunrise and sunset can differ a lot near the poles. Up and across are drawn at different scales.`;
+}
+
+function renderMethod() {
+  const hz = current.hz;
+  $('method').innerHTML = `<ul>
+    <li><strong>Sun and Earth directions</strong> come from the JPL DE440 ephemeris and lunar orientation, read with NAIF SPICE and stored as tables.
+      We checked 6,430 values against the <a href="https://ssd.jpl.nasa.gov/horizons/" target="_blank" rel="noopener">JPL Horizons System</a>: the largest difference is 0.0002°.</li>
+    <li><strong>Durations</strong> were checked against an independent step by step SPICE calculation over 90 days: the largest difference is a quarter of an hour.</li>
+    <li><strong>No atmosphere, no refraction.</strong> The horizon is the terrain or the edge of the lunar sphere.</li>
+    <li><strong>Horizon used here:</strong> ${hz.terrain ? 'NASA LOLA terrain, 720 directions.' : 'a smooth Moon. Terrain is not included for this point yet.'}</li>
+    <li><strong>Eclipses are included.</strong> When the Earth passes in front of the Sun the sunlight drops, even with the Sun high in the sky.</li>
+    <li><strong>Not included:</strong> lander tilt, panel pointing, temperature, relay satellites and ground station schedules.</li>
+  </ul>`;
+}
+
+function renderScenarios() {
+  const body = $('scenarios');
+  $('scenarioTable').hidden = state.scenarios.length === 0;
+  body.innerHTML = '';
+  const best = (f) => Math.min(...state.scenarios.map(f));
+  const bDark = best((s) => (s.sum.longestDark ? s.sum.longestDark.hours : 0));
+  const bGap = best((s) => (s.sum.longestNeither ? s.sum.longestNeither.hours : 0));
+  state.scenarios.forEach((s, i) => {
+    const tr = document.createElement('tr');
+    const dk = s.sum.longestDark ? s.sum.longestDark.hours : 0;
+    const gp = s.sum.longestNeither ? s.sum.longestNeither.hours : 0;
+    const multi = state.scenarios.length > 1;
+    tr.innerHTML = `<td>${s.label}</td><td><canvas></canvas></td>
+      <td>${fmtPct(s.sum.sunHours / s.sum.hours)}</td>
+      <td class="${multi && dk === bDark ? 'best' : ''}">${dur(s.sum.longestDark)}</td>
+      <td>${fmtPct(s.sum.earthHours / s.sum.hours)}</td>
+      <td>${dur(s.sum.longestNoEarth)}</td>
+      <td class="${multi && gp === bGap ? 'best' : ''}">${dur(s.sum.longestNeither)}</td>
+      <td><button type="button" data-i="${i}">Remove</button></td>`;
+    body.appendChild(tr);
+    drawMiniTimeline(tr.querySelector('canvas'), s.sc);
+    tr.querySelector('button').addEventListener('click', () => {
+      state.scenarios.splice(i, 1);
+      renderScenarios();
+    });
+  });
+}
+
+function renderSlip() {
+  const { site, hz } = current;
+  const end = tableEnd(state.t0);
+  const start = state.eph.ranges().find(([a, b]) => state.t0 >= a && state.t0 <= b)[0];
+  const mission = state.windowDays * 86400;
+  const tFirst = Math.max(state.t0 - 30 * 86400, start);
+  const tLast = Math.min(state.t0 + 90 * 86400, end - mission);
+  if (tLast - tFirst < 5 * 86400) {
+    $('slipNote').textContent = 'Too close to the end of our tables to show other landing dates.';
+    return;
+  }
+  const stepS = state.windowDays <= 60 ? 600 : 3600;
+  const sweep = (horizon) => slipSweep(state.eph, site, horizon, tFirst, tLast, 86400, mission, stepS, state.rules);
+  const sw = sweep(hz.horizon);
+  const err = state.horizonErrDeg;
+  // Lower horizon: the kind case. Higher horizon: the harsh case.
+  const kind = err > 0 ? sweep(hz.horizon.shifted(-err)) : null;
+  const harsh = err > 0 ? sweep(hz.horizon.shifted(err)) : null;
+  current.sweep = sw;
+  const key = state.limitMode === 'neither' ? 'longestNeitherH' : 'longestDarkH';
+  slipGeom = drawSlip($('slip'), sw, state.t0, state.limitH, { key, kind, harsh });
+  let lo = Infinity;
+  let hi = -Infinity;
+  let yes = 0;
+  let maybe = 0;
+  for (let k = 0; k < sw.t.length; k++) {
+    lo = Math.min(lo, sw[key][k]);
+    hi = Math.max(hi, sw[key][k]);
+    if (!state.limitH) continue;
+    const worst = harsh ? harsh[key][k] : sw[key][k];
+    const best = kind ? kind[key][k] : sw[key][k];
+    if (worst <= state.limitH) yes++;
+    else if (best <= state.limitH) maybe++;
+  }
+  const what = state.limitMode === 'neither' ? 'longest darkness with the Earth hidden' : 'longest darkness';
+  let text = `Across these ${sw.t.length} landing days the ${what} of the mission ranges from ${fmtDuration(lo)} to ${fmtDuration(hi)}.`;
+  if (state.limitH) {
+    text += ` With a ${state.limitH} hour limit, ${yes} landing days work (green)`;
+    text += err > 0 ? `, ${maybe} depend${maybe === 1 ? 's' : ''} on whether the horizon is ${err}° off (amber)` : '';
+    text += ` and ${sw.t.length - yes - maybe} do not (red).`;
+  } else {
+    text += ' Enter a survival limit, or pick a real planning number, to see which landing days work.';
+  }
+  $('slipNote').textContent = text;
+}
+
+function renderAll() {
+  $('date').value = toInputValue(state.t0);
+  renderSiteInfo();
+  renderMetrics();
+  renderMethod();
+  renderMoment();
+  renderSlip();
+}
+
+// ---------- address bar: a scenario can be shared as a link ----------
+
+function writeHash() {
+  const p = new URLSearchParams();
+  p.set('site', state.siteId);
+  if (state.siteId === 'custom') {
+    p.set('lat', String(state.custom.lat));
+    p.set('lon', String(state.custom.lon));
+  }
+  p.set('t', toInputValue(state.t0));
+  p.set('d', String(state.windowDays));
+  history.replaceState(null, '', '#' + p.toString());
+}
+
+function readHash() {
+  const p = new URLSearchParams(location.hash.slice(1));
+  if (p.get('site')) state.siteId = p.get('site');
+  if (p.get('lat')) state.custom.lat = Number(p.get('lat'));
+  if (p.get('lon')) state.custom.lon = Number(p.get('lon'));
+  const t = p.get('t') ? fromInputValue(p.get('t')) : null;
+  if (t) state.t0 = t;
+  if (p.get('d')) state.windowDays = Number(p.get('d'));
+}
+
+// ---------- controls ----------
+
+function stopPlay() {
+  if (playTimer) cancelAnimationFrame(playTimer);
+  playTimer = null;
+  $('playBtn').textContent = 'Play';
+}
+
+function bind() {
+  $('site').addEventListener('change', (e) => {
+    state.siteId = e.target.value;
+    recompute();
+  });
+  for (const id of ['lat', 'lon']) {
+    $(id).addEventListener('change', () => {
+      const lat = Number($('lat').value);
+      const lon = Number($('lon').value);
+      if (isFinite(lat) && isFinite(lon) && Math.abs(lat) <= 90) {
+        state.custom = { lat, lon };
+        recompute();
+      }
+    });
+  }
+  $('height').addEventListener('change', (e) => {
+    const h = Number(e.target.value);
+    if (isFinite(h) && h >= 0) {
+      state.heightM = h;
+      recompute();
+    }
+  });
+  $('date').addEventListener('change', (e) => {
+    const t = fromInputValue(e.target.value);
+    if (t) {
+      state.t0 = t;
+      state.t = t;
+      recompute();
+    }
+  });
+  $('window').addEventListener('change', (e) => {
+    state.windowDays = Number(e.target.value);
+    recompute();
+  });
+  $('earthMask').addEventListener('change', (e) => {
+    state.rules = { ...state.rules, earthMinClearanceDeg: Number(e.target.value) };
+    recompute();
+  });
+  $('sunRule').addEventListener('change', (e) => {
+    state.rules = { ...state.rules, sunMinFraction: Number(e.target.value) };
+    recompute();
+  });
+  document.querySelectorAll('.slip').forEach((b) =>
+    b.addEventListener('click', () => {
+      const dt = Number(b.dataset.hours) * 3600;
+      state.t0 += dt;
+      state.t += dt;
+      recompute();
+    }),
+  );
+  $('nowBtn').addEventListener('click', () => {
+    state.t0 = Math.floor(Date.now() / 60000) * 60;
+    state.t = state.t0;
+    recompute();
+  });
+  $('landingBtn').addEventListener('click', () => {
+    const def = siteDef();
+    if (!def.landed) return;
+    state.t0 = Date.parse(def.landed) / 1000;
+    state.t = state.t0;
+    recompute();
+  });
+  $('addScenario').addEventListener('click', () => {
+    if (!current) return;
+    const label = `${current.def.name}${state.siteId === 'custom' ? ' ' + fmtLatLon(current.def.lat, current.def.lon) : ''} · ${fmtDate(state.t0)} · ${state.windowDays} d`;
+    state.scenarios.push({ label, sum: current.sum, sc: current.sc });
+    renderScenarios();
+  });
+
+  const readLimit = () => {
+    const raw = $('limit').value;
+    const v = Number(raw);
+    state.limitH = raw !== '' && isFinite(v) && v > 0 ? v : null;
+    state.limitMode = $('limitMode').value;
+    document.querySelectorAll('.preset').forEach((b) =>
+      b.classList.toggle('on', b.dataset.hours !== '' && Number(b.dataset.hours) === state.limitH && b.dataset.mode === state.limitMode),
+    );
+    if (current) renderSlip();
+  };
+  $('limit').addEventListener('input', readLimit);
+  $('limitMode').addEventListener('change', readLimit);
+  document.querySelectorAll('.preset').forEach((b) =>
+    b.addEventListener('click', () => {
+      $('limit').value = b.dataset.hours;
+      $('limitMode').value = b.dataset.mode;
+      readLimit();
+    }),
+  );
+  $('horizonErr').addEventListener('change', (e) => {
+    state.horizonErrDeg = Number(e.target.value);
+    recompute();
+  });
+  $('slip').addEventListener('click', (e) => {
+    if (!slipGeom) return;
+    const x = e.clientX - $('slip').getBoundingClientRect().left;
+    const f = Math.min(1, Math.max(0, (x - slipGeom.padL) / slipGeom.w));
+    const t = slipGeom.tA + Math.round((f * (slipGeom.tB - slipGeom.tA)) / 86400) * 86400;
+    state.t0 = t;
+    state.t = t;
+    recompute();
+  });
+
+  // Scrub the timeline.
+  const tl = $('tl');
+  const seek = (e) => {
+    if (!tlGeom) return;
+    const x = e.clientX - tl.getBoundingClientRect().left;
+    const f = Math.min(1, Math.max(0, (x - tlGeom.padL) / tlGeom.w));
+    state.t = tlGeom.t0 + f * (tlGeom.t1 - tlGeom.t0);
+    renderMoment();
+  };
+  tl.addEventListener('pointerdown', (e) => {
+    stopPlay();
+    tl.setPointerCapture(e.pointerId);
+    seek(e);
+  });
+  tl.addEventListener('pointermove', (e) => {
+    if (e.buttons) seek(e);
+  });
+
+  $('playBtn').addEventListener('click', () => {
+    if (playTimer) return stopPlay();
+    $('playBtn').textContent = 'Pause';
+    let last = performance.now();
+    const speed = (current.sc.t1 - current.sc.t0) / 40; // the whole mission in 40 seconds
+    if (state.t >= current.sc.t1 - 1) state.t = current.sc.t0;
+    const tick = (now) => {
+      state.t += ((now - last) / 1000) * speed;
+      last = now;
+      if (state.t >= current.sc.t1) {
+        state.t = current.sc.t1;
+        renderMoment();
+        return stopPlay();
+      }
+      renderMoment();
+      playTimer = requestAnimationFrame(tick);
+    };
+    playTimer = requestAnimationFrame(tick);
+  });
+
+  let resizeTimer = null;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      if (!current) return;
+      renderMoment();
+      renderSlip();
+    }, 120);
+  });
+}
+
+function fillSites() {
+  const sel = $('site');
+  const groups = new Map();
+  for (const s of state.sites) {
+    if (!groups.has(s.group)) groups.set(s.group, []);
+    groups.get(s.group).push(s);
+  }
+  for (const [name, list] of groups) {
+    const og = document.createElement('optgroup');
+    og.label = name;
+    for (const s of list) og.appendChild(new Option(s.name, s.id));
+    sel.appendChild(og);
+  }
+  sel.appendChild(new Option('Custom coordinates', 'custom'));
+}
+
+async function main() {
+  const [eph, sites] = await Promise.all([loadEphemeris('data/eph/'), fetch('data/sites.json').then((r) => r.json())]);
+  state.eph = eph;
+  state.sites = sites.sites;
+  state.t0 = Math.floor(Date.now() / 60000) * 60;
+  readHash();
+  state.t = state.t0;
+  fillSites();
+  if (state.siteId !== 'custom' && !state.sites.some((s) => s.id === state.siteId)) state.siteId = state.sites[0].id;
+  $('site').value = state.siteId;
+  $('lat').value = state.custom.lat;
+  $('lon').value = state.custom.lon;
+  $('window').value = String(state.windowDays);
+  bind();
+  await recompute();
+}
+
+main().catch((err) => {
+  console.error(err);
+  $('momentLabel').textContent = 'Could not start: ' + err.message;
+});

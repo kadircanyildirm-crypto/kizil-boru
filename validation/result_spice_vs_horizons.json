@@ -1,0 +1,97 @@
+{
+ "start": "2026-11-14 00:00",
+ "stop": "2026-12-14 00:00",
+ "step": "3 h",
+ "rows": [
+  {
+   "point": "lat -85, lon 0",
+   "lon_e": 0.0,
+   "lat": -85.0,
+   "body": "sun",
+   "n": 241,
+   "max_abs_d_elevation_deg": 3.4812191351818456e-08,
+   "max_abs_d_azimuth_on_sky_deg": 1.8150813142104826e-08
+  },
+  {
+   "point": "lat -85, lon 0",
+   "lon_e": 0.0,
+   "lat": -85.0,
+   "body": "earth",
+   "n": 241,
+   "max_abs_d_elevation_deg": 5.259154001180377e-08,
+   "max_abs_d_azimuth_on_sky_deg": 5.332658221438107e-07
+  },
+  {
+   "point": "south pole",
+   "lon_e": 0.0,
+   "lat": -90.0,
+   "body": "sun",
+   "n": 241,
+   "max_abs_d_elevation_deg": 3.461349695754734e-08,
+   "max_abs_d_azimuth_on_sky_deg": 1.8097978761465514e-08
+  },
+  {
+   "point": "south pole",
+   "lon_e": 0.0,
+   "lat": -90.0,
+   "body": "earth",
+   "n": 241,
+   "max_abs_d_elevation_deg": 4.882389070814952e-08,
+   "max_abs_d_azimuth_on_sky_deg": 5.335097525668199e-07
+  },
+  {
+   "point": "lat -88, lon 120",
+   "lon_e": 120.0,
+   "lat": -88.0,
+   "body": "sun",
+   "n": 241,
+   "max_abs_d_elevation_deg": 3.4331734510839595e-08,
+   "max_abs_d_azimuth_on_sky_deg": 1.8694688557872326e-08
+  },
+  {
+   "point": "lat -88, lon 120",
+   "lon_e": 120.0,
+   "lat": -88.0,
+   "body": "earth",
+   "n": 241,
+   "max_abs_d_elevation_deg": 5.87743462787671e-08,
+   "max_abs_d_azimuth_on_sky_deg": 5.345012293310989e-07
+  },
+  {
+   "point": "Apollo 11 area",
+   "lon_e": 23.47314,
+   "lat": 0.67416,
+   "body": "sun",
+   "n": 241,
+   "max_abs_d_elevation_deg": 1.8748849583971605e-08,
+   "max_abs_d_azimuth_on_sky_deg": 3.2272197105570904e-08
+  },
+  {
+   "point": "Apollo 11 area",
+   "lon_e": 23.47314,
+   "lat": 0.67416,
+   "body": "earth",
+   "n": 241,
+   "max_abs_d_elevation_deg": 5.321347487097228e-07,
+   "max_abs_d_azimuth_on_sky_deg": 1.0136617811827454e-07
+  },
+  {
+   "point": "lat 45, lon -150 (far side)",
+   "lon_e": -150.0,
+   "lat": 45.0,
+   "body": "sun",
+   "n": 241,
+   "max_abs_d_elevation_deg": 2.7613666020442906e-08,
+   "max_abs_d_azimuth_on_sky_deg": 2.3677238928543226e-08
+  },
+  {
+   "point": "lat 45, lon -150 (far side)",
+   "lon_e": -150.0,
+   "lat": 45.0,
+   "body": "earth",
+   "n": 241,
+   "max_abs_d_elevation_deg": 2.621674894953685e-07,
+   "max_abs_d_azimuth_on_sky_deg": 4.994608601744371e-07
+  }
+ ]
+}

@@ -1,0 +1,174 @@
+<!doctype html>
+<!-- Written during the hackathon (14 Nov 2026) with AI assistance (Claude). -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lunar Landing Site Navigator</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1 id="appTitle">Lunar Landing Site Navigator</h1>
+      <p class="tagline">Pick a place on the Moon and a landing date. See where the Sun and the Earth sit over the horizon, and how long power and contact last.</p>
+    </div>
+    <p class="team">Team Kızıl Börü · NASA Space Apps 2026</p>
+  </header>
+
+  <main>
+    <section class="panel controls" aria-label="Scenario">
+      <div class="field wide">
+        <label for="site">Landing site</label>
+        <select id="site"></select>
+        <p class="hint" id="siteInfo"></p>
+      </div>
+      <div class="field" id="customBox" hidden>
+        <label for="lat">Latitude, north positive</label>
+        <input id="lat" type="number" min="-90" max="90" step="0.0001" value="-89.5">
+        <label for="lon">Longitude, east positive</label>
+        <input id="lon" type="number" min="-360" max="360" step="0.0001" value="0">
+      </div>
+      <div class="field">
+        <label for="date">Landing date and time, UTC</label>
+        <input id="date" type="datetime-local">
+        <div class="row">
+          <button type="button" id="nowBtn">Now</button>
+          <button type="button" id="landingBtn" hidden>Real touchdown</button>
+        </div>
+      </div>
+      <div class="field">
+        <label>What if the date slips?</label>
+        <div class="row slips">
+          <button type="button" class="slip" data-hours="-168">−7 d</button>
+          <button type="button" class="slip" data-hours="-24">−1 d</button>
+          <button type="button" class="slip" data-hours="-6">−6 h</button>
+          <button type="button" class="slip" data-hours="6">+6 h</button>
+          <button type="button" class="slip" data-hours="24">+1 d</button>
+          <button type="button" class="slip" data-hours="168">+7 d</button>
+        </div>
+      </div>
+      <div class="field">
+        <label for="window">Mission length</label>
+        <select id="window">
+          <option value="14">14 days</option>
+          <option value="30" selected>30 days</option>
+          <option value="60">60 days</option>
+          <option value="180">180 days</option>
+          <option value="365">1 year</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="earthMask">Earth counts as in view when its centre is</label>
+        <select id="earthMask">
+          <option value="0" selected>above the horizon</option>
+          <option value="1">1° above the horizon</option>
+          <option value="2">2° above the horizon</option>
+          <option value="5">5° above the horizon</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="sunRule">Sun counts as up when</label>
+        <select id="sunRule">
+          <option value="0" selected>any part of the disc shows</option>
+          <option value="0.5">half of the disc shows</option>
+          <option value="0.999">the whole disc shows</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="height">Panel and antenna height above ground, m</label>
+        <input id="height" type="number" min="0" max="50" step="0.5" value="2">
+      </div>
+      <div class="field">
+        <label for="horizonErr">Show the range if the horizon is off by</label>
+        <select id="horizonErr">
+          <option value="0">nothing, no range</option>
+          <option value="0.05">0.05°</option>
+          <option value="0.1" selected>0.1°</option>
+          <option value="0.25">0.25°</option>
+          <option value="0.5">0.5°</option>
+          <option value="1">1°</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="cards" aria-label="Right now">
+      <article class="card" id="sunCard"><h2>Sun</h2><p class="state"></p><p class="detail"></p><p class="next"></p></article>
+      <article class="card" id="earthCard"><h2>Earth</h2><p class="state"></p><p class="detail"></p><p class="next"></p></article>
+      <article class="card" id="linkCard"><h2>Power and contact</h2><p class="state"></p><p class="detail"></p><p class="next"></p></article>
+    </section>
+
+    <section class="panel" aria-label="Sky">
+      <div class="panelHead">
+        <h2>The horizon, all the way round</h2>
+        <p class="hint" id="momentLabel"></p>
+      </div>
+      <canvas id="sky"></canvas>
+      <p class="hint" id="skyNote"></p>
+    </section>
+
+    <section class="panel" aria-label="Timeline">
+      <div class="panelHead">
+        <h2>The mission, day by day</h2>
+        <div class="row">
+          <button type="button" id="playBtn">Play</button>
+          <p class="hint">Click or drag on the bars to move through time.</p>
+        </div>
+      </div>
+      <canvas id="tl"></canvas>
+      <div class="metrics" id="metrics"></div>
+    </section>
+
+    <section class="panel" aria-label="Date slip">
+      <div class="panelHead">
+        <h2>What if the landing slips?</h2>
+        <div class="row">
+          <label for="limit" class="inline">The vehicle survives</label>
+          <input id="limit" type="number" min="0" max="2000" step="1" placeholder="hours" class="short">
+          <label for="limitMode" class="inline">hours of</label>
+          <select id="limitMode" class="auto">
+            <option value="dark" selected>darkness</option>
+            <option value="neither">darkness while the Earth is hidden</option>
+          </select>
+        </div>
+      </div>
+      <div class="row presets">
+        <span class="hint">Real planning numbers:</span>
+        <button type="button" class="preset" data-hours="50" data-mode="neither" title="VIPER mission planning: a rover that can survive 50 hours in shadow in a low power mode while the Earth is below the horizon. NASA NTRS 20220008301.">VIPER rover, 50 h</button>
+        <button type="button" class="preset" data-hours="85" data-mode="dark" title="Artemis Lunar Surface Data Book, Appendix E: 85 hour shadow survival. NASA NTRS 20230007818.">Artemis data book, 85 h</button>
+        <button type="button" class="preset" data-hours="150" data-mode="dark" title="Artemis Lunar Surface Data Book: about 150 continuous hours without sunlight in south pole winter. NASA NTRS 20230007818.">Artemis data book, 150 h</button>
+        <button type="button" class="preset" data-hours="" data-mode="dark">Clear</button>
+      </div>
+      <p class="hint">The same mission, landed on a different day: 30 days earlier to 90 days later. Click a day to move the landing there.</p>
+      <canvas id="slip"></canvas>
+      <p class="hint" id="slipNote"></p>
+    </section>
+
+    <section class="panel" aria-label="Comparison">
+      <div class="panelHead">
+        <h2>Compare scenarios</h2>
+        <button type="button" id="addScenario">Add this scenario</button>
+      </div>
+      <p class="hint" id="compareHint">Change the site or the date, then add again. Each row keeps its own numbers.</p>
+      <div class="tableWrap">
+        <table id="scenarioTable" hidden>
+          <thead>
+            <tr>
+              <th>Scenario</th><th>Timeline</th><th>Sunlight</th><th>Longest darkness</th>
+              <th>Earth in view</th><th>Longest without Earth</th><th>Longest with neither</th><th></th>
+            </tr>
+          </thead>
+          <tbody id="scenarios"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel method" aria-label="Method">
+      <h2>How this is computed, and how far to trust it</h2>
+      <div id="method"></div>
+    </section>
+  </main>
+
+  <script type="module" src="src/ui/app.js"></script>
+</body>
+</html>

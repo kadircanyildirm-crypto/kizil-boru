@@ -1,0 +1,136 @@
+{
+  "note": "Curated places. Every coordinate carries its source. 'checked' tells whether we re-read the source during the hackathon.",
+  "sites": [
+    {
+      "id": "shackleton-rim",
+      "name": "Shackleton rim",
+      "group": "South pole, well lit ridges",
+      "lat": -89.7849,
+      "lon": 203.97,
+      "source": "Gläser et al., Illumination conditions at the lunar poles, Table 1 (site S)",
+      "sourceUrl": "https://ntrs.nasa.gov/citations/20170007365",
+      "checked": false
+    },
+    {
+      "id": "connecting-ridge-c1",
+      "name": "Connecting ridge C1",
+      "group": "South pole, well lit ridges",
+      "lat": -89.4505,
+      "lon": 222.84,
+      "source": "Gläser et al., Illumination conditions at the lunar poles, Table 1 (site C1)",
+      "sourceUrl": "https://ntrs.nasa.gov/citations/20170007365",
+      "checked": false
+    },
+    {
+      "id": "connecting-ridge-c2",
+      "name": "Connecting ridge C2",
+      "group": "South pole, well lit ridges",
+      "lat": -89.3157,
+      "lon": 245.94,
+      "source": "Gläser et al., Illumination conditions at the lunar poles, Table 1 (site C2)",
+      "sourceUrl": "https://ntrs.nasa.gov/citations/20170007365",
+      "checked": false
+    },
+    {
+      "id": "im2-athena",
+      "name": "IM-2 Athena, 2025",
+      "group": "Commercial landers",
+      "lat": -84.7906,
+      "lon": 29.1957,
+      "landed": "2025-03-06T17:30:00Z",
+      "source": "LROC image release 1408",
+      "sourceUrl": "https://lroc.im-ldi.com/images/1408",
+      "checked": false
+    },
+    {
+      "id": "im1-odysseus",
+      "name": "IM-1 Odysseus, 2024",
+      "group": "Commercial landers",
+      "lat": -80.13,
+      "lon": 1.44,
+      "groundM": 2579,
+      "landed": "2024-02-22T23:23:00Z",
+      "source": "NASA, LRO images Intuitive Machines' Odysseus lander",
+      "sourceUrl": "https://www.nasa.gov/missions/lro/nasas-lro-images-intuitive-machines-odysseus-lander/",
+      "checked": false
+    },
+    {
+      "id": "blue-ghost-1",
+      "name": "Blue Ghost Mission 1, 2025",
+      "group": "Commercial landers",
+      "lat": 18.5623,
+      "lon": 61.8103,
+      "groundM": -3650,
+      "landed": "2025-03-02T08:34:00Z",
+      "source": "LROC image release 1407",
+      "sourceUrl": "https://lroc.im-ldi.com/images/1407",
+      "checked": false
+    },
+    {
+      "id": "apollo-11",
+      "name": "Apollo 11, 1969",
+      "group": "Apollo",
+      "lat": 0.67416,
+      "lon": 23.47314,
+      "landed": "1969-07-20T20:17:39Z",
+      "source": "NASA NSSDCA, Lunar landing site coordinates (Lunar Module)",
+      "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_sites.html",
+      "checked": true
+    },
+    {
+      "id": "apollo-12",
+      "name": "Apollo 12, 1969",
+      "group": "Apollo",
+      "lat": -3.0128,
+      "lon": -23.4219,
+      "landed": "1969-11-19T06:54:35Z",
+      "source": "NASA NSSDCA, Lunar landing site coordinates (Lunar Module)",
+      "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_sites.html",
+      "checked": true
+    },
+    {
+      "id": "apollo-14",
+      "name": "Apollo 14, 1971",
+      "group": "Apollo",
+      "lat": -3.64589,
+      "lon": -17.47194,
+      "landed": "1971-02-05T09:18:11Z",
+      "source": "NASA NSSDCA, Lunar landing site coordinates (Lunar Module)",
+      "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_sites.html",
+      "checked": true
+    },
+    {
+      "id": "apollo-15",
+      "name": "Apollo 15, 1971",
+      "group": "Apollo",
+      "lat": 26.13239,
+      "lon": 3.6333,
+      "landed": "1971-07-30T22:16:29Z",
+      "source": "NASA NSSDCA, Lunar landing site coordinates (Lunar Module)",
+      "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_sites.html",
+      "checked": true
+    },
+    {
+      "id": "apollo-16",
+      "name": "Apollo 16, 1972",
+      "group": "Apollo",
+      "lat": -8.9734,
+      "lon": 15.5011,
+      "landed": "1972-04-21T02:23:35Z",
+      "source": "NASA NSSDCA, Lunar landing site coordinates (Lunar Module)",
+      "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_sites.html",
+      "checked": true
+    },
+    {
+      "id": "apollo-17",
+      "name": "Apollo 17, 1972",
+      "group": "Apollo",
+      "lat": 20.1911,
+      "lon": 30.7723,
+      "landed": "1972-12-11T19:54:57Z",
+      "source": "NASA NSSDCA, Lunar landing site coordinates (Lunar Module)",
+      "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_sites.html",
+      "checked": true
+    }
+  ]
+}

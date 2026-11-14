@@ -1,0 +1,44 @@
+{
+ "source": "NAIF SPICE, DE440, MOON_ME, smooth sphere, brute force",
+ "t0_unix": 1794614400.0,
+ "days": 90,
+ "step_s": 600,
+ "points": [
+  {
+   "point": "lat -85, lon 0",
+   "lon_e": 0.0,
+   "lat": -85.0,
+   "sun_hours": 1251.8333333333333,
+   "earth_hours": 1631.0,
+   "both_hours": 1110.8333333333333,
+   "neither_hours": 388.16666666666663,
+   "longest_dark_hours": 302.0,
+   "longest_no_earth_hours": 179.33333333333334,
+   "longest_neither_hours": 172.33333333333334
+  },
+  {
+   "point": "lat -89, lon 45",
+   "lon_e": 45.0,
+   "lat": -89.0,
+   "sun_hours": 1911.8333333333333,
+   "earth_hours": 1092.3333333333333,
+   "both_hours": 1047.5,
+   "neither_hours": 203.5,
+   "longest_dark_hours": 248.33333333333334,
+   "longest_no_earth_hours": 332.1666666666667,
+   "longest_neither_hours": 203.5
+  },
+  {
+   "point": "Apollo 11 area",
+   "lon_e": 23.47314,
+   "lat": 0.67416,
+   "sun_hours": 1073.8333333333333,
+   "earth_hours": 2160.1666666666665,
+   "both_hours": 1073.8333333333333,
+   "neither_hours": 0.0,
+   "longest_dark_hours": 353.6666666666667,
+   "longest_no_earth_hours": 0.0,
+   "longest_neither_hours": 0.0
+  }
+ ]
+}

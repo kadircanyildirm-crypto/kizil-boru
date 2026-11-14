@@ -1,0 +1,48 @@
+# Use of AI in this project
+
+The 2026 NASA Space Apps guides call these tools "Super Intelligence (SI)". We use
+the everyday word AI here. It means the same thing.
+
+We used AI heavily, and we want that to be easy to see.
+
+## Tool
+
+- Claude (Anthropic), model Claude Fable 5.2, used through the Claude Code command
+  line tool on the team owner's computer.
+
+## What the AI did
+
+- **Code.** Almost all source code in this repository was written by the AI during
+  the hackathon (14 and 15 November 2026), under the team's direction. Every source
+  file says so in its first lines. Git commits made with the AI carry a
+  `Co-Authored-By: Claude` line.
+- **Numerical checks.** The AI wrote and ran the scripts in `validation/` and the
+  tests in `tests/`. They compare our numbers with the JPL Horizons System and with
+  NAIF SPICE.
+- **Reading and research.** Before the hackathon, as the study the rules allow
+  (researching the topic and reviewing the challenge resources), the AI helped find
+  and summarise NASA reports and papers on lunar polar lighting, direct-to-Earth
+  communication and lander power. Those study notes are not in this repository. The
+  sources we rely on are listed in `SOURCES.md`.
+- **Learning exercises before the event.** Before the start we wrote small SPICE
+  exercises with the AI to learn the geometry. None of that code is in this
+  repository. Everything here was written after the hackathon began.
+- **Text.** The AI drafted and edited the English text of this repository and of
+  the project page, from the team's notes in Turkish.
+
+## What the team did
+
+TO BE WRITTEN BY THE TEAM BEFORE SUBMISSION: where the idea came from, which
+decisions were ours, how we checked the AI's work.
+
+## Images, video and audio
+
+- No AI-generated images, video or audio are used so far. If that changes, each
+  generated item will carry a visible watermark and will be listed here.
+
+## How to check our numbers yourself
+
+- `python validation/compare_spice_horizons.py` compares our SPICE reference with
+  the JPL Horizons System.
+- `npm test` compares the browser engine with stored JPL Horizons answers and with
+  an independent SPICE calculation.

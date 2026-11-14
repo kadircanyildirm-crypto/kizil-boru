@@ -1,0 +1,39 @@
+{
+ "what": "Sun and Earth positions relative to the Moon centre, Moon-fixed frame",
+ "source": "JPL DE440 (de440s.bsp) and DE440 lunar orientation (moon_pa_de440_200625.bpc, moon_de440_250416.tf), read with NAIF SPICE",
+ "frame": "MOON_ME",
+ "corrections": "light time and stellar aberration (LT+S), observer at Moon centre",
+ "units": "km",
+ "dtype": "float32 little endian",
+ "columns": [
+  "sun_x",
+  "sun_y",
+  "sun_z",
+  "earth_x",
+  "earth_y",
+  "earth_z"
+ ],
+ "step_s": 21600,
+ "time_scale": "UTC, seconds since 1970-01-01 (leap seconds from naif0012.tls)",
+ "interpolation": "4 point cubic (Lagrange)",
+ "max_interpolation_error_deg": {
+  "sun_deg": 0.00012066936012983332,
+  "earth_deg": 1.6063655294419955e-05
+ },
+ "chunks": [
+  {
+   "file": "1968-1972.bin",
+   "t0_unix": -63158400.0,
+   "n": 7309,
+   "first": "1968-01-01T00:00:00Z",
+   "last": "1973-01-01T00:00:00Z"
+  },
+  {
+   "file": "2020-2040.bin",
+   "t0_unix": 1577836800.0,
+   "n": 30685,
+   "first": "2020-01-01T00:00:00Z",
+   "last": "2041-01-01T00:00:00Z"
+  }
+ ]
+}
