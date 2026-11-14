@@ -279,6 +279,15 @@ function renderMoment() {
     days: LUNAR_DAY_H / 24,
   });
   tlGeom = drawTimeline($('tl'), sc, sum, state.t);
+  // Words for screen readers, the same facts the pictures show.
+  const compass = (az) => ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'][Math.round((((az % 360) + 360) % 360) / 45) % 8];
+  const where = (b, name) =>
+    `${name} ${b.up ? 'in view' : 'hidden'}, ${Math.abs(b.clearance).toFixed(1)} degrees ${b.clearance >= 0 ? 'above' : 'below'} the horizon towards the ${compass(b.az)}`;
+  $('sky').setAttribute('aria-label', `Horizon panorama at ${fmtDate(state.t)}. ${where(st.sun, 'Sun')}. ${where(st.earth, 'Earth')}.`);
+  $('tl').setAttribute(
+    'aria-label',
+    `Mission timeline from ${fmtDate(sc.t0)} for ${fmtDuration(sum.hours)}: sunlight ${fmtPct(sum.sunHours / sum.hours)} of the time, Earth in view ${fmtPct(sum.earthHours / sum.hours)}. Use the left and right arrow keys to move through time, with Shift for whole days.`,
+  );
   $('momentLabel').textContent =
     `Showing ${fmtDate(state.t)}, ${fmtDuration((state.t - sc.t0) / 3600)} after landing.` +
     (current.truncated ? ` Our tables end on ${fmtDate(sc.t1, false)}, so this mission is cut short there.` : '');
@@ -820,9 +829,10 @@ async function renderMargins() {
   }
   if (!lm || run !== marginRun) return;
   let landText;
-  if (lm.firstFailM === null && lm.marginM > 0) landText = `Landing error: works anywhere within ${lm.marginM} m, the largest distance we test.`;
-  else if (lm.marginM > 0) landText = `Landing error: works anywhere within ${lm.marginM} m; fails somewhere at ${lm.firstFailM} m.`;
-  else landText = `Landing error: fails somewhere within ${lm.firstFailM} m of the target.`;
+  const dist = (mm) => (mm >= 1000 ? `${mm / 1000} km` : `${mm} m`);
+  if (lm.firstFailM === null && lm.marginM > 0) landText = `Landing error: all ${lm.tested} spots we tested, on rings up to ${dist(lm.marginM)} from the target, still work.`;
+  else if (lm.marginM > 0) landText = `Landing error: every spot we tested up to ${dist(lm.marginM)} away works; at ${dist(lm.firstFailM)} at least one does not.`;
+  else landText = `Landing error: at least one spot ${dist(lm.firstFailM)} from the target does not work.`;
   set(headline, slipText, landText, budgetText(lm.values));
 }
 
@@ -1115,6 +1125,20 @@ function bind() {
   });
   tl.addEventListener('pointermove', (e) => {
     if (e.buttons) seek(e);
+  });
+  tl.addEventListener('keydown', (e) => {
+    if (!current) return;
+    const step = e.shiftKey ? 86400 : 3600;
+    let t = state.t;
+    if (e.key === 'ArrowRight') t += step;
+    else if (e.key === 'ArrowLeft') t -= step;
+    else if (e.key === 'Home') t = current.sc.t0;
+    else if (e.key === 'End') t = current.sc.t1;
+    else return;
+    e.preventDefault();
+    stopPlay();
+    state.t = Math.min(current.sc.t1, Math.max(current.sc.t0, t));
+    renderMoment();
   });
 
   $('playBtn').addEventListener('click', () => {

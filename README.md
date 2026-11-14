@@ -21,6 +21,10 @@ Everything runs in the browser. There is no server and no account.
   Earth, longest time with neither.
 - Ask "what if the landing slips?" and see, for 120 landing days, which ones
   keep the vehicle alive for a survival limit you set.
+- Read the margins of a plan: how many days the landing can slip and how far
+  from the target it can end up before a vehicle with a given survival limit
+  fails, and which of the date, the landing spot or the terrain map moves the
+  answer most.
 - Find the landing windows that work over the next twelve months.
 - See how forgiving each spot near the south pole and on Mons Mouton is: on a
   250 m grid, the share of a year's landing days on which a lander survives, for

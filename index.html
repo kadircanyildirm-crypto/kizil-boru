@@ -130,7 +130,7 @@
       </div>
       <div class="fgLegend" id="fgLegend" hidden><span>no landing day</span><i></i><span>every landing day</span></div>
       <div class="pickerBody">
-        <canvas id="map"></canvas>
+        <canvas id="map" role="img" aria-label="Map of the south polar region. To choose a point without a mouse, pick Custom coordinates in the landing site list."></canvas>
         <div class="pickerSide">
           <p id="mapHover" class="mapHover"></p>
           <p class="hint">Click anywhere on the map. The page reads NASA LOLA terrain around that point and works out its real horizon, so two points a few hundred metres apart can give very different answers.</p>
@@ -173,7 +173,7 @@
         <h2>The horizon, all the way round</h2>
         <p class="hint" id="momentLabel"></p>
       </div>
-      <canvas id="sky"></canvas>
+      <canvas id="sky" role="img" aria-label="Horizon panorama"></canvas>
       <p class="hint" id="skyNote"></p>
     </section>
 
@@ -185,7 +185,7 @@
           <p class="hint">Click or drag on the bars to move through time.</p>
         </div>
       </div>
-      <canvas id="tl"></canvas>
+      <canvas id="tl" role="img" tabindex="0" aria-label="Mission timeline"></canvas>
       <div class="metrics" id="metrics"></div>
       <p class="hint exports">Download this scenario as CSV:
         <a href="#" id="exportTimeline">timeline</a> ·
@@ -215,7 +215,7 @@
         <button type="button" class="preset" data-hours="" data-mode="dark">Clear</button>
       </div>
       <p class="hint">The same mission, landed on a different day: 30 days earlier to 90 days later. Click a day to move the landing there.</p>
-      <canvas id="slip"></canvas>
+      <canvas id="slip" role="img" aria-label="Longest darkness for each landing day; the text below gives the numbers"></canvas>
       <p class="hint" id="slipNote"></p>
       <div class="row">
         <button type="button" id="bestBtn">Find the best landing days in the next 12 months</button>

@@ -9,7 +9,7 @@
       "lon": 203.97,
       "source": "Gläser et al., Illumination conditions at the lunar poles, Table 1 (site S)",
       "sourceUrl": "https://ntrs.nasa.gov/citations/20170007365",
-      "checked": false
+      "checked": true
     },
     {
       "id": "connecting-ridge-c1",
@@ -19,7 +19,7 @@
       "lon": 222.84,
       "source": "Gläser et al., Illumination conditions at the lunar poles, Table 1 (site C1)",
       "sourceUrl": "https://ntrs.nasa.gov/citations/20170007365",
-      "checked": false
+      "checked": true
     },
     {
       "id": "connecting-ridge-c2",
@@ -29,7 +29,7 @@
       "lon": 245.94,
       "source": "Gläser et al., Illumination conditions at the lunar poles, Table 1 (site C2)",
       "sourceUrl": "https://ntrs.nasa.gov/citations/20170007365",
-      "checked": false
+      "checked": true
     },
     {
       "id": "im2-athena",

@@ -60,10 +60,12 @@ export class TileSet {
    * @param {object} meta    manifest.tiles
    * @param {(name: string) => Promise<Uint16Array>} load  fetches one tile file
    */
-  constructor(meta, load) {
+  constructor(meta, load, maxTiles = 96) {
     this.meta = meta;
     this.load = load;
+    /** tiles in the order they were last used, oldest first */
     this.tiles = new Map();
+    this.maxTiles = maxTiles;
   }
 
   /** True when the point lies inside the mapped area with `marginM` to spare. */
@@ -82,15 +84,30 @@ export class TileSet {
     const rA = Math.max(0, Math.floor((m.y0 - (y + radiusM)) / t));
     const rB = Math.min(m.count - 1, Math.floor((m.y0 - (y - radiusM)) / t));
     const jobs = [];
+    const needed = new Set();
     for (let r = rA; r <= rB; r++) {
       for (let c = cA; c <= cB; c++) {
         const key = r * m.count + c;
-        if (this.tiles.has(key)) continue;
+        needed.add(key);
+        if (this.tiles.has(key)) {
+          // Mark as recently used.
+          const v = this.tiles.get(key);
+          this.tiles.delete(key);
+          this.tiles.set(key, v);
+          continue;
+        }
         const name = `${String(r).padStart(2, '0')}_${String(c).padStart(2, '0')}.bin`;
         jobs.push(this.load(name).then((data) => this.tiles.set(key, data)));
       }
     }
     await Promise.all(jobs);
+    // Keep memory bounded: drop the tiles used longest ago, never the ones needed now.
+    if (this.tiles.size > this.maxTiles) {
+      for (const k of [...this.tiles.keys()]) {
+        if (this.tiles.size <= this.maxTiles) break;
+        if (!needed.has(k)) this.tiles.delete(k);
+      }
+    }
   }
 
   /** Height of one pixel in metres, NaN when unknown. */

@@ -16,12 +16,14 @@ function loadImage(url) {
   });
 }
 
-/** 0 red, 50 amber, 100 green. */
+/** 0 red, 50 pale yellow, 100 blue (ColorBrewer RdYlBu, readable with red-green colour blindness). */
 export function forgivenessColor(v) {
   const stops = [
-    [0, [214, 64, 69]],
-    [50, [235, 176, 52]],
-    [100, [62, 196, 120]],
+    [0, [215, 48, 39]],
+    [25, [252, 141, 89]],
+    [50, [254, 224, 144]],
+    [75, [145, 191, 219]],
+    [100, [69, 117, 180]],
   ];
   for (let i = 1; i < stops.length; i++) {
     if (v <= stops[i][0]) {
@@ -118,7 +120,9 @@ export class MapView {
   }
 
   setLayer(layer) {
-    this.layer = { ...this.layer, ...layer };
+    const next = { ...this.layer, ...layer };
+    if (next.index !== this.layer.index || next.accuracy !== this.layer.accuracy) this.cache.clear();
+    this.layer = next;
     if (this.model) this.draw(this.model);
   }
 
