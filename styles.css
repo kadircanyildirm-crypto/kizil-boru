@@ -338,32 +338,42 @@ main.light { background: linear-gradient(180deg, #c9e2f6 0%, #b3d6f3 45%, #9fcbe
 .why .sectionTitle { color: #eef2f8; }
 .why .sectionLead { color: #b3bfd2; }
 .light {
-  --bg: #f4f7fb;
-  --panel: #ffffff;
-  --panel-top: #ffffff;
-  --field: #f6f8fb;
-  --panel-edge: #dde4ee;
-  --text: #121a2a;
-  --muted: #44506a;
-  --sun: #a8650a;
-  --sun-2: #d2861f;
-  --earth: #1c66c4;
-  --gap: #cf3f3f;
-  --ok: #17824a;
+  --bg: #c9e2f6;
+  --panel: rgba(255, 255, 255, 0.55);
+  --panel-top: rgba(255, 255, 255, 0.62);
+  --field: rgba(255, 255, 255, 0.6);
+  --panel-edge: rgba(255, 255, 255, 0.7);
+  --line: rgba(20, 50, 90, 0.13);
+  --text: #0f2440;
+  --muted: #3d5270;
+  --sun: #9a5300;
+  --sun-2: #c9741a;
+  --earth: #1557b0;
+  --gap: #c0392b;
+  --ok: #157a43;
   background: var(--bg);
   color: var(--text);
 }
-.light .panel, .light .card, .light .facts li { box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 6px 18px rgba(16, 24, 40, 0.05); }
-.light select, .light input, .light button { border-color: #cfd8e5; }
-.light button:hover { border-color: #9fb0c8; background: #e9eef5; }
-.light .steps li { border-color: rgba(255, 255, 255, 0.85); background: rgba(255, 255, 255, 0.7); }
-.light .steps b { background: rgba(214, 140, 30, 0.12); }
-.light .metric { background: #f7f9fc; }
-.light code { background: #edf1f6; }
-.light #marginCard { border-color: rgba(214, 140, 30, 0.45); background: linear-gradient(120deg, rgba(255, 190, 90, 0.2), rgba(255, 255, 255, 0) 60%), var(--panel); }
-.light .toolSide { scrollbar-color: #c3cedd transparent; }
-/* The charts keep a dark background, like windows onto the lunar sky. */
-#tl, #slip, #aroundCanvas, td canvas { background: #0b1019; }
+/* Frosted glass: the panels let the sky show through, so they take its colour instead of sitting on it as white boxes. */
+.light .panel, .light .card, .light .facts li, .light .steps li {
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+  box-shadow: 0 1px 1px rgba(255, 255, 255, 0.5) inset, 0 8px 28px rgba(22, 56, 104, 0.12);
+}
+.why .facts li { background: rgba(255, 255, 255, 0.78); border-color: rgba(255, 255, 255, 0.8); }
+.light select, .light input, .light button { border-color: rgba(20, 50, 90, 0.2); }
+.light button:hover { border-color: rgba(20, 50, 90, 0.38); background: rgba(255, 255, 255, 0.85); }
+.light .steps li { border: 1px solid rgba(255, 255, 255, 0.7); background: rgba(255, 255, 255, 0.42); }
+.light .steps b { background: rgba(214, 140, 30, 0.16); }
+.light .metric { background: rgba(255, 255, 255, 0.5); border-color: rgba(255, 255, 255, 0.75); }
+.light .metric .r { border-top-color: var(--line); }
+.light th, .light td { border-bottom-color: var(--line); }
+.light code { background: rgba(20, 50, 90, 0.08); }
+.light #marginCard { border-color: rgba(214, 140, 30, 0.45); background: linear-gradient(120deg, rgba(255, 238, 205, 0.85), rgba(255, 255, 255, 0.6) 65%); }
+.light .toolSide { scrollbar-color: rgba(20, 50, 90, 0.25) transparent; }
+.foot.light { border-top-color: rgba(20, 50, 90, 0.15); }
+/* The charts keep a dark background, like screens showing the lunar sky. */
+#tl, #slip, #aroundCanvas, td canvas { background: #0c1730; }
 
 /* The map beside its answer: the margin, the horizon panorama and the Sun, Earth and link states,
    so a click on the map shows what changed without scrolling. Decided by the width of the results column. */
