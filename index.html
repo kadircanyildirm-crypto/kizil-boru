@@ -198,9 +198,6 @@
           <div class="toolMain">
           <section class="cards summary" aria-label="Results">
             <article class="card" id="marginCard"><h2>Margin</h2><p class="state"></p><p class="detail"></p><p class="next"></p><p class="budget"></p></article>
-            <article class="card" id="sunCard"><h2>Sun</h2><p class="state"></p><p class="detail"></p><p class="next"></p></article>
-            <article class="card" id="earthCard"><h2>Earth</h2><p class="state"></p><p class="detail"></p><p class="next"></p></article>
-            <article class="card" id="linkCard"><h2>Power and contact</h2><p class="state"></p><p class="detail"></p><p class="next"></p></article>
           </section>
 
           <div class="mapAndResults" id="mapArea">
@@ -245,8 +242,29 @@
             <div class="fgLegend" id="fgLegend" hidden><span>no landing day</span><i></i><span>every landing day</span></div>
                 <p class="hint">Click anywhere to land there: the page works out the real horizon of that spot from NASA LOLA terrain. Blue dots are listed sites; the grey relief is for orientation, not lighting.</p>
                 <p class="hint" id="fgNote" hidden></p>
-                <div id="around" hidden>
-                  <h3>What if the landing is a little off target?</h3>
+              </div>
+            </div>
+          </section>
+
+          <div class="resultsCol">
+          <section class="panel" aria-label="Sky">
+            <div class="panelHead">
+              <h2>The horizon, all the way round</h2>
+              <div class="row skyControls">
+                  <button type="button" id="playBtn" class="playBtn">Play</button>
+                  <p class="hint" id="momentLabel"></p>
+                </div>
+            </div>
+            <canvas id="sky" role="img" aria-label="Horizon panorama"></canvas>
+            <p class="hint" id="skyNote"></p>
+          </section>
+          <section class="cards states" aria-label="Right now">
+            <article class="card" id="sunCard"><h2>Sun</h2><p class="state"></p><p class="detail"></p><p class="next"></p></article>
+            <article class="card" id="earthCard"><h2>Earth</h2><p class="state"></p><p class="detail"></p><p class="next"></p></article>
+            <article class="card" id="linkCard"><h2>Power and contact</h2><p class="state"></p><p class="detail"></p><p class="next"></p></article>
+          </section>
+                <div id="around" class="panel aroundPanel" hidden>
+                  <h2>What if the landing is a little off target?</h2>
                   <div class="row">
                     <label class="inline" for="aroundRadius">Check landing spots up to</label>
                     <select id="aroundRadius" class="auto">
@@ -266,22 +284,10 @@
                     </div>
                   </div>
                 </div>
-              </div>
-            </div>
-          </section>
+          
+          </div>
+          </div>
 
-          <div class="resultsCol">
-          <section class="panel" aria-label="Sky">
-            <div class="panelHead">
-              <h2>The horizon, all the way round</h2>
-              <div class="row skyControls">
-                  <button type="button" id="playBtn" class="playBtn">Play</button>
-                  <p class="hint" id="momentLabel"></p>
-                </div>
-            </div>
-            <canvas id="sky" role="img" aria-label="Horizon panorama"></canvas>
-            <p class="hint" id="skyNote"></p>
-          </section>
           <section class="panel" aria-label="Timeline">
             <div class="panelHead">
               <h2>The mission, day by day</h2>
@@ -298,9 +304,6 @@
               <a href="#" id="exportHorizon">horizon profile</a>
             </p>
           </section>
-          
-          </div>
-          </div>
 
           
 

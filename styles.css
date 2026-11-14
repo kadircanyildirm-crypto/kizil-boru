@@ -484,32 +484,28 @@ body[data-page="tool"] .foot strong, body[data-page="proof"] .foot strong { colo
 .mapAndResults { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: start; }
 .mapAndResults > *, .resultsCol > * { min-width: 0; }
 .resultsCol { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
-.summary { grid-template-columns: minmax(0, 1fr); }
-.summary .card .state { font-size: 20px; }
+.summary, .states { grid-template-columns: minmax(0, 1fr); }
+.states .card .state { font-size: 18px; }
 .summary #marginCard .state { font-size: 22px; }
 /* Play sits right after the title and the moment follows it, so nothing moves while it plays. */
 .skyControls { flex: 1 1 320px; flex-wrap: nowrap; justify-content: flex-start; gap: 12px; min-width: 0; margin-top: 0; }
 #momentLabel { flex: 1; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
 /* The state cards keep their size while the time runs, so the page below them does not jump. */
 .card { font-variant-numeric: tabular-nums; }
-.summary .card:not(#marginCard) .state { min-height: 2lh; }
-.summary .card:not(#marginCard) .detail { min-height: 3lh; }
-.summary .card:not(#marginCard) .next { min-height: 2lh; }
+.states .card .state { min-height: 2lh; }
+.states .card .detail { min-height: 3lh; }
+.states .card .next { min-height: 2lh; }
 .playBtn { min-width: 86px; font-weight: 600; border-color: rgba(255, 211, 77, 0.5) !important; color: var(--sun) !important; }
 #mapArea { scroll-margin-top: calc(var(--nav-h) + 12px); }
 @container (min-width: 700px) {
-  .summary { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .summary #marginCard { grid-column: 1 / -1; }
+  .states { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @container (min-width: 1000px) {
-  .summary { grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr)); }
-  .summary #marginCard { grid-column: auto; }
-  .summary .card { padding: 14px 16px; }
-  .summary .card .detail { font-size: 12px; }
-  .summary .card:not(#marginCard) .state { font-size: 18px; }
+  .states .card { padding: 14px 16px; }
+  .states .card .detail { font-size: 12px; }
   .mapAndResults { grid-template-columns: 430px minmax(0, 1fr); }
-  .mapAndResults .pickerBody, .mapAndResults .aroundBody { grid-template-columns: minmax(0, 1fr); }
-  .mapAndResults .panelHead h2 { flex-basis: 100%; }
+  .mapAndResults .pickerBody { grid-template-columns: minmax(0, 1fr); }
+  #pickerPanel .panelHead h2 { flex-basis: 100%; }
   .mapAndResults .mapZoom { padding: 5px 9px; font-size: 12.5px; }
   .resultsCol #sky { height: 300px; }
 }
@@ -542,3 +538,7 @@ select { max-width: 100%; }
   .metricTable td.s, .metricTable td.r { grid-column: 1 / -1; }
   .metricTable td.v { text-align: right; }
 }
+
+/* The off-target check is a panel of its own under the panorama; the timeline runs the full width. */
+.aroundPanel h2 { margin-bottom: 4px; }
+.aroundPanel .row { margin-top: 8px; }
