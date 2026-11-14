@@ -27,6 +27,7 @@
 
   <header class="hero" id="top">
     <div class="heroInner">
+      <div class="heroText">
       <ul class="badges" aria-label="Built on">
         <li>JPL DE440 ephemeris</li>
         <li>NASA LOLA terrain</li>
@@ -38,6 +39,7 @@
         <a class="btn primary" href="#tool">Open the tool</a>
         <a class="btn" href="#pickerPanel">See the forgiveness map</a>
         <a class="btn" href="#proof">How we checked it</a>
+      </div>
       </div>
       <dl class="proofStats">
         <div><dt>0.0002°</dt><dd>largest gap from JPL Horizons, in 6,430 directions of the Sun and the Earth</dd></div>
@@ -53,14 +55,14 @@
         </radialGradient>
         <linearGradient id="rimLight" x1="0" y1="0" x2="1440" y2="0" gradientUnits="userSpaceOnUse">
           <stop offset="0" stop-color="#ffcf80" stop-opacity="0"/>
-          <stop offset="0.45" stop-color="#ffcf80" stop-opacity="0.12"/>
-          <stop offset="0.6" stop-color="#ffd690" stop-opacity="0.9"/>
-          <stop offset="0.75" stop-color="#ffcf80" stop-opacity="0.12"/>
+          <stop offset="0.65" stop-color="#ffcf80" stop-opacity="0.12"/>
+          <stop offset="0.8" stop-color="#ffd690" stop-opacity="0.9"/>
+          <stop offset="0.93" stop-color="#ffcf80" stop-opacity="0.12"/>
           <stop offset="1" stop-color="#ffcf80" stop-opacity="0"/>
         </linearGradient>
       </defs>
-      <circle cx="870" cy="64" r="130" fill="url(#sunGlow)"/>
-      <circle cx="870" cy="64" r="14" fill="#ffe7a8"/>
+      <circle cx="1150" cy="66" r="130" fill="url(#sunGlow)"/>
+      <circle cx="1150" cy="66" r="14" fill="#ffe7a8"/>
       <path fill="#06080d" d="M0 140 L0 98 L70 92 L130 100 L200 86 L260 94 L330 80 L390 88 L460 74 L530 84 L600 80 L660 92 L730 78 L790 84 L835 70 L870 66 L905 72 L950 52 L990 60 L1040 56 L1090 74 L1160 68 L1230 82 L1300 74 L1370 88 L1440 82 L1440 140 Z"/>
       <path fill="none" stroke="url(#rimLight)" stroke-width="1.5" d="M0 98 L70 92 L130 100 L200 86 L260 94 L330 80 L390 88 L460 74 L530 84 L600 80 L660 92 L730 78 L790 84 L835 70 L870 66 L905 72 L950 52 L990 60 L1040 56 L1090 74 L1160 68 L1230 82 L1300 74 L1370 88 L1440 82"/>
     </svg>
@@ -91,7 +93,8 @@
         <li><b>3</b><span><strong>Read the margin.</strong> How many days and metres the landing can miss by and still survive.</span></li>
       </ol>
 
-      <div class="toolStack">
+      <div class="toolGrid">
+        <aside class="toolSide" aria-label="Scenario settings">
         <section class="panel controls" aria-label="Scenario">
           <div class="field wide">
             <label for="site">Landing site</label>
@@ -168,7 +171,9 @@
             </select>
           </div>
         </section>
+        </aside>
 
+        <div class="toolMain">
         <section class="cards" aria-label="Results">
           <article class="card" id="marginCard"><h2>Margin</h2><p class="state"></p><p class="detail"></p><p class="next"></p><p class="budget"></p></article>
           <article class="card" id="sunCard"><h2>Sun</h2><p class="state"></p><p class="detail"></p><p class="next"></p></article>
@@ -316,6 +321,7 @@
             </table>
           </div>
         </section>
+        </div>
       </div>
     </section>
 
