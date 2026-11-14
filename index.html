@@ -399,6 +399,24 @@
     <p>Made during the hackathon with AI assistance. The data sources, their licences and how AI was used are listed in SOURCES.md and AI_USE.md, next to the source code.</p>
   </footer>
 
+  <script>
+    // The menu bar follows what is behind it: clear over the night sky, light frosted glass from the
+    // moment the light fact cards of the first section reach it, and on down the morning sky.
+    (() => {
+      const nav = document.querySelector('.nav');
+      const facts = document.querySelector('#why .facts');
+      if (!nav || !facts) return;
+      let queued = false;
+      const update = () => {
+        queued = false;
+        nav.classList.toggle('onLight', facts.getBoundingClientRect().top <= nav.offsetHeight);
+      };
+      const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+      addEventListener('scroll', queue, { passive: true });
+      addEventListener('resize', queue);
+      update();
+    })();
+  </script>
   <script type="module" src="src/ui/app.js"></script>
 </body>
 </html>
