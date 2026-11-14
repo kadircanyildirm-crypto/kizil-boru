@@ -1,0 +1,238 @@
+{
+ "pole": {
+  "name": "Around the south pole",
+  "areaKm2": 6400,
+  "layers": [
+   {
+    "mission_days": 6,
+    "limit": "neither 50 h",
+    "exact": {
+     "ge50": 1107.625,
+     "ge90": 0.625,
+     "eq100": 0
+    },
+    "within250m": {
+     "ge50": 665.8125,
+     "ge90": 0,
+     "eq100": 0
+    }
+   },
+   {
+    "mission_days": 6,
+    "limit": "dark 85 h",
+    "exact": {
+     "ge50": 296.6875,
+     "ge90": 0.25,
+     "eq100": 0
+    },
+    "within250m": {
+     "ge50": 68.5625,
+     "ge90": 0,
+     "eq100": 0
+    }
+   },
+   {
+    "mission_days": 14,
+    "limit": "neither 50 h",
+    "exact": {
+     "ge50": 13.5,
+     "ge90": 0.0625,
+     "eq100": 0
+    },
+    "within250m": {
+     "ge50": 0,
+     "ge90": 0,
+     "eq100": 0
+    }
+   },
+   {
+    "mission_days": 14,
+    "limit": "dark 85 h",
+    "exact": {
+     "ge50": 2.75,
+     "ge90": 0,
+     "eq100": 0
+    },
+    "within250m": {
+     "ge50": 0,
+     "ge90": 0,
+     "eq100": 0
+    }
+   },
+   {
+    "mission_days": 14,
+    "limit": "dark 150 h",
+    "exact": {
+     "ge50": 45.5,
+     "ge90": 0.375,
+     "eq100": 0.125
+    },
+    "within250m": {
+     "ge50": 0.25,
+     "ge90": 0,
+     "eq100": 0
+    }
+   },
+   {
+    "mission_days": 30,
+    "limit": "neither 50 h",
+    "exact": {
+     "ge50": 1.1875,
+     "ge90": 0,
+     "eq100": 0
+    },
+    "within250m": {
+     "ge50": 0,
+     "ge90": 0,
+     "eq100": 0
+    }
+   },
+   {
+    "mission_days": 30,
+    "limit": "dark 85 h",
+    "exact": {
+     "ge50": 0.875,
+     "ge90": 0,
+     "eq100": 0
+    },
+    "within250m": {
+     "ge50": 0,
+     "ge90": 0,
+     "eq100": 0
+    }
+   },
+   {
+    "mission_days": 30,
+    "limit": "dark 150 h",
+    "exact": {
+     "ge50": 2.6875,
+     "ge90": 0.125,
+     "eq100": 0.125
+    },
+    "within250m": {
+     "ge50": 0,
+     "ge90": 0,
+     "eq100": 0
+    }
+   }
+  ]
+ },
+ "mons-mouton": {
+  "name": "Mons Mouton, where IM-2 Athena landed",
+  "areaKm2": 1600,
+  "layers": [
+   {
+    "mission_days": 6,
+    "limit": "neither 50 h",
+    "exact": {
+     "ge50": 1302.75,
+     "ge90": 315.375,
+     "eq100": 258.3125
+    },
+    "within250m": {
+     "ge50": 1032.875,
+     "ge90": 159.1875,
+     "eq100": 127.4375
+    }
+   },
+   {
+    "mission_days": 6,
+    "limit": "dark 85 h",
+    "exact": {
+     "ge50": 186.625,
+     "ge90": 0,
+     "eq100": 0
+    },
+    "within250m": {
+     "ge50": 18.6875,
+     "ge90": 0,
+     "eq100": 0
+    }
+   },
+   {
+    "mission_days": 14,
+    "limit": "neither 50 h",
+    "exact": {
+     "ge50": 810.75,
+     "ge90": 276.625,
+     "eq100": 258.3125
+    },
+    "within250m": {
+     "ge50": 485.1875,
+     "ge90": 137.875,
+     "eq100": 127.4375
+    }
+   },
+   {
+    "mission_days": 14,
+    "limit": "dark 85 h",
+    "exact": {
+     "ge50": 0.1875,
+     "ge90": 0,
+     "eq100": 0
+    },
+    "within250m": {
+     "ge50": 0,
+     "ge90": 0,
+     "eq100": 0
+    }
+   },
+   {
+    "mission_days": 14,
+    "limit": "dark 150 h",
+    "exact": {
+     "ge50": 9.4375,
+     "ge90": 0.0625,
+     "eq100": 0
+    },
+    "within250m": {
+     "ge50": 0,
+     "ge90": 0,
+     "eq100": 0
+    }
+   },
+   {
+    "mission_days": 30,
+    "limit": "neither 50 h",
+    "exact": {
+     "ge50": 311.75,
+     "ge90": 265.25,
+     "eq100": 258.3125
+    },
+    "within250m": {
+     "ge50": 155.75,
+     "ge90": 132.5625,
+     "eq100": 127.4375
+    }
+   },
+   {
+    "mission_days": 30,
+    "limit": "dark 85 h",
+    "exact": {
+     "ge50": 0.125,
+     "ge90": 0,
+     "eq100": 0
+    },
+    "within250m": {
+     "ge50": 0,
+     "ge90": 0,
+     "eq100": 0
+    }
+   },
+   {
+    "mission_days": 30,
+    "limit": "dark 150 h",
+    "exact": {
+     "ge50": 0.3125,
+     "ge90": 0.0625,
+     "eq100": 0
+    },
+    "within250m": {
+     "ge50": 0,
+     "ge90": 0,
+     "eq100": 0
+    }
+   }
+  ]
+ }
+}

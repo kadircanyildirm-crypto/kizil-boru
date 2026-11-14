@@ -8,6 +8,7 @@ import { makeSite } from '../engine/sky.js';
 import { loadTerrain, project, terrainHorizon, unproject } from '../engine/terrain.js';
 import { DEFAULT_RULES, scan, slipSweep, stateAt, summarize, untilChange } from '../engine/timeline.js';
 import { bestDays, goodWindows } from '../engine/windows.js';
+import { landingMargin, slipMargin, uncertaintyBudget } from '../engine/margins.js';
 import { drawAround } from './aroundview.js';
 import { fileStem, horizonCsv, timelineCsv, windowsCsv } from './exportcsv.js';
 import { fmtDate, fmtDeg, fmtDuration, fmtLatLon, fmtPct, fromInputValue, toInputValue } from './format.js';
@@ -693,6 +694,77 @@ function drawMap() {
   });
 }
 
+// ---------- margins: how much can go wrong before the mission fails ----------
+
+let marginRun = 0;
+
+function dayWord(n) {
+  return `${n} day${n === 1 ? '' : 's'}`;
+}
+
+async function renderMargins() {
+  const card = $('marginCard');
+  const run = ++marginRun;
+  const set = (state_, detail, next, budget) => {
+    card.querySelector('.state').textContent = state_;
+    card.querySelector('.detail').textContent = detail;
+    card.querySelector('.next').textContent = next;
+    card.querySelector('.budget').textContent = budget;
+  };
+  if (!current) return;
+  if (!state.limitH) {
+    set('Set a survival limit', 'The margins say how much can go wrong before a vehicle that survives that long fails.', '', '');
+    return;
+  }
+  const { def, hz, site, sum } = current;
+  const mode = state.limitMode;
+  const mission = state.windowDays * 86400;
+  const what = mode === 'neither' ? `${state.limitH} h dark with the Earth hidden` : `${state.limitH} h of darkness`;
+  const stepS = state.windowDays <= 60 ? 600 : 3600;
+  const slip = slipMargin(state.eph, site, hz.horizon, state.t0, mission, state.limitH, mode, state.rules, 30, stepS);
+  let headline;
+  let slipText;
+  if (slip.works) {
+    const more = slip.capped ? ' or more' : '';
+    headline = `${dayWord(slip.earlier)} early, ${dayWord(slip.later)} late${more}`;
+    slipText = `A ${state.windowDays} day mission that survives ${what} still works if the landing moves up to ${dayWord(slip.earlier)} earlier or ${dayWord(slip.later)} later${more}.`;
+  } else {
+    headline = 'Fails on this date';
+    slipText = slip.nearestDay
+      ? `A ${state.windowDays} day mission that survives ${what} does not work on this date. The nearest landing day that works is ${dayWord(Math.abs(slip.nearestDay))} ${slip.nearestDay > 0 ? 'later' : 'earlier'}.`
+      : `A ${state.windowDays} day mission that survives ${what} does not work on any landing day within 30 days of this one.`;
+  }
+  const budgetText = (landingValues) => {
+    const b = uncertaintyBudget(slip, 7, landingValues, 250, current.range, sum, mode);
+    const parts = b.parts.map((p) => `${p.label}: ${fmtDuration(p.hours)}`).join('; ');
+    if (!b.largest) return `None of these moves the longest gap by more than half an hour here. ${parts}.`;
+    const name = { date: 'the landing date', landing: 'where exactly it lands', map: 'the terrain map' }[b.largest];
+    return `What moves the longest gap most here: ${name}. ${parts}.`;
+  };
+  const canLanding = state.hasTerrain && hz.terrain && def.lat < -80.5;
+  set(headline, slipText, canLanding ? 'Checking landing error…' : 'Landing error: needs terrain around the point, available near the south pole.', budgetText(null));
+  if (!canLanding) return;
+  const terrain = await getTerrain();
+  if (!terrain || run !== marginRun) return;
+  const horizonAt = async (lat, lon) => {
+    try {
+      const h = await terrainHorizon(terrain, lat, lon, state.heightM, 360);
+      return { groundM: h.groundM, horizonDeg: h.horizonDeg, heightM: state.heightM };
+    } catch {
+      return null;
+    }
+  };
+  const lm = await landingMargin(state.eph, def, state.t0, mission, state.limitH, mode, state.rules, horizonAt, project, unproject, {
+    shouldStop: () => run !== marginRun,
+  });
+  if (!lm || run !== marginRun) return;
+  let landText;
+  if (lm.firstFailM === null && lm.marginM > 0) landText = `Landing error: works anywhere within ${lm.marginM} m, the largest distance we test.`;
+  else if (lm.marginM > 0) landText = `Landing error: works anywhere within ${lm.marginM} m; fails somewhere at ${lm.firstFailM} m.`;
+  else landText = `Landing error: fails somewhere within ${lm.firstFailM} m of the target.`;
+  set(headline, slipText, landText, budgetText(lm.values));
+}
+
 // ---------- the best landing days in the next 12 months ----------
 
 function findBestDays() {
@@ -746,6 +818,7 @@ function findBestDays() {
 function renderAll() {
   $('date').value = toInputValue(state.t0);
   $('bestDays').innerHTML = '';
+  renderMargins();
   drawMap();
   // The surroundings check belongs to one scenario; a new scenario clears it.
   // The browser can read terrain only inside the south polar cap.
@@ -869,7 +942,10 @@ function bind() {
     document.querySelectorAll('.preset').forEach((b) =>
       b.classList.toggle('on', b.dataset.hours !== '' && Number(b.dataset.hours) === state.limitH && b.dataset.mode === state.limitMode),
     );
-    if (current) renderSlip();
+    if (current) {
+      renderSlip();
+      renderMargins();
+    }
     renderAround();
   };
   $('limit').addEventListener('input', readLimit);
@@ -1067,6 +1143,11 @@ async function main() {
   $('lon').value = state.custom.lon;
   $('window').value = String(state.windowDays);
   bind();
+  $('limit').value = '150';
+  $('limitMode').value = 'dark';
+  state.limitH = 150;
+  state.limitMode = 'dark';
+  document.querySelectorAll('.preset').forEach((b) => b.classList.toggle('on', b.dataset.hours === '150'));
   renderValidation();
   await recompute();
 }

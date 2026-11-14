@@ -96,7 +96,7 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
 
 .cards {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
   gap: 14px;
 }
 
@@ -112,6 +112,8 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
 #earthCard { border-top-color: var(--earth); }
 #linkCard { border-top-color: var(--ok); }
 #linkCard.bad { border-top-color: var(--gap); }
+#marginCard { border-top-color: #b48cff; }
+.card .budget { margin: 8px 0 0; color: var(--muted); font-size: 12.5px; }
 .card h2 { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.8px; }
 .card .state { font-size: 22px; font-weight: 650; margin: 4px 0 2px; }
 .card .detail { margin: 0; color: var(--muted); font-size: 13px; }
