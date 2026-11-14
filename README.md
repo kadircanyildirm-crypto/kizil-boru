@@ -61,7 +61,9 @@ not included either; outside the south polar cap the horizon is a smooth Moon.
 
 ## Run it
 
-Any static file server works.
+The page is plain HTML, CSS and JavaScript modules: no build step, no library,
+no account. It sends no data anywhere and sets no cookies; every file it loads
+comes from this repository. Any static file server works.
 
 ```
 python -m http.server 8137
@@ -69,10 +71,11 @@ python -m http.server 8137
 
 Then open http://localhost:8137
 
-Tests:
+Tests (Node.js 22 or newer):
 
 ```
 node --test tests/*.test.mjs
+python pipeline/test_terrain.py
 ```
 
 ## Where the numbers come from
@@ -84,7 +87,33 @@ node --test tests/*.test.mjs
   (`pipeline/make_horizons.py`).
 - `src/engine/` is the calculation, `src/ui/` is the page.
 
-Sources and licences are listed in `SOURCES.md`.
+Sources and licences are listed in `SOURCES.md`. Measured speed, size and
+coverage are in `docs/measurements.md`.
+
+## Rebuild the data
+
+Everything in `data/` can be made again from NASA data. Python 3.12 with the
+packages in `requirements.txt`.
+
+1. NAIF SPICE kernels into one folder, and `SPICE_KERNELS` pointing to it:
+   `naif0012.tls`, `pck00011.tpc` (https://naif.jpl.nasa.gov/pub/naif/generic_kernels/lsk/
+   and `/pck/`), `moon_pa_de440_200625.bpc` (`/pck/`), `moon_de440_250416.tf`
+   (`/fk/satellites/`), `de440s.bsp` (`/spk/planets/`).
+2. The LOLA south pole maps `LDEM_80S_80MPP_ADJ.TIF` and `LDEM_60S_240MPP_ADJ.TIF`
+   from https://pgda.gsfc.nasa.gov/data/LOLA_20mpp/ into `raw/` (not committed).
+   Other NASA maps (20 m, 10 m, 60 m, SLDEM2015, the illumination maps) are read
+   over the network, only around the places needed.
+3. In this order:
+
+| Step | Command | Makes |
+|---|---|---|
+| Sun and Earth tables | `python pipeline/make_ephemeris.py` | `data/eph/` |
+| Horizons, 80 m and 240 m maps | `python -I pipeline/make_horizons.py <80 m map> <240 m map>` | `data/horizons/` |
+| Horizons, 20 m map near the ridges | `python -I pipeline/make_horizons_fine.py <80 m map> <240 m map>` then `python -I pipeline/merge_fine_horizons.py` | `data/horizons/` |
+| Horizons outside the polar cap | `python -I pipeline/make_horizons_sldem.py <240 m map>` | `data/horizons/` |
+| Terrain for the browser | `python -I pipeline/make_browser_terrain.py <80 m map> <240 m map>`, `python -I pipeline/make_inner_tiles.py`, `python -I pipeline/make_region_relief.py <80 m map>` | `data/terrain/` |
+| Forgiveness map (about 17 minutes) | `python -I pipeline/make_forgiveness_map.py <80 m map> <240 m map>` | `data/forgiveness/` |
+| Checks | the scripts in `validation/`, then `node validation/make_validation_table.mjs` | `data/validation.json` |
 
 ## Use of AI
 

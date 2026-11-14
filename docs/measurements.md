@@ -29,17 +29,23 @@ first three actions.
 
 ## Size
 
+Computed from the files the page loads, 14 November 2026, after the margins and
+the forgiveness map were added.
+
 | What | Size |
 |---|---|
-| Everything needed for the first screen | 1.83 MB |
-| of which program code (HTML, CSS, JavaScript) | 0.11 MB |
-| of which Sun and Earth position tables | 0.91 MB |
-| of which the two relief pictures of the map | 0.76 MB |
-| Extra on the first click on the map (two terrain grids) | 6.4 MB |
-| Extra per terrain tile (one to four per point) | 0.13 MB |
-| Extra per 20 m tile near the pole (four to nine per point) | 0.13 MB |
+| Program code (HTML, CSS, JavaScript) | 0.17 MB |
+| Sun and Earth position tables | 1.05 MB |
+| Site list, validation table, horizon of the default site | 0.05 MB |
+| Relief pictures for the site picker | 1.06 MB |
+| Forgiveness map, both regions | 1.54 MB |
+| **First screen** | **3.87 MB** |
+| Terrain grids, loaded once for the first terrain check (landing margin, a clicked point, the off-target check) | 6.42 MB |
+| Each terrain tile around a point (usually 4 to 13 of them) | 0.13 MB |
 
-No third party library is loaded.
+With the default site, a polar ridge, the margin card checks the landing error
+at once, so the full first visit downloads about 11 MB. A browser test on the
+development laptop measured 10.7 MB. No third party library is loaded.
 
 ## How much of the challenge statement is covered
 

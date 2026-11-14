@@ -9,7 +9,6 @@ Answers are cached on disk so the API is not queried twice for the same request.
 """
 import hashlib
 import os
-import sys
 import urllib.parse
 import urllib.request
 

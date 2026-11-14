@@ -1,0 +1,8 @@
+# Python packages for the data preparation and validation scripts
+# (pipeline/ and validation/). The web page itself needs none of them.
+# Versions used during the hackathon, with Python 3.12.
+numpy==2.4.6
+spiceypy==8.2.0
+rasterio==1.5.1
+numba==0.66.0
+Pillow==12.3.0
