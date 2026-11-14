@@ -101,7 +101,7 @@ async function horizonFor(def) {
         heightM: state.heightM,
         terrain: true,
         live: true,
-        info: { horizon_dist_km: hit.res.distKm, err: hit.err },
+        info: { horizon_dist_km: hit.res.distKm, err: hit.err, nearPixelM: hit.res.nearPixelM },
       };
     }
   }
@@ -388,7 +388,10 @@ function renderSiteInfo() {
   if (!hz.terrain) {
     $('skyNote').textContent = `Horizon of a smooth Moon. ${seen}. Our terrain maps cover the south polar cap down to 80° S; elsewhere real hills can shift sunrise and sunset by hours. ${scale}`;
   } else if (hz.live) {
-    $('skyNote').textContent = `Horizon from NASA LOLA terrain, read in your browser: the 80 m map within 12 km of the point, thinned copies beyond. Against the full maps this horizon is off by ${hz.info.err.rms}° on average and ${hz.info.err.worst}° at worst. ${seen}, ground at ${Math.round(hz.groundM)} m. ${scale}`;
+    const maps = hz.info.nearPixelM === 20
+      ? 'the 20 m map within 5 km of the point, the 80 m map to 12 km, thinned copies beyond'
+      : 'the 80 m map within 12 km of the point, thinned copies beyond';
+    $('skyNote').textContent = `Horizon from NASA LOLA terrain, read in your browser: ${maps}. Against horizons from the full maps this one is off by about ${hz.info.err.rms}° on average and ${hz.info.err.worst}° at worst. ${seen}, ground at ${Math.round(hz.groundM)} m. ${scale}`;
   } else {
     $('skyNote').textContent = `Horizon from NASA LOLA terrain (${hz.info.dem.join(', ')}). ${seen}, ground at ${Math.round(hz.groundM)} m. Features smaller than the map pixels are not in it. ${scale}`;
   }

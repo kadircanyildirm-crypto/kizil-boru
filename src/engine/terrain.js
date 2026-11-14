@@ -123,36 +123,50 @@ export class TileSet {
 
 /**
  * Horizon of a point.
- * @param {{tiles: TileSet, mid: Grid, far: Grid, use: object}} terrain
+ * @param {{tiles: TileSet, tiles20: TileSet|null, mid: Grid, far: Grid, use: object}} terrain
  * @param {number} latDeg
  * @param {number} lonDeg
  * @param {number} mastM   height of the observer above the ground
  * @param {number} nAz     number of compass directions
- * @returns {Promise<{groundM:number, horizonDeg:Float64Array, distKm:Float32Array}>}
+ * @returns {Promise<{groundM:number, horizonDeg:Float64Array, distKm:Float32Array, nearPixelM:number}>}
  */
 export async function terrainHorizon(terrain, latDeg, lonDeg, mastM = 2, nAz = 720) {
-  const { tiles, mid, far, use } = terrain;
+  const { tiles, tiles20, mid, far, use } = terrain;
   const [sx, sy] = project(latDeg, lonDeg);
   const nearM = use.near_km * 1000;
-  await tiles.ensureAround(sx, sy, nearM + 1000);
-  const ground = tiles.sample(sx, sy);
+  const near20M = (use.near20_km || 0) * 1000;
+  // Close to the pole the 20 m map is available for the ground right around the point.
+  const fine = !!(tiles20 && near20M > 0 && tiles20.covers(sx, sy, near20M + 500));
+  const loads = [tiles.ensureAround(sx, sy, nearM + 1000)];
+  if (fine) loads.push(tiles20.ensureAround(sx, sy, near20M + 500));
+  await Promise.all(loads);
+  const ground = fine ? tiles20.sample(sx, sy) : tiles.sample(sx, sy);
   if (Number.isNaN(ground)) throw new RangeError('this point is outside the terrain maps');
   const r0 = R_M + ground + mastM;
 
-  // Where along each direction the ground is read, and which map level is used there.
+  // Where along each direction the ground is read, and which map level is used there:
+  // 0 the 20 m tiles, 1 the 80 m tiles, 2 the 480 m grid, 3 the 960 m grid.
   const dist = [];
   const level = [];
-  for (let s = use.steps_m.near[0]; s < nearM; s += use.steps_m.near[1]) {
-    dist.push(s);
-    level.push(0);
+  let start = use.steps_m.near[0];
+  if (fine) {
+    for (let s = use.steps_m.near20[0]; s < near20M; s += use.steps_m.near20[1]) {
+      dist.push(s);
+      level.push(0);
+    }
+    start = near20M;
   }
-  for (let s = nearM; s < use.mid_km * 1000; s += use.steps_m.mid) {
+  for (let s = start; s < nearM; s += use.steps_m.near[1]) {
     dist.push(s);
     level.push(1);
   }
-  for (let s = use.mid_km * 1000; s < use.far_km * 1000; s += use.steps_m.far) {
+  for (let s = nearM; s < use.mid_km * 1000; s += use.steps_m.mid) {
     dist.push(s);
     level.push(2);
+  }
+  for (let s = use.mid_km * 1000; s < use.far_km * 1000; s += use.steps_m.far) {
+    dist.push(s);
+    level.push(3);
   }
   const m = dist.length;
   const cosT = new Float64Array(m);
@@ -182,8 +196,9 @@ export async function terrainHorizon(terrain, latDeg, lonDeg, mastM = 2, nAz = 7
       const x = rho * Math.sin(lon2);
       const y = rho * Math.cos(lon2);
       let h = NaN;
-      if (level[j] === 0) h = tiles.sample(x, y);
-      if (Number.isNaN(h) && level[j] <= 1) h = mid.sample(x, y);
+      if (level[j] === 0) h = tiles20.sample(x, y);
+      if (Number.isNaN(h) && level[j] <= 1) h = tiles.sample(x, y);
+      if (Number.isNaN(h) && level[j] <= 2) h = mid.sample(x, y);
       if (Number.isNaN(h)) h = far.sample(x, y);
       if (Number.isNaN(h)) continue;
       const r1 = R_M + h;
@@ -196,7 +211,7 @@ export async function terrainHorizon(terrain, latDeg, lonDeg, mastM = 2, nAz = 7
     horizonDeg[k] = best / RAD;
     distKm[k] = bestS / 1000;
   }
-  return { groundM: ground, horizonDeg, distKm };
+  return { groundM: ground, horizonDeg, distKm, nearPixelM: fine ? tiles20.meta.pixel_m : tiles.meta.pixel_m };
 }
 
 /**
@@ -207,10 +222,13 @@ export async function loadTerrain(baseUrl = 'data/terrain/') {
   const manifest = await (await fetch(baseUrl + 'manifest.json')).json();
   const grid = async (g) => new Grid(new Int16Array(await (await fetch(baseUrl + g.file)).arrayBuffer()), g.n, g.pixel_m, g.x0, g.y0);
   const [mid, far] = await Promise.all([grid(manifest.mid), grid(manifest.far)]);
-  const tiles = new TileSet(manifest.tiles, async (name) => {
-    const res = await fetch(baseUrl + manifest.tiles.folder + name);
-    if (!res.ok) throw new Error('terrain tile missing: ' + name);
-    return new Uint16Array(await res.arrayBuffer());
-  });
-  return { manifest, tiles, mid, far, use: manifest.use };
+  const tileSet = (meta) =>
+    new TileSet(meta, async (name) => {
+      const res = await fetch(baseUrl + meta.folder + name);
+      if (!res.ok) throw new Error('terrain tile missing: ' + name);
+      return new Uint16Array(await res.arrayBuffer());
+    });
+  const tiles = tileSet(manifest.tiles);
+  const tiles20 = manifest.tiles20 ? tileSet(manifest.tiles20) : null;
+  return { manifest, tiles, tiles20, mid, far, use: manifest.use };
 }

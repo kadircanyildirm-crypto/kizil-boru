@@ -18,11 +18,32 @@ function int16(relPath) {
 function loadTerrainFromDisk() {
   const manifest = readJson('data/terrain/manifest.json');
   const grid = (g) => new Grid(int16('data/terrain/' + g.file), g.n, g.pixel_m, g.x0, g.y0);
-  const tiles = new TileSet(manifest.tiles, async (name) => {
-    const b = readFileSync(new URL('data/terrain/' + manifest.tiles.folder + name, root));
-    return new Uint16Array(b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength));
-  });
-  return { manifest, tiles, mid: grid(manifest.mid), far: grid(manifest.far), use: manifest.use };
+  const tileSet = (meta) =>
+    new TileSet(meta, async (name) => {
+      const b = readFileSync(new URL('data/terrain/' + meta.folder + name, root));
+      return new Uint16Array(b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength));
+    });
+  return {
+    manifest,
+    tiles: tileSet(manifest.tiles),
+    tiles20: manifest.tiles20 ? tileSet(manifest.tiles20) : null,
+    mid: grid(manifest.mid),
+    far: grid(manifest.far),
+    use: manifest.use,
+  };
+}
+
+function compare(label, got, ref) {
+  let sumSq = 0;
+  let worst = 0;
+  for (let k = 0; k < ref.length; k++) {
+    const d = got[k] - ref[k];
+    sumSq += d * d;
+    worst = Math.max(worst, Math.abs(d));
+  }
+  const rms = Math.sqrt(sumSq / ref.length);
+  console.log(`${label.padEnd(30)} rms ${rms.toFixed(3)} deg, worst ${worst.toFixed(3)} deg`);
+  return { rms, worst };
 }
 
 test('projection round trip', () => {
@@ -37,8 +58,27 @@ test('projection round trip', () => {
   assert.ok(project(-85, 90)[0] > 0);
 });
 
+test('near the pole the browser uses the 20 m map and agrees with the offline 20 m horizons', { skip: !haveTerrain }, async () => {
+  const terrain = loadTerrainFromDisk();
+  if (!terrain.tiles20) return;
+  const sites = readJson('data/sites.json').sites;
+  let worstRms = 0;
+  for (const id of ['shackleton-rim', 'connecting-ridge-c1', 'connecting-ridge-c2']) {
+    const s = sites.find((x) => x.id === id);
+    const ref = readJson('data/horizons/' + id + '.json');
+    assert.ok(ref.dem.join(' ').includes('20MPP'), id + ' should have a 20 m reference');
+    const got = await terrainHorizon(terrain, s.lat, s.lon, 2);
+    assert.equal(got.nearPixelM, 20);
+    assert.ok(Math.abs(got.groundM - ref.ground_m) < 0.5, `${id} ground ${got.groundM} vs ${ref.ground_m}`);
+    const c = compare(id + ' (20 m path)', got.horizonDeg, ref.masts['2']);
+    worstRms = Math.max(worstRms, c.rms);
+  }
+  assert.ok(worstRms < 0.06, `rms ${worstRms}`);
+});
+
 test('browser horizon agrees with the horizon from the full maps', { skip: !haveTerrain }, async () => {
   const terrain = loadTerrainFromDisk();
+  terrain.tiles20 = null; // this test covers the 80 m path, used away from the pole
   const index = readJson('data/horizons/index.json');
   const sites = readJson('data/sites.json').sites.filter((s) => index[s.id]);
   let sumSq = 0;

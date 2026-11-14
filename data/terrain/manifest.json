@@ -59,8 +59,13 @@
     80.0
    ],
    "mid": 240.0,
-   "far": 960.0
-  }
+   "far": 960.0,
+   "near20": [
+    10.0,
+    20.0
+   ]
+  },
+  "near20_km": 5.0
  },
  "horizon_error_vs_full_maps_deg": {
   "rms": 0.022,
@@ -68,5 +73,21 @@
   "worst": 0.184,
   "sites": 5,
   "directions_per_site": 720
+ },
+ "tiles20": {
+  "folder": "tiles20/",
+  "name": "RR_CC.bin (row, column)",
+  "tile_px": 256,
+  "count": 20,
+  "pixel_m": 20.0,
+  "x0": -50000.0,
+  "y0": 50000.0,
+  "map_px": 5000,
+  "dtype": "uint16 little endian",
+  "scale": 0.25,
+  "offset": -7500.0,
+  "nodata": 65535,
+  "source": "LDEM_80S_20MPP_ADJ.TIF, NASA Goddard PGDA product 90",
+  "area": "100 km x 100 km centred on the south pole"
  }
 }
