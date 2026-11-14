@@ -234,6 +234,18 @@ function earthMeanAzimuth(site) {
   return (Math.atan2(e, n) * 180) / Math.PI;
 }
 
+/** What the next change of the Sun is: a sunset, a sunrise, or the Earth passing in front of it. */
+function sunChangeWord(nc) {
+  if (!nc.changeAt) return null;
+  const probe = (t) => stateAt(state.eph, current.site, current.hz.horizon, t, state.rules).sun;
+  if (nc.now) {
+    const after = probe(nc.changeAt + 120);
+    return after.overHorizon > 0 && after.eclipsed > 0.99 ? 'Eclipse (the Earth covers the Sun)' : 'Sunset';
+  }
+  const before = probe(nc.changeAt - 120);
+  return before.overHorizon > 0 && before.eclipsed > 0.99 ? 'Sunlight returns after the eclipse' : 'Sunrise';
+}
+
 function setCard(id, stateText, detail, next) {
   const el = $(id);
   el.querySelector('.state').textContent = stateText;
@@ -246,6 +258,14 @@ function renderMoment() {
   const { def, hz, site, sc, sum } = current;
   const st = stateAt(state.eph, site, hz.horizon, state.t, state.rules);
 
+  // The next set or rise of each body, marked on its path if it falls within the picture's lunar day.
+  const eventFor = (body) => {
+    const nc = nextChange(body);
+    if (!nc.changeAt || nc.changeAt - state.t > LUNAR_DAY_H * 3600) return null;
+    const s = stateAt(state.eph, site, hz.horizon, nc.changeAt, state.rules)[body];
+    const word = body === 'sun' ? sunChangeWord(nc) : nc.now ? 'Earthset' : 'Earthrise';
+    return { az: s.az, el: s.el, text: `${word} ${fmtDate(nc.changeAt)}` };
+  };
   drawSky($('sky'), {
     horizon: hz.horizon,
     centerAz: earthMeanAzimuth(site),
@@ -253,10 +273,14 @@ function renderMoment() {
     earth: st.earth,
     sunTrack: track('sun'),
     earthTrack: track('earth'),
+    sunEvent: eventFor('sun'),
+    earthEvent: eventFor('earth'),
+    distKm: hz.info && hz.info.horizon_dist_km ? hz.info.horizon_dist_km : null,
+    days: LUNAR_DAY_H / 24,
   });
   tlGeom = drawTimeline($('tl'), sc, sum, state.t);
   $('momentLabel').textContent =
-    `Showing ${fmtDate(state.t)}, ${fmtDuration((state.t - sc.t0) / 3600)} after landing. Lines show the next lunar day.` +
+    `Showing ${fmtDate(state.t)}, ${fmtDuration((state.t - sc.t0) / 3600)} after landing.` +
     (current.truncated ? ` Our tables end on ${fmtDate(sc.t1, false)}, so this mission is cut short there.` : '');
 
   // For terrain sites: how far away is the ground that forms the horizon in a direction?
@@ -280,7 +304,7 @@ function renderMoment() {
     (st.sun.eclipsed > 0 && st.sun.overHorizon > 0 ? `Eclipse: the Earth covers ${fmtPct(st.sun.eclipsed)} of the Sun. ` : '') +
       `${fmtDeg(Math.abs(st.sun.clearance), 2)} ${st.sun.clearance >= 0 ? 'above' : 'below'} the local horizon. Elevation ${fmtDeg(st.sun.el, 2)}.${ridge(st.sun.az)}`,
     sunIn
-      ? `${st.sun.up ? 'Sunset' : st.sun.eclipsed > 0 && st.sun.overHorizon > 0 ? 'Sunlight returns' : 'Sunrise'} in ${sunIn}`
+      ? `${sunChangeWord(sun)} in ${sunIn}`
       : `Stays ${st.sun.up ? 'up' : 'down'} for months`,
   );
 
@@ -1111,6 +1135,22 @@ function bind() {
       playTimer = requestAnimationFrame(tick);
     };
     playTimer = requestAnimationFrame(tick);
+  });
+
+  // A link pasted into the address bar of an open page changes only the part
+  // after '#'; read it again so the page shows what the link says.
+  window.addEventListener('hashchange', () => {
+    readHash();
+    state.t = state.t0;
+    $('site').value = state.siteId;
+    if (state.siteId !== 'custom' && !state.sites.some((x) => x.id === state.siteId)) {
+      state.siteId = state.sites[0].id;
+      $('site').value = state.siteId;
+    }
+    $('lat').value = state.custom.lat;
+    $('lon').value = state.custom.lon;
+    $('window').value = String(state.windowDays);
+    recompute();
   });
 
   let resizeTimer = null;
