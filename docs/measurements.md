@@ -52,31 +52,28 @@ development laptop measured 10.7 MB. No third party library is loaded.
 We split the "Objectives" and "Potential considerations" of the challenge
 statement into 34 things that can be checked.
 
-| | First count | Now |
-|---|---|---|
-| Done | 24 | 28 |
-| Partly done | 6 | 5 |
-| Not done | 4 | 1 |
+| | First count | Second count | Now |
+|---|---|---|---|
+| Done | 24 | 28 | 31 |
+| Partly done | 6 | 5 | 2 |
+| Not done | 4 | 1 | 1 |
 
 Added since the first count: a future CLPS target (Reiner Gamma, IM-3), another
 commercial mission (HAKUTO-R Mission 1), landing sites of other agencies
-(Chandrayaan-3, SLIM, Chang'e 6), and export of every scenario as CSV files.
+(Chandrayaan-3, SLIM, Chang'e 6), export of every scenario as CSV files, and a
+section for non-specialists that explains, with measured numbers, how the south
+pole differs from Earth and how steep ridges and deep craters create extreme
+shadow.
 
 Not done:
 
 1. A 3D view of the surface.
 
-Partly done (all five are about wording and layout, which the team is
-redesigning):
+Partly done (both are about layout, which the team is redesigning):
 
-1. Serving educators and the public: the numbers are there, the wording is still
-   an engineer's.
-2. Showing the solar elevation angle prominently: it is on the Sun card, in small
+1. Showing the solar elevation angle prominently: it is on the Sun card, in small
    print.
-3. Making the difference between lunar and terrestrial conditions apparent.
-4. Representing steep slopes and deep craters: they shape the horizon, and the
-   page says how far away the horizon is, but it does not name them.
-5. Use as a teaching tool.
+2. Use as a teaching tool beyond the explainer section.
 
 Done, by objective: Apollo sites; custom coordinates; comparison of scenarios;
 landing date and time; lunar days and seasons; Sun and Earth over the horizon;
