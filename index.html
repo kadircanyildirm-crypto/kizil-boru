@@ -13,7 +13,7 @@
   <header class="top">
     <div>
       <h1 id="appTitle">Lunar Landing Site Navigator</h1>
-      <p class="tagline">Pick a place on the Moon and a landing date. See where the Sun and the Earth sit over the horizon, and how long power and contact last.</p>
+      <p class="tagline"><strong>If the landing slips, will your lander survive?</strong> Pick a place and a date to see the Sun and the Earth over the real horizon, how long power and a direct link last, and how much margin the plan has.</p>
     </div>
     <p class="team">Team Kızıl Börü · NASA Space Apps 2026</p>
   </header>
@@ -168,6 +168,20 @@
       <article class="card" id="earthCard"><h2>Earth</h2><p class="state"></p><p class="detail"></p><p class="next"></p></article>
       <article class="card" id="linkCard"><h2>Power and contact</h2><p class="state"></p><p class="detail"></p><p class="next"></p></article>
       <article class="card" id="marginCard"><h2>Margin</h2><p class="state"></p><p class="detail"></p><p class="next"></p><p class="budget"></p></article>
+    </section>
+
+    <section class="panel explainer" aria-label="Why it is hard">
+      <!-- Every number here comes from validation/explainer_facts.mjs (result_explainer_facts.json). -->
+      <h2>Why landing near the south pole is hard</h2>
+      <p class="hint">On Earth the Sun rises and sets every day. Near the Moon's south pole it does not. Six facts from this page's own numbers:</p>
+      <ol>
+        <li><strong>The Sun stays low.</strong> At the pole it never climbs more than 1.6° above the level line; at the Apollo 11 site it gets almost overhead. A 50 m hill then throws a shadow nearly 2 km long.</li>
+        <li><strong>The Sun goes round, not up and down.</strong> It circles the horizon once every 29.5 Earth days, so a ridge in one direction can hide it for days.</li>
+        <li><strong>The Earth bobs up and down.</strong> Seen from Shackleton's rim it moves between 7° below and 6° above the level line each month, so a direct link comes and goes.</li>
+        <li><strong>A hundred metres can change everything.</strong> A 14 day mission landing on Shackleton's rim on 10 December 2026 sees no darkness at all; at one of six spots 100 m away it faces more than 7 days of it.</li>
+        <li><strong>So can a few days.</strong> On Mons Mouton, where IM-2 Athena landed, the same mission still works if it lands up to 12 days late, but only 1 day early.</li>
+        <li><strong>Few places forgive both.</strong> In the 80 km by 80 km square around the pole, 0.38 km² of 6,400 km² lets a 14 day mission that survives 150 hours of darkness live through 9 in 10 landing days of a year. If the landing can be 250 m off, no spot does.</li>
+      </ol>
     </section>
 
     <section class="panel" aria-label="Sky">

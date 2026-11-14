@@ -182,6 +182,9 @@ td.best { color: var(--ok); font-weight: 650; }
 h3 { font-size: 14px; margin: 18px 0 2px; font-weight: 600; }
 #longTermTable th { white-space: normal; vertical-align: bottom; }
 
+.explainer ol { margin: 8px 0 0; padding-left: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 6px 26px; }
+.explainer li { color: var(--muted); font-size: 14px; }
+.explainer li strong { color: var(--text); font-weight: 600; }
 .method ul { margin: 8px 0 0; padding-left: 18px; color: var(--muted); }
 .method li { margin: 3px 0; }
 .method strong { color: var(--text); font-weight: 600; }

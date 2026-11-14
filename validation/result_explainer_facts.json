@@ -1,0 +1,47 @@
+{
+ "sunMaxElevation_pole": 1.56,
+ "sunMaxElevation_shackleton": 1.74,
+ "sunMaxElevation_85S": 6.52,
+ "earthElevationRange_shackleton_Dec2026": [
+  -7,
+  6.2
+ ],
+ "margin_shackleton-rim": {
+  "works": true,
+  "earlierDays": 30,
+  "laterDays": 30,
+  "capped": true,
+  "longestDarkH": 0
+ },
+ "margin_im2-athena": {
+  "works": true,
+  "earlierDays": 1,
+  "laterDays": 12,
+  "capped": false,
+  "longestDarkH": 115.4
+ },
+ "apollo11_longestDarkH": 358,
+ "apollo11_sunMaxElevation": 88.8,
+ "shackleton_ring100m_longestDarkH": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  171.7
+ ],
+ "headline": {
+  "mission_days": 14,
+  "limit": "dark 150 h",
+  "exact": {
+   "ge50": 45.5,
+   "ge90": 0.375,
+   "eq100": 0.125
+  },
+  "within250m": {
+   "ge50": 0.25,
+   "ge90": 0,
+   "eq100": 0
+  }
+ }
+}
