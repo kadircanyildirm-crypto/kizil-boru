@@ -36,6 +36,8 @@ export function toInputValue(tSec) {
 
 /** value of an <input type="datetime-local">, read as UTC -> unix seconds */
 export function fromInputValue(str) {
+  // Browsers turn almost any text into some date, so check the shape first.
+  if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?$/.test(String(str))) return null;
   const t = Date.parse(str + (str.length <= 16 ? ':00Z' : 'Z'));
   return isNaN(t) ? null : t / 1000;
 }

@@ -129,6 +129,7 @@ function compute(def, hz, t0, windowDays, rules, errDeg = 0) {
   const stepS = windowDays <= 60 ? 600 : windowDays <= 200 ? 1800 : 3600;
   const sc = scan(state.eph, site, hz.horizon, t0, t1, stepS, rules);
   const sum = summarize(state.eph, site, hz.horizon, sc);
+  const truncated = t1 < t0 + windowDays * 86400 - 3600;
   // The same mission with the horizon a little lower and a little higher.
   let range = null;
   if (errDeg > 0) {
@@ -139,15 +140,29 @@ function compute(def, hz, t0, windowDays, rules, errDeg = 0) {
       high: summarize(state.eph, site, higher, scan(state.eph, site, higher, t0, t1, stepS, rules)),
     };
   }
-  return { def, hz, site, sc, sum, range, tail: {} };
+  return { def, hz, site, sc, sum, range, truncated, tail: {} };
 }
 
+let recomputeRun = 0;
+
 async function recompute() {
+  const run = ++recomputeRun;
   const def = siteDef();
   const hz = await horizonFor(def);
+  // A newer change may have started while the terrain was being read.
+  if (run !== recomputeRun) return;
   const res = compute(def, hz, state.t0, state.windowDays, state.rules, state.horizonErrDeg);
   if (!res) {
-    $('momentLabel').textContent = 'This date is outside our tables. They cover 1968 to 1972 and 2016 to 2040.';
+    // Clear the old numbers so they are not read as the answer for this date.
+    const msg = 'This date is outside our tables. They cover 1968 to 1972 and 2016 to 2040.';
+    $('momentLabel').textContent = msg;
+    for (const id of ['sunCard', 'earthCard', 'linkCard', 'marginCard']) {
+      $(id).querySelectorAll('p').forEach((p, i) => (p.textContent = i === 0 ? 'No data' : ''));
+    }
+    $('metrics').innerHTML = '';
+    $('slipNote').textContent = msg;
+    $('bestDays').innerHTML = '';
+    marginRun++;
     return;
   }
   current = res;
@@ -240,7 +255,9 @@ function renderMoment() {
     earthTrack: track('earth'),
   });
   tlGeom = drawTimeline($('tl'), sc, sum, state.t);
-  $('momentLabel').textContent = `Showing ${fmtDate(state.t)}, ${fmtDuration((state.t - sc.t0) / 3600)} after landing. Lines show the next lunar day.`;
+  $('momentLabel').textContent =
+    `Showing ${fmtDate(state.t)}, ${fmtDuration((state.t - sc.t0) / 3600)} after landing. Lines show the next lunar day.` +
+    (current.truncated ? ` Our tables end on ${fmtDate(sc.t1, false)}, so this mission is cut short there.` : '');
 
   // For terrain sites: how far away is the ground that forms the horizon in a direction?
   const ridge = (az) => {
@@ -721,7 +738,20 @@ async function renderMargins() {
   const mission = state.windowDays * 86400;
   const what = mode === 'neither' ? `${state.limitH} h dark with the Earth hidden` : `${state.limitH} h of darkness`;
   const stepS = state.windowDays <= 60 ? 600 : 3600;
-  const slip = slipMargin(state.eph, site, hz.horizon, state.t0, mission, state.limitH, mode, state.rules, 30, stepS);
+  const span = state.eph.ranges().find(([a, b]) => state.t0 >= a && state.t0 <= b);
+  const room = span ? Math.min(30, Math.floor((state.t0 - span[0]) / 86400) - 1, Math.floor((span[1] - state.t0 - mission) / 86400) - 1) : -1;
+  if (room < 1) {
+    set('Not available', 'This date is too close to the edge of our tables to move the landing around it.', '', '');
+    return;
+  }
+  let slip;
+  try {
+    slip = slipMargin(state.eph, site, hz.horizon, state.t0, mission, state.limitH, mode, state.rules, room, stepS);
+  } catch (err) {
+    console.warn('margins could not be computed', err);
+    set('Not available', 'The margins could not be computed for this scenario.', '', '');
+    return;
+  }
   let headline;
   let slipText;
   if (slip.works) {
@@ -732,7 +762,7 @@ async function renderMargins() {
     headline = 'Fails on this date';
     slipText = slip.nearestDay
       ? `A ${state.windowDays} day mission that survives ${what} does not work on this date. The nearest landing day that works is ${dayWord(Math.abs(slip.nearestDay))} ${slip.nearestDay > 0 ? 'later' : 'earlier'}.`
-      : `A ${state.windowDays} day mission that survives ${what} does not work on any landing day within 30 days of this one.`;
+      : `A ${state.windowDays} day mission that survives ${what} does not work on any landing day within ${dayWord(room)} of this one.`;
   }
   const budgetText = (landingValues) => {
     const b = uncertaintyBudget(slip, 7, landingValues, 250, current.range, sum, mode);
@@ -754,9 +784,16 @@ async function renderMargins() {
       return null;
     }
   };
-  const lm = await landingMargin(state.eph, def, state.t0, mission, state.limitH, mode, state.rules, horizonAt, project, unproject, {
-    shouldStop: () => run !== marginRun,
-  });
+  let lm;
+  try {
+    lm = await landingMargin(state.eph, def, state.t0, mission, state.limitH, mode, state.rules, horizonAt, project, unproject, {
+      shouldStop: () => run !== marginRun,
+    });
+  } catch (err) {
+    console.warn('landing margin could not be computed', err);
+    if (run === marginRun) set(headline, slipText, 'Landing error: could not be computed here.', budgetText(null));
+    return;
+  }
   if (!lm || run !== marginRun) return;
   let landText;
   if (lm.firstFailM === null && lm.marginM > 0) landText = `Landing error: works anywhere within ${lm.marginM} m, the largest distance we test.`;
@@ -848,13 +885,18 @@ function writeHash() {
 }
 
 function readHash() {
+  // A shared link can be edited by hand, so every value is checked before use.
   const p = new URLSearchParams(location.hash.slice(1));
   if (p.get('site')) state.siteId = p.get('site');
-  if (p.get('lat')) state.custom.lat = Number(p.get('lat'));
-  if (p.get('lon')) state.custom.lon = Number(p.get('lon'));
+  const lat = Number(p.get('lat'));
+  const lon = Number(p.get('lon'));
+  if (p.get('lat') !== null && isFinite(lat) && Math.abs(lat) <= 90) state.custom.lat = lat;
+  if (p.get('lon') !== null && isFinite(lon)) state.custom.lon = lon;
   const t = p.get('t') ? fromInputValue(p.get('t')) : null;
-  if (t) state.t0 = t;
-  if (p.get('d')) state.windowDays = Number(p.get('d'));
+  if (t && isFinite(t)) state.t0 = t;
+  const d = Number(p.get('d'));
+  const allowed = [...document.querySelectorAll('#window option')].map((o) => Number(o.value));
+  if (allowed.includes(d)) state.windowDays = d;
 }
 
 // ---------- controls ----------
@@ -877,6 +919,8 @@ function bind() {
       if (isFinite(lat) && isFinite(lon) && Math.abs(lat) <= 90) {
         state.custom = { lat, lon };
         recompute();
+      } else {
+        $('siteInfo').textContent = 'Latitude must be between -90 and 90 degrees, south negative. The point on screen has not changed.';
       }
     });
   }
