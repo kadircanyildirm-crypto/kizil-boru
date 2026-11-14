@@ -337,3 +337,16 @@ body { background: #f4f7fb; }
 .light .toolSide { scrollbar-color: #c3cedd transparent; }
 /* The charts keep a dark background, like windows onto the lunar sky. */
 #tl, #slip, #aroundCanvas, td canvas { background: #0b1019; }
+
+/* The map and the results side by side, so a click on the map shows its answer without scrolling.
+   Decided by the width of the results column, with or without the settings panel beside it. */
+.toolMain { container-type: inline-size; }
+.mapAndResults { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: start; }
+.mapAndResults > * { min-width: 0; }
+@container (min-width: 820px) {
+  .mapAndResults { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+  .mapAndResults .cards { grid-template-columns: minmax(0, 1fr); position: sticky; top: calc(var(--nav-h) + 16px); }
+  .mapAndResults .pickerBody { grid-template-columns: minmax(0, 1fr); }
+  .mapAndResults:has(> #pickerPanel[hidden]) { grid-template-columns: minmax(0, 1fr); }
+  .mapAndResults:has(> #pickerPanel[hidden]) .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); position: static; }
+}
