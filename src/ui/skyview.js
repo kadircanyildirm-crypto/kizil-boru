@@ -37,6 +37,49 @@ function niceStep(range) {
   return 30;
 }
 
+/** A fixed, faint scatter of stars; the lunar sky is black even by day. */
+const STARS = (() => {
+  let s = 20261114;
+  const rnd = () => {
+    s = (s * 1664525 + 1013904223) % 4294967296;
+    return s / 4294967296;
+  };
+  return Array.from({ length: 110 }, () => ({ x: rnd(), y: rnd(), r: 0.5 + rnd() * 0.8, a: 0.12 + rnd() * 0.28 }));
+})();
+
+/** Direction (east, north, up) of a body seen at azimuth az and elevation el, times its distance. */
+function enu(b) {
+  const a = (b.az * Math.PI) / 180;
+  const e = (b.el * Math.PI) / 180;
+  return [b.dist * Math.cos(e) * Math.sin(a), b.dist * Math.cos(e) * Math.cos(a), b.dist * Math.sin(e)];
+}
+
+/**
+ * The Earth as it looks from the Moon: lit fraction and, on screen, the direction
+ * of its lit side. stretch is the vertical exaggeration of the picture.
+ */
+export function earthPhase(sun, earth, stretch) {
+  const S = enu(sun);
+  const E = enu(earth);
+  const toSun = [S[0] - E[0], S[1] - E[1], S[2] - E[2]];
+  const toUs = [-E[0], -E[1], -E[2]];
+  const dot = (p, q) => p[0] * q[0] + p[1] * q[1] + p[2] * q[2];
+  const n = (p) => Math.hypot(p[0], p[1], p[2]);
+  const cosPhase = dot(toSun, toUs) / (n(toSun) * n(toUs));
+  const lit = (1 + cosPhase) / 2;
+  // Direction from the Earth towards the Sun across the sky, in screen axes.
+  const eh = E.map((v) => v / n(E));
+  const sh = S.map((v) => v / n(S));
+  const k = dot(sh, eh);
+  const t = [sh[0] - k * eh[0], sh[1] - k * eh[1], sh[2] - k * eh[2]];
+  const a = (earth.az * Math.PI) / 180;
+  const e = (earth.el * Math.PI) / 180;
+  const along = [Math.cos(a), -Math.sin(a), 0]; // towards larger azimuth
+  const upward = [-Math.sin(e) * Math.sin(a), -Math.sin(e) * Math.cos(a), Math.cos(e)];
+  const angle = Math.atan2(-dot(t, upward) * stretch, dot(t, along));
+  return { lit, angle };
+}
+
 /** Text with a dark outline, readable on any background. */
 function label(ctx, text, x, y, color, align = 'center', font = '12px system-ui, sans-serif') {
   ctx.font = font;
@@ -93,6 +136,14 @@ export function drawSky(canvas, m) {
   sky.addColorStop(1, C.skyBottom);
   ctx.fillStyle = sky;
   ctx.fillRect(0, 0, W, H);
+  for (const st of STARS) {
+    ctx.globalAlpha = st.a;
+    ctx.fillStyle = '#dfe7ff';
+    ctx.beginPath();
+    ctx.arc(padL + st.x * w, padT + st.y * h, st.r, 0, 6.2832);
+    ctx.fill();
+  }
+  ctx.globalAlpha = 1;
   if (m.sun.up) {
     const sx = X(m.sun.az);
     const sy = Y(m.sun.el);
@@ -143,9 +194,32 @@ export function drawSky(canvas, m) {
   groundPath();
   ctx.fillStyle = ground;
   ctx.fill();
-  ctx.strokeStyle = C.edge;
-  ctx.globalAlpha = m.sun.up ? 0.95 : 0.5;
-  ctx.lineWidth = 1.4;
+  // Looking towards the Sun we see the shadowed sides of the hills; looking away
+  // from it we see the sunlit ones.
+  const facing = (az) => Math.cos(((az - m.sun.az) * Math.PI) / 180); // 1 towards the Sun
+  if (m.sun.up) {
+    const shade = ctx.createLinearGradient(padL, 0, padL + w, 0);
+    for (let i = 0; i <= 36; i++) {
+      const az = m.centerAz - 180 + i * 10;
+      const dark = 0.55 * Math.max(0, facing(az));
+      shade.addColorStop(i / 36, `rgba(6, 8, 14, ${dark.toFixed(3)})`);
+    }
+    groundPath();
+    ctx.fillStyle = shade;
+    ctx.fill();
+  }
+  const rim = ctx.createLinearGradient(padL, 0, padL + w, 0);
+  for (let i = 0; i <= 72; i++) {
+    const az = m.centerAz - 180 + i * 5;
+    const f = m.sun.up ? Math.max(0, facing(az)) ** 3 : 0;
+    const r = Math.round(236 + 19 * f);
+    const g = Math.round(230 - 10 * f);
+    const b = Math.round(216 - 120 * f);
+    const alpha = m.sun.up ? 0.55 + 0.45 * f : 0.45;
+    rim.addColorStop(i / 72, `rgba(${r}, ${g}, ${b}, ${alpha.toFixed(3)})`);
+  }
+  ctx.strokeStyle = rim;
+  ctx.lineWidth = 1.5;
   ctx.beginPath();
   for (let px = 0; px <= w; px += 1) {
     const y = Y(hzAt(m.centerAz - 180 + (px / w) * 360));
@@ -153,7 +227,6 @@ export function drawSky(canvas, m) {
     else ctx.lineTo(padL + px, y);
   }
   ctx.stroke();
-  ctx.globalAlpha = 1;
 
   // Paths over the next lunar day: solid where in view, dashed where hidden.
   const drawTrack = (pts, color, weekLabels) => {
@@ -249,20 +322,50 @@ export function drawSky(canvas, m) {
     const x = X(b.az);
     const y = Y(b.el);
     const r = Math.max(4.5, Math.min(40, b.radius * ppd));
-    if (b.up) {
-      if (glow) {
-        const g = ctx.createRadialGradient(x, y, r * 0.5, x, y, r * 4);
-        g.addColorStop(0, 'rgba(255, 220, 110, 0.55)');
-        g.addColorStop(1, 'rgba(255, 220, 110, 0)');
-        ctx.fillStyle = g;
-        ctx.beginPath();
-        ctx.arc(x, y, r * 4, 0, 6.2832);
-        ctx.fill();
-      }
-      ctx.fillStyle = color;
+    if (b.up && glow) {
+      const g = ctx.createRadialGradient(x, y, r * 0.5, x, y, r * 4);
+      g.addColorStop(0, 'rgba(255, 220, 110, 0.55)');
+      g.addColorStop(1, 'rgba(255, 220, 110, 0)');
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(x, y, r * 4, 0, 6.2832);
+      ctx.fill();
+      const core = ctx.createRadialGradient(x - r * 0.25, y - r * 0.25, 0, x, y, r);
+      core.addColorStop(0, '#fffbe8');
+      core.addColorStop(0.55, '#ffe58a');
+      core.addColorStop(1, color);
+      ctx.fillStyle = core;
       ctx.beginPath();
       ctx.arc(x, y, r, 0, 6.2832);
       ctx.fill();
+    } else if (b.up) {
+      // The Earth, lit on the side that faces the Sun.
+      const ph = earthPhase(m.sun, b, stretch);
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.fillStyle = '#16233a';
+      ctx.beginPath();
+      ctx.arc(0, 0, r, 0, 6.2832);
+      ctx.fill();
+      ctx.rotate(ph.angle);
+      const rx = Math.abs(2 * ph.lit - 1) * r;
+      ctx.beginPath();
+      ctx.arc(0, 0, r, -Math.PI / 2, Math.PI / 2, false);
+      if (ph.lit >= 0.5) ctx.ellipse(0, 0, Math.max(rx, 0.01), r, 0, Math.PI / 2, (3 * Math.PI) / 2, false);
+      else ctx.ellipse(0, 0, Math.max(rx, 0.01), r, 0, Math.PI / 2, -Math.PI / 2, true);
+      ctx.closePath();
+      const sea = ctx.createRadialGradient(r * 0.3, -r * 0.2, 0, 0, 0, r);
+      sea.addColorStop(0, '#bfe0ff');
+      sea.addColorStop(0.5, '#5aa9ff');
+      sea.addColorStop(1, '#2f6fc0');
+      ctx.fillStyle = sea;
+      ctx.fill();
+      ctx.restore();
+      ctx.strokeStyle = 'rgba(150, 200, 255, 0.55)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, 6.2832);
+      ctx.stroke();
     } else {
       ctx.strokeStyle = color;
       ctx.lineWidth = 2;
