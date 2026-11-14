@@ -21,6 +21,15 @@ Everything runs in the browser. There is no server and no account.
   Earth, longest time with neither.
 - Ask "what if the landing slips?" and see, for 120 landing days, which ones
   keep the vehicle alive for a survival limit you set.
+- Find the landing windows that work over the next twelve months.
+- See how forgiving each spot near the south pole and on Mons Mouton is: on a
+  250 m grid, the share of a year's landing days on which a lander survives, for
+  survival limits taken from NASA documents and a landing accuracy you choose.
+  NASA's Artemis site selection favours regions with reduced sensitivity to
+  timing uncertainties (NASA NTRS 20250011660); this map shows that sensitivity
+  spot by spot.
+- Check how much the answer changes if the landing is a few hundred metres off.
+- Save any scenario as CSV files.
 - Compare scenarios side by side.
 
 ## How far to trust it

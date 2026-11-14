@@ -29,6 +29,11 @@ We used AI heavily, and we want that to be easy to see.
   repository. Everything here was written after the hackathon began.
 - **Text.** The AI drafted and edited the English text of this repository and of
   the project page, from the team's notes in Turkish.
+- **Proposals for additions.** During the hackathon the AI suggested possible
+  additions with their cost, among them the forgiveness map, the Mons Mouton
+  region, the search for the best landing days, the survival limits taken from
+  NASA documents and the checks against published studies. The team decided
+  which ones to build. The idea of the project itself came from the team.
 
 ## What the team did
 

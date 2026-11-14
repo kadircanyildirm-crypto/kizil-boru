@@ -89,5 +89,13 @@
   "nodata": 65535,
   "source": "LDEM_80S_20MPP_ADJ.TIF, NASA Goddard PGDA product 90",
   "area": "100 km x 100 km centred on the south pole"
+ },
+ "relief_mouton": {
+  "file": "relief_mouton.png",
+  "n": 750,
+  "pixel_m": 80.0,
+  "x0": 47120.0,
+  "y0": 168000.0,
+  "note": "shaded relief for orientation, not real lighting; centred on IM-2 Athena"
  }
 }

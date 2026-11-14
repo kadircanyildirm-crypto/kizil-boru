@@ -99,15 +99,43 @@
         <h2>Or pick any point near the south pole</h2>
         <div class="row">
           <button type="button" class="mapZoom on" data-view="pole">Around the pole</button>
+          <button type="button" class="mapZoom" data-view="mouton">Mons Mouton</button>
           <button type="button" class="mapZoom" data-view="cap">80° S to the pole</button>
         </div>
       </div>
+      <div class="row fgControls" id="fgControls" hidden>
+        <label class="inline" for="mapLayer">Colour the map by</label>
+        <select id="mapLayer" class="auto">
+          <option value="forgive" selected>how forgiving each spot is</option>
+          <option value="relief">terrain only</option>
+        </select>
+        <label class="inline" for="fgMission">mission</label>
+        <select id="fgMission" class="auto">
+          <option value="0">6 days</option>
+          <option value="1" selected>14 days</option>
+          <option value="2">30 days</option>
+        </select>
+        <label class="inline" for="fgLimit">the lander survives</label>
+        <select id="fgLimit" class="auto">
+          <option value="0">50 h dark with the Earth hidden (VIPER)</option>
+          <option value="1">85 h of darkness (Artemis data book)</option>
+          <option value="2" selected>150 h of darkness (Artemis data book)</option>
+        </select>
+        <label class="inline" for="fgAccuracy">landing anywhere within</label>
+        <select id="fgAccuracy" class="auto">
+          <option value="0">the exact spot</option>
+          <option value="1" selected>250 m</option>
+          <option value="2">500 m</option>
+        </select>
+      </div>
+      <div class="fgLegend" id="fgLegend" hidden><span>no landing day</span><i></i><span>every landing day</span></div>
       <div class="pickerBody">
         <canvas id="map"></canvas>
         <div class="pickerSide">
           <p id="mapHover" class="mapHover"></p>
           <p class="hint">Click anywhere on the map. The page reads NASA LOLA terrain around that point and works out its real horizon, so two points a few hundred metres apart can give very different answers.</p>
-          <p class="hint">Blue dots are the listed sites. The yellow mark is the landing point on screen. The picture is shaded relief for orientation, not real lighting.</p>
+          <p class="hint">Blue dots are the listed sites. The white mark is the landing point on screen. The picture is shaded relief for orientation, not real lighting.</p>
+          <p class="hint" id="fgNote" hidden></p>
           <div id="around" hidden>
             <h3>What if the landing is a little off target?</h3>
             <div class="row">
@@ -188,6 +216,10 @@
       <p class="hint">The same mission, landed on a different day: 30 days earlier to 90 days later. Click a day to move the landing there.</p>
       <canvas id="slip"></canvas>
       <p class="hint" id="slipNote"></p>
+      <div class="row">
+        <button type="button" id="bestBtn">Find the best landing days in the next 12 months</button>
+      </div>
+      <div id="bestDays" class="bestDays"></div>
     </section>
 
     <section class="panel" aria-label="Comparison">

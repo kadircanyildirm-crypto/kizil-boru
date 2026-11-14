@@ -7,6 +7,7 @@ import { Horizon } from '../engine/horizon.js';
 import { makeSite } from '../engine/sky.js';
 import { loadTerrain, project, terrainHorizon, unproject } from '../engine/terrain.js';
 import { DEFAULT_RULES, scan, slipSweep, stateAt, summarize, untilChange } from '../engine/timeline.js';
+import { bestDays, goodWindows } from '../engine/windows.js';
 import { drawAround } from './aroundview.js';
 import { fileStem, horizonCsv, timelineCsv, windowsCsv } from './exportcsv.js';
 import { fmtDate, fmtDeg, fmtDuration, fmtLatLon, fmtPct, fromInputValue, toInputValue } from './format.js';
@@ -144,9 +145,14 @@ async function recompute() {
     return;
   }
   current = res;
-  if (state.map && state.map.view === 'pole' && state.map.viewFor(def.lat, def.lon) === 'cap' && def.lat < -79) {
-    state.map.view = 'cap';
-    document.querySelectorAll('.mapZoom').forEach((o) => o.classList.toggle('on', o.dataset.view === 'cap'));
+  if (state.map && def.lat < -79) {
+    // Switch the map view when the point on screen would fall outside it.
+    const b = state.map.bounds();
+    const [x, y] = project(def.lat, def.lon);
+    if (x < b.x0 || x > b.x0 + b.span || y > b.y0 || y < b.y0 - b.span) {
+      state.map.view = state.map.viewFor(def.lat, def.lon);
+      document.querySelectorAll('.mapZoom').forEach((o) => o.classList.toggle('on', o.dataset.view === state.map.view));
+    }
   }
   if (state.t < res.sc.t0 || state.t > res.sc.t1) state.t = res.sc.t0;
   renderAll();
@@ -649,6 +655,25 @@ async function checkAround() {
   renderAround();
 }
 
+/** Read the forgiveness controls and redraw the map. */
+function applyLayer() {
+  if (!state.map) return;
+  const show = $('mapLayer').value === 'forgive';
+  const mission = Number($('fgMission').value);
+  const limit = Number($('fgLimit').value);
+  state.map.setLayer({ show, index: mission * 3 + limit, accuracy: Number($('fgAccuracy').value) });
+  $('fgLegend').hidden = !show;
+  const meta = state.forgiveness;
+  if (meta) {
+    $('fgNote').textContent = show
+      ? `Colour: on how many of the 365 landing days from ${meta.landing_days.split(' to ')[0]} to ${meta.landing_days.split(' to ')[1].split(',')[0]} a lander survives the mission, taking the worst spot within the chosen landing accuracy. NASA's Artemis site selection favours regions with robust illumination across mission windows and reduced sensitivity to timing uncertainties (George et al., NASA NTRS 20250011660). Worked out on a 250 m grid with NASA LOLA terrain, 2 m above the ground.`
+      : '';
+    if (show && mission === 0 && limit === 2) {
+      $('fgNote').textContent = 'A 6 day mission lasts 144 hours, so no darkness inside it can reach 150 hours: every spot passes. Choose a longer mission or a tighter limit.';
+    }
+  }
+}
+
 function drawMap() {
   if (!state.map || !current) return;
   state.map.draw({
@@ -657,8 +682,59 @@ function drawMap() {
   });
 }
 
+// ---------- the best landing days in the next 12 months ----------
+
+function findBestDays() {
+  if (!current) return;
+  const { site, hz, def } = current;
+  const mission = state.windowDays * 86400;
+  const tFirst = Math.floor(state.t0 / 86400) * 86400;
+  const end = tableEnd(state.t0);
+  const tLast = Math.min(tFirst + 364 * 86400, end - mission);
+  const box = $('bestDays');
+  if (tLast <= tFirst) {
+    box.innerHTML = '<p>Our tables end too soon after this date to look a year ahead.</p>';
+    return;
+  }
+  const stepS = state.windowDays <= 60 ? 600 : 3600;
+  const sw = slipSweep(state.eph, site, hz.horizon, tFirst, tLast, 86400, mission, stepS, state.rules);
+  const key = state.limitMode === 'neither' ? 'longestNeitherH' : 'longestDarkH';
+  const what = state.limitMode === 'neither' ? 'darkness while the Earth is hidden' : 'darkness';
+  const pick = (t) => `<button type="button" data-t="${t}">Land then</button>`;
+  const head = `${def.name}, ${state.windowDays} day mission, landing days from ${fmtDate(tFirst, false)} to ${fmtDate(tLast, false)}.`;
+  if (state.limitH) {
+    const w = goodWindows(sw, key, state.limitH);
+    const good = w.reduce((a, x) => a + x.days, 0);
+    if (!w.length) {
+      const b = bestDays(sw, key, 3);
+      box.innerHTML = `<p>${head} No landing day keeps the longest ${what} within ${state.limitH} hours. The closest days:</p><ul>${b
+        .map((x) => `<li>${fmtDate(x.t, false)}: ${fmtDuration(x.hours)}${pick(x.t)}</li>`)
+        .join('')}</ul>`;
+    } else {
+      box.innerHTML = `<p>${head} ${good} of ${sw.t.length} landing days keep the longest ${what} within ${state.limitH} hours, in ${w.length} window${w.length > 1 ? 's' : ''}:</p><ul>${w
+        .slice(0, 12)
+        .map((x) => `<li>${fmtDate(x.start, false)}${x.days > 1 ? ` to ${fmtDate(x.end, false)}` : ''} (${x.days} day${x.days > 1 ? 's' : ''}); best on ${fmtDate(x.bestT, false)} with ${fmtDuration(x.bestH)}${pick(x.bestT)}</li>`)
+        .join('')}</ul>${w.length > 12 ? `<p>and ${w.length - 12} more.</p>` : ''}`;
+    }
+  } else {
+    const b = bestDays(sw, key, 5);
+    box.innerHTML = `<p>${head} The landing days with the shortest longest ${what}, at least five days apart. Set a survival limit above to see whole windows.</p><ul>${b
+      .map((x) => `<li>${fmtDate(x.t, false)}: ${fmtDuration(x.hours)}${pick(x.t)}</li>`)
+      .join('')}</ul>`;
+  }
+  box.querySelectorAll('button[data-t]').forEach((btn) =>
+    btn.addEventListener('click', () => {
+      const t = Number(btn.dataset.t);
+      state.t0 = t;
+      state.t = t;
+      recompute();
+    }),
+  );
+}
+
 function renderAll() {
   $('date').value = toInputValue(state.t0);
+  $('bestDays').innerHTML = '';
   drawMap();
   // The surroundings check belongs to one scenario; a new scenario clears it.
   // The browser can read terrain only inside the south polar cap.
@@ -814,7 +890,12 @@ function bind() {
   $('map').addEventListener('pointermove', (e) => {
     if (!state.map) return;
     const p = state.map.pick(e.clientX, e.clientY);
-    $('mapHover').textContent = `${fmtLatLon(p.lat, p.lon)}. Click to land here.`;
+    let text = `${fmtLatLon(p.lat, p.lon)}.`;
+    if (state.map.layer.show) {
+      const v = state.map.valueAt(p.x, p.y);
+      if (v !== null) text += ` A lander here survives on ${v}% of the landing days.`;
+    }
+    $('mapHover').textContent = `${text} Click to land here.`;
   });
   $('map').addEventListener('pointerleave', () => {
     $('mapHover').textContent = mapHint;
@@ -830,6 +911,7 @@ function bind() {
     recompute();
   });
   $('aroundBtn').addEventListener('click', checkAround);
+  $('bestBtn').addEventListener('click', findBestDays);
   const exporter = (id, make, suffix) =>
     $(id).addEventListener('click', (e) => {
       e.preventDefault();
@@ -853,6 +935,7 @@ function bind() {
     $('lon').value = state.custom.lon;
     recompute();
   });
+  for (const id of ['mapLayer', 'fgMission', 'fgLimit', 'fgAccuracy']) $(id).addEventListener('change', applyLayer);
   document.querySelectorAll('.mapZoom').forEach((b) =>
     b.addEventListener('click', () => {
       if (!state.map) return;
@@ -938,6 +1021,23 @@ async function main() {
     state.map = new MapView($('map'), tm, 'data/terrain/');
     state.map.ready.then(drawMap).catch((err) => console.warn(err));
     $('pickerPanel').hidden = false;
+    // The forgiveness map, where it has been computed.
+    for (const region of ['pole', 'mons-mouton']) {
+      Promise.all([
+        fetch(`data/forgiveness/${region}.json`).then((r) => (r.ok ? r.json() : null)),
+        fetch(`data/forgiveness/${region}.bin`).then((r) => (r.ok ? r.arrayBuffer() : null)),
+      ])
+        .then(([meta, buf]) => {
+          if (!meta || !buf) return;
+          state.map.addRegion(meta, new Uint8Array(buf));
+          state.forgiveness = meta;
+          $('fgControls').hidden = false;
+          $('fgLegend').hidden = false;
+          $('fgNote').hidden = false;
+          applyLayer();
+        })
+        .catch((err) => console.warn('no forgiveness map for ' + region, err));
+    }
   }
   // Terrain horizons exist for some sites; the index tells which.
   try {

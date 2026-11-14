@@ -1,0 +1,92 @@
+{
+ "region": "pole",
+ "name": "Around the south pole",
+ "grid": {
+  "n": 320,
+  "step_m": 250.0,
+  "x0": -40000.0,
+  "y0": 40000.0,
+  "order": "row 0 at the top (largest y), points at cell centres"
+ },
+ "projection": "south polar stereographic, R = 1737400 m",
+ "layers": [
+  {
+   "mission_days": 6,
+   "limit_kind": "neither",
+   "limit_h": 50,
+   "unit": "percent of landing days"
+  },
+  {
+   "mission_days": 6,
+   "limit_kind": "dark",
+   "limit_h": 85,
+   "unit": "percent of landing days"
+  },
+  {
+   "mission_days": 6,
+   "limit_kind": "dark",
+   "limit_h": 150,
+   "unit": "percent of landing days"
+  },
+  {
+   "mission_days": 14,
+   "limit_kind": "neither",
+   "limit_h": 50,
+   "unit": "percent of landing days"
+  },
+  {
+   "mission_days": 14,
+   "limit_kind": "dark",
+   "limit_h": 85,
+   "unit": "percent of landing days"
+  },
+  {
+   "mission_days": 14,
+   "limit_kind": "dark",
+   "limit_h": 150,
+   "unit": "percent of landing days"
+  },
+  {
+   "mission_days": 30,
+   "limit_kind": "neither",
+   "limit_h": 50,
+   "unit": "percent of landing days"
+  },
+  {
+   "mission_days": 30,
+   "limit_kind": "dark",
+   "limit_h": 85,
+   "unit": "percent of landing days"
+  },
+  {
+   "mission_days": 30,
+   "limit_kind": "dark",
+   "limit_h": 150,
+   "unit": "percent of landing days"
+  },
+  {
+   "mission_days": 6,
+   "limit_kind": "median_longest_dark",
+   "limit_h": null,
+   "unit": "hours / 4"
+  },
+  {
+   "mission_days": 14,
+   "limit_kind": "median_longest_dark",
+   "limit_h": null,
+   "unit": "hours / 4"
+  },
+  {
+   "mission_days": 30,
+   "limit_kind": "median_longest_dark",
+   "limit_h": null,
+   "unit": "hours / 4"
+  }
+ ],
+ "nodata": 255,
+ "landing_days": "2026-12-01 to 2027-11-30, every day at 00:00 UTC",
+ "rules": "Sun up: any part of the disc above the terrain, eclipses included. Earth in view: centre at or above the local horizon. Observer 2 m above the ground. 30 minute steps.",
+ "terrain": "NASA LOLA south pole maps: 20 m within 5 km, 80 m to 150 km, 240 m beyond",
+ "made": "2026-11-14T15:56Z",
+ "seconds": 842
+}
