@@ -8,6 +8,7 @@ import { makeSite } from '../engine/sky.js';
 import { loadTerrain, project, terrainHorizon, unproject } from '../engine/terrain.js';
 import { DEFAULT_RULES, scan, slipSweep, stateAt, summarize, untilChange } from '../engine/timeline.js';
 import { drawAround } from './aroundview.js';
+import { fileStem, horizonCsv, timelineCsv, windowsCsv } from './exportcsv.js';
 import { fmtDate, fmtDeg, fmtDuration, fmtLatLon, fmtPct, fromInputValue, toInputValue } from './format.js';
 import { MapView } from './mapview.js';
 import { drawSky } from './skyview.js';
@@ -318,7 +319,44 @@ function renderMetrics() {
     metric('earth', 'Longest without Earth', dur(sum.longestNoEarth), span(sum.longestNoEarth), hr('longestNoEarth')),
     metric('', 'Sun and Earth together', fmtPct(sum.bothHours / sum.hours), `${fmtDuration(sum.bothHours)} of ${fmtDuration(sum.hours)}`, pr((m) => m.bothHours / m.hours)),
     metric('gap', 'Longest with neither', dur(sum.longestNeither), span(sum.longestNeither), hr('longestNeither')),
+    sunWhileHidden(sum, range, tail),
   ].join('');
+}
+
+/** VIPER's planners asked: how much is the Sun up while the Earth is down? */
+function sunWhileHidden(sum, range, tail) {
+  const share = (m) => {
+    const hidden = m.hours - m.earthHours;
+    return hidden > 1e-6 ? (m.sunHours - m.bothHours) / hidden : null;
+  };
+  const v = share(sum);
+  if (v === null) return metric('', 'Sun while the Earth is hidden', 'n/a', 'the Earth never sets in this mission');
+  let r = '';
+  if (range) {
+    const a = share(range.low);
+    const b = share(range.high);
+    if (a !== null && b !== null) {
+      const lo = fmtPct(Math.min(a, b));
+      const hi = fmtPct(Math.max(a, b));
+      r = lo === hi ? `no change${tail}` : `${lo} to ${hi}${tail}`;
+    }
+  }
+  return metric('sun', 'Sun while the Earth is hidden', fmtPct(v), `share of the ${fmtDuration(sum.hours - sum.earthHours)} without a direct link`, r);
+}
+
+// ---------- files ----------
+
+function saveText(name, text) {
+  const url = URL.createObjectURL(new Blob([text], { type: 'text/csv;charset=utf-8' }));
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => {
+    URL.revokeObjectURL(url);
+    a.remove();
+  }, 1000);
 }
 
 /** Link that opens NASA Moon Trek centred on a place. */
@@ -767,6 +805,15 @@ function bind() {
     recompute();
   });
   $('aroundBtn').addEventListener('click', checkAround);
+  const exporter = (id, make, suffix) =>
+    $(id).addEventListener('click', (e) => {
+      e.preventDefault();
+      if (!current) return;
+      saveText(`${fileStem(current.def, current.sc)}_${suffix}.csv`, make());
+    });
+  exporter('exportTimeline', () => timelineCsv(current.sc, current.def, current.hz, state.rules), 'timeline');
+  exporter('exportWindows', () => windowsCsv(current.sc, current.sum, current.def, current.hz, state.rules), 'windows');
+  exporter('exportHorizon', () => horizonCsv(current.def, current.hz), 'horizon');
   $('aroundCanvas').addEventListener('click', (e) => {
     if (!aroundCells || !aroundGeom) return;
     const r = $('aroundCanvas').getBoundingClientRect();

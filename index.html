@@ -51,6 +51,8 @@
       <div class="field">
         <label for="window">Mission length</label>
         <select id="window">
+          <option value="6">6 days</option>
+          <option value="10">10 days</option>
           <option value="14">14 days</option>
           <option value="30" selected>30 days</option>
           <option value="60">60 days</option>
@@ -156,6 +158,11 @@
       </div>
       <canvas id="tl"></canvas>
       <div class="metrics" id="metrics"></div>
+      <p class="hint exports">Download this scenario as CSV:
+        <a href="#" id="exportTimeline">timeline</a> ·
+        <a href="#" id="exportWindows">windows</a> ·
+        <a href="#" id="exportHorizon">horizon profile</a>
+      </p>
     </section>
 
     <section class="panel" aria-label="Date slip">
