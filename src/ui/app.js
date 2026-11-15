@@ -708,10 +708,15 @@ function renderAround() {
   const sun = ok.map((c) => c.sunShare);
   const dark = ok.map((c) => c.darkH);
   const radius = Number($('aroundRadius').value);
-  let text = `Within ${radius >= 1000 ? radius / 1000 + ' km' : radius + ' m'} of the target, sunlight over the mission ranges from ${fmtPct(Math.min(...sun))} to ${fmtPct(Math.max(...sun))}, and the longest darkness from ${fmtDuration(Math.min(...dark))} to ${fmtDuration(Math.max(...dark))}.`;
+  const far = (m) => (m >= 1000 ? `${m / 1000} km` : `${m} m`);
+  // The grid reaches the chosen distance east, west, north and south; its corners lie 1.4 times as far.
+  // The spots inside the circle of that distance are among the ones the margin card tests.
+  const inside = aroundCells.filter((c, k) => c && ((k % 5) - 2) ** 2 + (Math.floor(k / 5) - 2) ** 2 <= 4);
+  let text = `On a grid reaching ${far(radius)} each way from the target, sunlight over the mission ranges from ${fmtPct(Math.min(...sun))} to ${fmtPct(Math.max(...sun))}, and the longest darkness from ${fmtDuration(Math.min(...dark))} to ${fmtDuration(Math.max(...dark))}.`;
   if (state.limitH) {
     const good = ok.filter((c) => c[key] <= state.limitH).length;
-    text += ` With the ${state.limitH} hour limit, ${good} of ${ok.length} landing spots keep the vehicle alive (green bars).`;
+    const goodInside = inside.filter((c) => c[key] <= state.limitH).length;
+    text += ` With the ${state.limitH} hour limit, ${goodInside} of the ${inside.length} spots within ${far(radius)} keep the vehicle alive, and ${good} of all ${ok.length} on the grid, whose corners are about ${far(Math.round((radius * Math.SQRT2) / 10) * 10)} away (green bars).`;
   }
   $('aroundText').textContent = text;
 }
@@ -956,9 +961,9 @@ async function renderMargins() {
   if (!lm || run !== marginRun) return;
   let landText;
   const dist = (mm) => (mm >= 1000 ? `${mm / 1000} km` : `${mm} m`);
-  if (lm.firstFailM === null && lm.marginM > 0) landText = `Landing error: all ${lm.tested} spots we tested, on rings up to ${dist(lm.marginM)} from the target, still work.`;
-  else if (lm.marginM > 0) landText = `Landing error: every spot we tested up to ${dist(lm.marginM)} away works; at ${dist(lm.firstFailM)} at least one does not.`;
-  else landText = `Landing error: at least one spot ${dist(lm.firstFailM)} from the target does not work.`;
+  if (lm.firstFailM === null && lm.marginM > 0) landText = `Landing error: all ${lm.tested} spots we tested, up to ${dist(lm.marginM)} from the target, still work.`;
+  else if (lm.marginM > 0) landText = `Landing error: every spot we tested up to ${dist(lm.marginM)} away works; within ${dist(lm.firstFailM)} at least one does not.`;
+  else landText = `Landing error: at least one spot within ${dist(lm.firstFailM)} of the target does not work.`;
   set(headline, slipText, landText, budgetText(lm.values));
 }
 
