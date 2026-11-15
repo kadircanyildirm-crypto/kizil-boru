@@ -306,7 +306,8 @@ function renderMoment() {
     if (!nc.changeAt || nc.changeAt - state.t > LUNAR_DAY_H * 3600) return null;
     const s = stateAt(state.eph, site, hz.horizon, nc.changeAt, state.rules)[body];
     const word = body === 'sun' ? sunChangeWord(nc) : nc.now ? 'Earthset' : 'Earthrise';
-    return { az: s.az, el: s.el, text: `${word} ${fmtDate(nc.changeAt)}` };
+    const hhmm = new Date(nc.changeAt * 1000).toISOString().slice(11, 16);
+    return { az: s.az, el: s.el, text: `${word} · ${shortDay(nc.changeAt)}, ${hhmm}` };
   };
   const sunTrack = track('sun');
   const earthTrack = track('earth');

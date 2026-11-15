@@ -80,6 +80,36 @@ export function earthPhase(sun, earth, stretch) {
   return { lit, angle };
 }
 
+/** Text on a dark rounded chip with a thin border in its colour, for the labels that matter. */
+function chip(ctx, text, x, y, color, align = 'center', font = '600 12px system-ui, sans-serif') {
+  ctx.font = font;
+  const tw = ctx.measureText(text).width;
+  const fs = Number((/(\d+(?:\.\d+)?)px/.exec(font) || [0, 12])[1]);
+  const padX = 7;
+  const hgt = fs + 9;
+  const x0 = (align === 'left' ? x : align === 'right' ? x - tw : x - tw / 2) - padX;
+  const y0 = y - hgt / 2;
+  const wdt = tw + 2 * padX;
+  const rad = hgt / 2;
+  ctx.beginPath();
+  ctx.moveTo(x0 + rad, y0);
+  ctx.arcTo(x0 + wdt, y0, x0 + wdt, y0 + hgt, rad);
+  ctx.arcTo(x0 + wdt, y0 + hgt, x0, y0 + hgt, rad);
+  ctx.arcTo(x0, y0 + hgt, x0, y0, rad);
+  ctx.arcTo(x0, y0, x0 + wdt, y0, rad);
+  ctx.closePath();
+  ctx.fillStyle = 'rgba(8, 13, 28, 0.86)';
+  ctx.fill();
+  ctx.globalAlpha = 0.55;
+  ctx.strokeStyle = color;
+  ctx.lineWidth = 1;
+  ctx.stroke();
+  ctx.globalAlpha = 1;
+  ctx.textAlign = align;
+  ctx.fillStyle = color;
+  ctx.fillText(text, x, y + 0.5);
+}
+
 /** Text with a dark outline, readable on any background. */
 function label(ctx, text, x, y, color, align = 'center', font = '12px system-ui, sans-serif') {
   ctx.font = font;
@@ -193,21 +223,24 @@ export function drawSky(canvas, m) {
     const tw = ctx.measureText(text).width;
     const fs = Number((/(\d+(?:\.\d+)?)px/.exec(font) || [0, 12])[1]);
     const x0 = align === 'left' ? x : align === 'right' ? x - tw : x - tw / 2;
-    return { x0: x0 - 4, x1: x0 + tw + 4, y0: y - fs * 0.7, y1: y + fs * 0.7 };
+    return { x0: x0 - 9, x1: x0 + tw + 9, y0: y - fs * 0.5 - 6, y1: y + fs * 0.5 + 6 };
   };
   const free = (b) => !placed.some((p) => b.x0 < p.x1 && b.x1 > p.x0 && b.y0 < p.y1 && b.y1 > p.y0);
   const inside = (b) => b.y0 >= padT && b.y1 <= padT + h;
-  const place = (text, x, y, color, align, font, optional, shifts = [0, -16, 16, -32, 32]) => {
+  // Minor labels (dates on a path, ridge distances) are small and dim and give way; major ones
+  // (events) sit on chips and move to fit.
+  const place = (text, x, y, color, align, font, optional, shifts = [0, -20, 20, -40, 40]) => {
+    const draw = optional ? label : chip;
     for (const dy of optional ? [0] : shifts) {
       const b = boxFor(text, x, y + dy, align, font);
       if (!inside(b) || !free(b)) continue;
       placed.push(b);
-      label(ctx, text, x, y + dy, color, align, font);
+      draw(ctx, text, x, y + dy, color, align, font);
       return true;
     }
     if (optional) return false;
     placed.push(boxFor(text, x, y, align, font));
-    label(ctx, text, x, y, color, align, font);
+    draw(ctx, text, x, y, color, align, font);
     return true;
   };
 
@@ -215,8 +248,8 @@ export function drawSky(canvas, m) {
   const describe = (b, name) => {
     const c = b.clearance;
     if (b.up) return `${name} · ${Math.abs(c).toFixed(1)}° above the horizon`;
-    if (name === 'Sun' && b.eclipsed >= 1 && b.overHorizon > 0) return 'Sun · hidden by the Earth (eclipse)';
-    return `${name} · hidden, ${Math.abs(c).toFixed(1)}° below the horizon`;
+    if (name === 'Sun' && b.eclipsed >= 1 && b.overHorizon > 0) return 'Sun hidden by the Earth (eclipse)';
+    return `${name} hidden · ${Math.abs(c).toFixed(1)}° below the horizon`;
   };
   const posOf = (b) => ({ x: X(b.az), y: Y(b.el), r: Math.max(4.5, Math.min(40, b.radius * ppd)) });
   const reserve = (b, name, color) => {
@@ -226,13 +259,13 @@ export function drawSky(canvas, m) {
     const x = Math.min(Math.max(pos.x, padL + 120), padL + w - 120);
     let ys;
     if (pos.y > padT + h) {
-      text += ', below the picture';
-      ys = [padT + h - 12, padT + h - 28];
+      text += ' ↓';
+      ys = [padT + h - 16, padT + h - 38];
     } else if (pos.y < padT) {
-      text += ', above the picture';
-      ys = [padT + 12, padT + 28];
+      text += ' ↑';
+      ys = [padT + 18, padT + 40];
     } else {
-      ys = [pos.y - pos.r - 12, pos.y + pos.r + 16, pos.y - pos.r - 28, pos.y + pos.r + 32];
+      ys = [pos.y - pos.r - 16, pos.y + pos.r + 18, pos.y - pos.r - 38, pos.y + pos.r + 40];
     }
     for (const y of ys) {
       const bx = boxFor(text, x, y, 'center', font);
@@ -244,6 +277,16 @@ export function drawSky(canvas, m) {
     placed.push(boxFor(text, x, ys[0], 'center', font));
     return { text, x, y: ys[0], color, font };
   };
+  for (const b of [m.sun, m.earth]) {
+    const p = posOf(b);
+    if (p.y > padT - p.r && p.y < padT + h + p.r) placed.push({ x0: p.x - p.r - 2, x1: p.x + p.r + 2, y0: p.y - p.r - 2, y1: p.y + p.r + 2 });
+  }
+  for (const ev of [m.sunEvent, m.earthEvent]) {
+    if (!ev) continue;
+    const ex = X(ev.az);
+    const ey = Y(ev.el);
+    placed.push({ x0: ex - 8, x1: ex + 8, y0: ey - 8, y1: ey + 8 });
+  }
   const sunLabel = reserve(m.sun, 'Sun', C.sun);
   const earthLabel = reserve(m.earth, 'Earth', C.earth);
 
@@ -324,7 +367,7 @@ export function drawSky(canvas, m) {
       ctx.fill();
       if (p.label && weekLabels) {
         ctx.globalAlpha = p.up ? 0.85 : 0.55;
-        place(p.label, X(p.az), Y(p.el) - 10, color, 'center', '10.5px system-ui, sans-serif', true);
+        place(p.label, X(p.az), Y(p.el) - 11, C.text, 'center', '10.5px system-ui, sans-serif', true);
       }
     }
     ctx.globalAlpha = 1;
@@ -344,7 +387,7 @@ export function drawSky(canvas, m) {
     ctx.arc(x, y, 5.5, 0, 6.2832);
     ctx.stroke();
     const align = x < padL + 90 ? 'left' : x > padL + w - 90 ? 'right' : 'center';
-    place(ev.text, x, y - 14, color, align, '600 11.5px system-ui, sans-serif', false, [0, -16, 30, -32, 46]);
+    place(ev.text, x, y - 18, color, align, '600 11.5px system-ui, sans-serif', false, [0, -22, 36, -44, 58]);
   };
   eventMark(m.earthEvent, C.earth);
   eventMark(m.sunEvent, C.sun);
@@ -456,7 +499,7 @@ export function drawSky(canvas, m) {
   const ep = disc(m.earth, C.earth, false);
   const sp = disc(m.sun, C.sun, true);
 
-  for (const L of [earthLabel, sunLabel]) label(ctx, L.text, L.x, L.y, L.color, 'center', L.font);
+  for (const L of [earthLabel, sunLabel]) chip(ctx, L.text, L.x, L.y, L.color, 'center', L.font);
   ctx.restore();
 
   // Compass along the bottom.
