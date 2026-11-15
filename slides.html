@@ -8,122 +8,130 @@
 <link rel="icon" href="data:,">
 <!-- Seven slides, the limit of the NASA Space Apps rules. Written during the hackathon (15 Nov 2026) with AI
      assistance (Claude). Every picture is a screen capture of the tool; every number is on the page or in
-     docs/measurements.md. One job per slide: title, problem, answer, how it works, what makes it different,
-     proof, try it. Fonts: Inter and Space Grotesk, SIL Open Font License 1.1, served by Google Fonts. -->
+     docs/measurements.md. The ridge at the foot of each slide is not a drawing: it is the horizon seen from
+     Shackleton's rim, 720 directions from NASA LOLA terrain (data/horizons), the same line the tool draws.
+     One job per slide: title, problem, answer, how it works, what makes it different, proof, try it.
+     Fonts: Inter and Space Grotesk, SIL Open Font License 1.1, served by Google Fonts. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
 <style>
-  :root { --k: 1; --gold: #ffc94d; --gold2: #ff9f43; --text: #f4f6fb; --soft: #d9dfec; --muted: #aab4c9; }
+  :root { --k: 1; --gold: #ffcf5c; --gold2: #ff9f43; --text: #f6f8fc; --soft: #dde3ef; --muted: #aeb8cd; --violet: #b9a6ff; }
   * { box-sizing: border-box; }
   html { scroll-snap-type: y mandatory; overflow-y: scroll; scrollbar-width: none; background: #04060b; }
   html::-webkit-scrollbar { display: none; }
   body { margin: 0; color: var(--text); font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
   .slide { position: relative; height: 100vh; height: 100svh; overflow: hidden; scroll-snap-align: start; scroll-snap-stop: always; }
 
-  /* The stage is the page's own sky: night at the top, then the violet, rose and orange of sunrise on the
-     horizon, with the glow of a low Sun. Stars only where the sky is still dark. */
+  /* The stage is the page's own sky at sunrise: night above, then violet, rose and gold down to the
+     horizon. Stars only where the sky is still dark. */
   .stage {
-    position: absolute; left: 50%; top: 50%; width: 1280px; height: 720px; padding: 46px 64px 0; overflow: hidden;
+    position: absolute; left: 50%; top: 50%; width: 1280px; height: 720px; padding: 44px 64px 0; overflow: hidden;
     transform: translate(-50%, -50%) scale(var(--k)); transform-origin: center;
-    background:
-      radial-gradient(560px 190px at 80% 104%, rgba(255, 222, 150, 0.75), rgba(255, 190, 110, 0.25) 55%, transparent 75%),
-      linear-gradient(180deg, #06080d 0%, #0a1026 24%, #171c42 44%, #33295c 60%, #5b3665 73%, #8f4a68 84%, #c26a68 93%, #e9996b 100%);
+    background: linear-gradient(180deg, #05070c 0%, #0a0f2a 26%, #191c48 46%, #382a62 62%, #643868 75%, #9a4e6a 85%, #cf7566 93%, #f0a269 100%);
   }
   .stage::before {
     content: ""; position: absolute; inset: 0; pointer-events: none;
     background:
-      radial-gradient(1.3px 1.3px at 91px 57px, rgba(255, 250, 235, 0.7), transparent 60%),
-      radial-gradient(1px 1px at 233px 141px, rgba(255, 250, 235, 0.45), transparent 60%),
-      radial-gradient(1.1px 1.1px at 37px 199px, rgba(255, 250, 235, 0.5), transparent 60%),
-      radial-gradient(1px 1px at 171px 23px, rgba(255, 250, 235, 0.4), transparent 60%);
+      radial-gradient(1.3px 1.3px at 91px 57px, rgba(255, 250, 235, 0.75), transparent 60%),
+      radial-gradient(1px 1px at 233px 141px, rgba(255, 250, 235, 0.5), transparent 60%),
+      radial-gradient(1.1px 1.1px at 37px 199px, rgba(255, 250, 235, 0.55), transparent 60%),
+      radial-gradient(1px 1px at 171px 23px, rgba(255, 250, 235, 0.45), transparent 60%);
     background-size: 263px 263px, 311px 311px, 197px 197px, 149px 149px;
-    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 35%, transparent 62%);
-    mask-image: linear-gradient(180deg, #000 0%, #000 35%, transparent 62%);
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 34%, transparent 60%);
+    mask-image: linear-gradient(180deg, #000 0%, #000 34%, transparent 60%);
   }
-  .stage > * { position: relative; }
+  .ridge { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; pointer-events: none; }
+  .stage > *:not(.ridge) { position: relative; }
 
-  h1, h2, .num, .big, .lead { font-family: "Space Grotesk", "Inter", system-ui, sans-serif; }
+  h1, h2, h3, .num, .big, .lead { font-family: "Space Grotesk", "Inter", system-ui, sans-serif; }
   p { margin: 0; }
-  .label { margin: 0 0 12px; color: var(--gold); font-size: 16px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
-  h2 { margin: 0; max-width: 1150px; font-size: 44px; font-weight: 700; line-height: 1.1; letter-spacing: -0.015em; }
+  .label { margin: 0 0 12px; color: var(--gold); font-size: 15px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; }
+  h2 { margin: 0; max-width: 1152px; font-size: 48px; font-weight: 700; line-height: 1.08; letter-spacing: -0.02em; }
   .accent { background: linear-gradient(90deg, var(--gold), var(--gold2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .card { border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 16px; background: rgba(7, 10, 24, 0.58); }
-  .shot { display: block; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.2); box-shadow: 0 20px 54px rgba(0, 0, 0, 0.55); }
+  .card { border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 16px; background: rgba(9, 12, 30, 0.56); box-shadow: 0 10px 30px rgba(3, 5, 14, 0.25); }
+  .shot { display: block; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.22); box-shadow: 0 22px 56px rgba(2, 4, 12, 0.6); }
   .cols { display: flex; gap: 40px; margin-top: 26px; }
-  .foot { position: absolute; left: 64px; right: 64px; bottom: 20px; display: flex; justify-content: space-between; color: rgba(255, 255, 255, 0.82); font-size: 14px; text-shadow: 0 1px 6px rgba(60, 20, 30, 0.5); }
+  .foot { position: absolute !important; left: 64px; right: 64px; bottom: 16px; display: flex; justify-content: space-between; color: rgba(255, 255, 255, 0.72); font-size: 13.5px; }
   /* On screen the buttons at the bottom right give the slide number; on paper the footer does. */
   @media screen { .foot span:last-child { visibility: hidden; } }
   a { color: #ffe3a3; text-decoration: none; border-bottom: 1px solid rgba(255, 227, 163, 0.5); }
 
   /* 1 title: the whole story at a glance */
-  .title h1 { margin: 8px 0 0; font-size: 84px; font-weight: 700; line-height: 1; letter-spacing: -0.025em; }
-  .title .q { margin-top: 14px; font-family: "Space Grotesk", sans-serif; font-size: 32px; font-weight: 600; line-height: 1.18; }
-  .glance { display: grid; gap: 10px; width: 690px; margin-top: 30px; }
-  .glance div { display: grid; grid-template-columns: 118px 1fr; gap: 16px; align-items: baseline; padding: 13px 18px; }
-  .glance b { color: var(--gold); font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; }
-  .glance span { color: var(--text); font-size: 19px; line-height: 1.36; }
-  .team { margin-top: 26px; font-size: 20px; }
-  .team b { margin-right: 12px; color: var(--gold); font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; }
-  .title .map { position: absolute; right: 64px; top: 92px; width: 400px; height: 400px; }
-  .title .answer { position: absolute; right: 150px; top: 440px; width: 380px; border-radius: 10px; }
-  .title .cap { position: absolute; right: 64px; top: 560px; width: 400px; color: rgba(255, 255, 255, 0.86); font-size: 14.5px; line-height: 1.4; text-align: right; text-shadow: 0 1px 6px rgba(40, 15, 30, 0.6); }
+  .title h1 { margin: 10px 0 0; font-size: 80px; font-weight: 700; line-height: 1; letter-spacing: -0.03em; }
+  .title .q { margin-top: 16px; font-family: "Space Grotesk", sans-serif; font-size: 31px; font-weight: 500; line-height: 1.18; color: #e9edf7; }
+  .glance { width: 700px; margin: 30px 0 0; padding: 0; }
+  .glance div { display: grid; grid-template-columns: 132px 1fr; gap: 14px; align-items: baseline; padding: 13px 0; border-top: 1px solid rgba(255, 255, 255, 0.16); }
+  .glance div:last-child { border-bottom: 1px solid rgba(255, 255, 255, 0.16); }
+  .glance dt { color: var(--gold); font-size: 13.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+  .glance dd { margin: 0; color: var(--text); font-size: 19.5px; line-height: 1.38; }
+  .team { margin-top: 22px; font-size: 20px; }
+  .team b { margin-right: 14px; color: var(--gold); font-size: 13.5px; letter-spacing: 0.14em; text-transform: uppercase; }
+  .title .map { position: absolute !important; right: 64px; top: 78px; width: 404px; height: 404px; }
+  .title .answer { position: absolute !important; right: 138px; top: 424px; width: 388px; border-radius: 10px; }
+  .title .cap { position: absolute !important; right: 64px; top: 546px; width: 404px; color: rgba(255, 255, 255, 0.84); font-size: 14px; line-height: 1.4; text-align: right; }
 
   /* 2 the problem */
-  .facts { flex: 0 0 590px; display: grid; gap: 14px; align-content: start; }
-  .fact { display: grid; grid-template-columns: 168px 1fr; gap: 18px; align-items: center; padding: 16px 22px; }
-  .fact .num { color: var(--gold); font-size: 52px; font-weight: 700; line-height: 1; letter-spacing: -0.02em; }
-  .fact p { color: var(--soft); font-size: 19px; line-height: 1.34; }
-  .pic .cap { margin-top: 10px; color: rgba(255, 255, 255, 0.88); font-size: 15px; line-height: 1.4; text-shadow: 0 1px 6px rgba(40, 15, 30, 0.6); }
-  .punch { margin-top: 20px; font-family: "Space Grotesk", sans-serif; font-size: 23px; font-weight: 600; text-shadow: 0 1px 8px rgba(40, 15, 30, 0.55); }
+  .facts { flex: 0 0 600px; display: grid; gap: 12px; align-content: start; }
+  .fact { display: grid; grid-template-columns: 176px 1fr; gap: 16px; align-items: center; padding: 15px 24px; }
+  .fact .num { color: var(--gold); font-size: 56px; font-weight: 700; line-height: 1; letter-spacing: -0.03em; }
+  .fact p { color: var(--soft); font-size: 19px; line-height: 1.36; }
+  .pic .cap { margin-top: 10px; color: rgba(255, 255, 255, 0.86); font-size: 14.5px; line-height: 1.4; }
+  .punch { margin-top: 20px; font-family: "Space Grotesk", sans-serif; font-size: 24px; font-weight: 600; }
+  .punch span { color: var(--gold); }
 
   /* 3 the answer */
-  .answerCard { width: 1152px; margin-top: 34px; border-radius: 12px; }
-  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 26px; }
-  .three div { padding: 22px 24px; }
-  .three h3 { margin: 0 0 8px; color: var(--gold); font-family: "Space Grotesk", sans-serif; font-size: 26px; font-weight: 600; }
-  .three p { color: var(--soft); font-size: 20px; line-height: 1.38; }
-  .note { margin-top: 22px; color: rgba(255, 255, 255, 0.92); font-size: 18.5px; line-height: 1.45; text-shadow: 0 1px 6px rgba(40, 15, 30, 0.6); }
+  .answers { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 30px; }
+  .answers img { width: 100%; border-radius: 12px; }
+  .answers p { margin-top: 10px; color: rgba(255, 255, 255, 0.9); font-size: 17.5px; }
+  .answers b { margin-right: 8px; font-weight: 700; letter-spacing: 0.1em; }
+  .answers .yes b { color: var(--gold); }
+  .answers .no b { color: var(--violet); }
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 22px; }
+  .three div { padding: 17px 22px; }
+  .three h3 { margin: 0 0 5px; color: var(--gold); font-size: 23px; font-weight: 600; }
+  .three p { color: var(--soft); font-size: 18px; line-height: 1.36; }
+  .note { margin-top: 16px; color: rgba(255, 255, 255, 0.9); font-size: 17px; line-height: 1.42; }
 
   /* 4 how it works */
   .steps { flex: 1; display: grid; gap: 12px; align-content: start; margin: 0; padding: 0; list-style: none; }
-  .steps li { display: grid; grid-template-columns: 46px 1fr; gap: 16px; align-items: center; padding: 13px 18px; }
-  .steps b { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: rgba(255, 201, 77, 0.16); color: var(--gold); font-family: "Space Grotesk", sans-serif; font-size: 21px; }
-  .steps strong { display: block; font-family: "Space Grotesk", sans-serif; font-size: 21px; font-weight: 600; }
-  .steps span span { display: block; margin-top: 3px; color: var(--soft); font-size: 16.5px; line-height: 1.35; }
+  .steps li { display: grid; grid-template-columns: 48px 1fr; gap: 16px; align-items: center; padding: 14px 20px; }
+  .steps b { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: rgba(255, 207, 92, 0.16); color: var(--gold); font-family: "Space Grotesk", sans-serif; font-size: 22px; }
+  .steps strong { display: block; font-family: "Space Grotesk", sans-serif; font-size: 22px; font-weight: 600; }
+  .steps span span { display: block; margin-top: 3px; color: var(--soft); font-size: 17px; line-height: 1.35; }
 
   /* 5 what makes it different */
-  .big { color: var(--gold); font-size: 84px; font-weight: 700; line-height: 0.95; letter-spacing: -0.03em; }
-  .mapText { flex: 1; display: grid; gap: 14px; align-content: start; }
-  .mapText .lead { font-size: 24px; font-weight: 600; line-height: 1.25; }
+  .big { color: var(--gold); font-size: 88px; font-weight: 700; line-height: 0.95; letter-spacing: -0.035em; }
+  .mapText { flex: 1; display: grid; gap: 13px; align-content: start; }
+  .mapText .lead { font-size: 25px; font-weight: 600; line-height: 1.24; }
   .mapText p { color: var(--soft); font-size: 19px; line-height: 1.4; }
   .legend { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 15px; }
-  .legend i { flex: 0 0 230px; height: 12px; border-radius: 6px; background: linear-gradient(90deg, rgb(24, 28, 66), rgb(76, 40, 120), rgb(168, 58, 110), rgb(244, 128, 64), rgb(255, 236, 150)); }
-  .which { padding: 14px 18px; }
-  .which b { display: block; margin-bottom: 6px; color: var(--gold); font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; }
+  .legend i { flex: 0 0 230px; height: 12px; border-radius: 6px; background: linear-gradient(90deg, rgb(24, 28, 66), rgb(76, 40, 120), rgb(168, 58, 110), rgb(244, 128, 64), rgb(255, 236, 150)); border: 1px solid rgba(255, 255, 255, 0.18); }
+  .which { padding: 14px 20px; }
+  .which b { display: block; margin-bottom: 6px; color: var(--gold); font-size: 13.5px; letter-spacing: 0.14em; text-transform: uppercase; }
   .which p { font-size: 18px; }
   .which p + p { margin-top: 4px; }
   .which strong { color: #fff; }
 
   /* 6 the proof */
   .proofs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 24px; }
-  .proofs div { padding: 16px 22px; }
-  .proofs .num { color: var(--gold); font-size: 48px; font-weight: 700; line-height: 1.05; letter-spacing: -0.02em; }
+  .proofs div { padding: 16px 24px; }
+  .proofs .num { color: var(--gold); font-size: 52px; font-weight: 700; line-height: 1.05; letter-spacing: -0.03em; }
   .proofs p { margin-top: 6px; color: var(--soft); font-size: 17.5px; line-height: 1.36; }
-  .table { width: 1152px; margin-top: 16px; border-radius: 10px; }
+  .table { width: 1010px; margin: 16px auto 0; border-radius: 10px; }
 
   /* 7 try it */
-  .try { display: flex; gap: 34px; align-items: center; margin-top: 30px; }
-  .try img { width: 190px; height: 190px; border-radius: 14px; border: 6px solid #fff; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45); }
-  .try .url { font-family: "Space Grotesk", sans-serif; font-size: 38px; font-weight: 700; line-height: 1.2; }
+  .try { display: flex; gap: 34px; align-items: center; margin-top: 28px; }
+  .try img { width: 178px; height: 178px; border-radius: 14px; border: 6px solid #fff; box-shadow: 0 16px 40px rgba(2, 4, 12, 0.5); }
+  .try .url { font-family: "Space Grotesk", sans-serif; font-size: 40px; font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; }
   .try .sub { margin-top: 12px; color: var(--soft); font-size: 19px; line-height: 1.45; }
-  .last { display: grid; grid-template-columns: 1.1fr 1fr 1.1fr; gap: 16px; margin-top: 30px; }
-  .last div { padding: 16px 20px; }
-  .last h3 { margin: 0 0 6px; color: var(--gold); font-family: "Space Grotesk", sans-serif; font-size: 20px; font-weight: 600; }
+  .last { display: grid; grid-template-columns: 1.1fr 1fr 1.1fr; gap: 16px; margin-top: 26px; }
+  .last div { padding: 15px 20px; }
+  .last h3 { margin: 0 0 5px; color: var(--gold); font-size: 20px; font-weight: 600; }
   .last p { color: var(--soft); font-size: 17px; line-height: 1.4; }
 
   /* moving between slides */
-  .ctl { position: fixed; right: 16px; bottom: 14px; z-index: 5; display: flex; align-items: center; gap: 8px; padding: 6px 8px; border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 999px; background: rgba(6, 8, 13, 0.74); color: #d5dcea; font-size: 13px; }
+  .ctl { position: fixed; right: 16px; bottom: 14px; z-index: 5; display: flex; align-items: center; gap: 8px; padding: 6px 8px; border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 999px; background: rgba(6, 8, 13, 0.78); color: #d5dcea; font-size: 13px; }
   .ctl button { width: 30px; height: 30px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, 0.1); color: #f4f6fb; font-size: 17px; line-height: 1; cursor: pointer; }
   .ctl button:hover { background: rgba(255, 255, 255, 0.2); }
   .ctl a { margin: 0 4px 0 6px; border: 0; color: #d5dcea; }
@@ -139,29 +147,40 @@
 </style>
 </head>
 <body>
+<!-- The horizon seen from Shackleton's rim, from NASA LOLA terrain, drawn once and used on every slide. -->
+<svg width="0" height="0" style="position: absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <path id="ridgeFill" d="M0 720 L0.0 631.8 L3.6 635.4 L7.1 633.1 L10.7 630.2 L14.2 630.0 L17.8 634.6 L21.3 638.0 L24.9 636.8 L28.4 636.8 L32.0 638.1 L35.6 641.4 L39.1 649.1 L42.7 651.1 L46.2 649.9 L49.8 648.2 L53.3 648.0 L56.9 648.7 L60.4 650.1 L64.0 651.6 L67.6 654.7 L71.1 657.6 L74.7 659.6 L78.2 662.7 L81.8 664.6 L85.3 664.5 L88.9 664.0 L92.4 663.5 L96.0 665.0 L99.6 665.4 L103.1 665.1 L106.7 665.0 L110.2 665.5 L113.8 666.5 L117.3 666.8 L120.9 668.1 L124.4 668.7 L128.0 668.1 L131.6 667.7 L135.1 668.0 L138.7 668.2 L142.2 668.6 L145.8 667.8 L149.3 666.3 L152.9 664.6 L156.4 664.1 L160.0 662.4 L163.6 663.0 L167.1 664.4 L170.7 665.7 L174.2 666.2 L177.8 663.9 L181.3 660.9 L184.9 658.5 L188.4 657.6 L192.0 656.9 L195.6 657.0 L199.1 657.5 L202.7 657.2 L206.2 657.9 L209.8 658.3 L213.3 658.8 L216.9 658.5 L220.4 658.3 L224.0 657.1 L227.6 658.2 L231.1 657.5 L234.7 656.4 L238.2 656.5 L241.8 655.5 L245.3 654.0 L248.9 653.9 L252.4 652.9 L256.0 651.9 L259.6 650.4 L263.1 650.7 L266.7 647.4 L270.2 645.1 L273.8 641.1 L277.3 637.6 L280.9 635.7 L284.4 633.8 L288.0 634.3 L291.6 635.4 L295.1 637.9 L298.7 639.0 L302.2 639.5 L305.8 640.9 L309.3 642.0 L312.9 641.1 L316.4 641.3 L320.0 644.1 L323.6 646.7 L327.1 651.5 L330.7 653.0 L334.2 656.0 L337.8 659.6 L341.3 662.3 L344.9 664.5 L348.4 665.3 L352.0 666.2 L355.6 664.7 L359.1 663.1 L362.7 660.3 L366.2 659.8 L369.8 659.8 L373.3 659.5 L376.9 660.3 L380.4 659.6 L384.0 657.5 L387.6 655.6 L391.1 655.4 L394.7 656.0 L398.2 656.2 L401.8 656.9 L405.3 658.1 L408.9 660.0 L412.4 661.2 L416.0 663.3 L419.6 665.9 L423.1 667.1 L426.7 668.7 L430.2 668.7 L433.8 670.0 L437.3 671.1 L440.9 671.6 L444.4 671.3 L448.0 671.1 L451.6 669.3 L455.1 669.1 L458.7 669.8 L462.2 670.9 L465.8 668.3 L469.3 665.7 L472.9 664.7 L476.4 662.1 L480.0 659.6 L483.6 661.3 L487.1 661.4 L490.7 662.7 L494.2 659.6 L497.8 655.0 L501.3 651.4 L504.9 647.7 L508.4 645.9 L512.0 643.8 L515.6 641.5 L519.1 635.2 L522.7 629.4 L526.2 625.4 L529.8 622.9 L533.3 622.7 L536.9 623.4 L540.4 625.6 L544.0 628.1 L547.6 630.7 L551.1 634.4 L554.7 633.4 L558.2 632.5 L561.8 631.2 L565.3 629.8 L568.9 628.5 L572.4 628.2 L576.0 627.5 L579.6 628.0 L583.1 630.6 L586.7 630.4 L590.2 633.5 L593.8 635.6 L597.3 636.0 L600.9 636.5 L604.4 636.6 L608.0 636.4 L611.6 636.2 L615.1 635.9 L618.7 635.4 L622.2 635.7 L625.8 635.4 L629.3 635.9 L632.9 635.9 L636.4 634.9 L640.0 634.1 L643.6 633.4 L647.1 633.5 L650.7 633.6 L654.2 633.5 L657.8 633.2 L661.3 632.7 L664.9 632.0 L668.4 631.5 L672.0 629.0 L675.6 626.0 L679.1 622.5 L682.7 618.3 L686.2 615.0 L689.8 611.2 L693.3 608.5 L696.9 606.8 L700.4 603.7 L704.0 600.7 L707.6 598.7 L711.1 597.5 L714.7 597.1 L718.2 596.8 L721.8 598.0 L725.3 600.6 L728.9 604.6 L732.4 610.2 L736.0 615.5 L739.6 622.1 L743.1 629.1 L746.7 632.6 L750.2 632.7 L753.8 632.8 L757.3 632.8 L760.9 632.3 L764.4 633.0 L768.0 633.5 L771.6 634.3 L775.1 635.6 L778.7 637.4 L782.2 639.2 L785.8 641.0 L789.3 642.8 L792.9 643.7 L796.4 641.2 L800.0 636.0 L803.6 632.1 L807.1 629.0 L810.7 627.6 L814.2 628.5 L817.8 630.4 L821.3 634.4 L824.9 639.2 L828.4 644.4 L832.0 648.1 L835.6 650.5 L839.1 648.2 L842.7 645.7 L846.2 643.0 L849.8 640.5 L853.3 638.7 L856.9 637.7 L860.4 636.2 L864.0 636.4 L867.6 636.1 L871.1 636.5 L874.7 637.1 L878.2 637.3 L881.8 639.2 L885.3 642.0 L888.9 644.6 L892.4 648.8 L896.0 651.1 L899.6 651.9 L903.1 653.2 L906.7 656.3 L910.2 659.6 L913.8 662.1 L917.3 663.4 L920.9 663.3 L924.4 664.7 L928.0 665.0 L931.6 661.0 L935.1 655.5 L938.7 648.0 L942.2 642.4 L945.8 640.6 L949.3 633.3 L952.9 630.1 L956.4 632.1 L960.0 636.8 L963.6 641.9 L967.1 645.4 L970.7 648.7 L974.2 652.2 L977.8 654.9 L981.3 656.7 L984.9 661.2 L988.4 666.6 L992.0 666.5 L995.6 667.7 L999.1 666.8 L1002.7 667.2 L1006.2 667.9 L1009.8 669.1 L1013.3 671.9 L1016.9 673.7 L1020.4 673.6 L1024.0 674.0 L1027.6 671.9 L1031.1 668.4 L1034.7 665.8 L1038.2 663.3 L1041.8 661.7 L1045.3 661.9 L1048.9 663.6 L1052.4 667.4 L1056.0 670.1 L1059.6 668.4 L1063.1 666.4 L1066.7 665.7 L1070.2 663.2 L1073.8 659.5 L1077.3 656.9 L1080.9 654.7 L1084.4 651.1 L1088.0 646.6 L1091.6 647.2 L1095.1 650.6 L1098.7 651.8 L1102.2 652.7 L1105.8 653.6 L1109.3 655.8 L1112.9 657.8 L1116.4 659.9 L1120.0 661.5 L1123.6 661.2 L1127.1 658.4 L1130.7 656.3 L1134.2 654.3 L1137.8 652.5 L1141.3 648.7 L1144.9 642.7 L1148.4 640.0 L1152.0 635.2 L1155.6 632.6 L1159.1 632.1 L1162.7 632.8 L1166.2 633.6 L1169.8 632.7 L1173.3 630.2 L1176.9 630.0 L1180.4 630.9 L1184.0 635.2 L1187.6 641.6 L1191.1 647.3 L1194.7 653.9 L1198.2 660.4 L1201.8 661.9 L1205.3 662.1 L1208.9 663.4 L1212.4 665.0 L1216.0 666.4 L1219.6 667.8 L1223.1 667.4 L1226.7 660.5 L1230.2 656.1 L1233.8 655.4 L1237.3 653.5 L1240.9 652.4 L1244.4 651.5 L1248.0 649.5 L1251.6 643.1 L1255.1 638.2 L1258.7 636.2 L1262.2 634.8 L1265.8 631.1 L1269.3 631.4 L1272.9 629.8 L1276.4 629.8 L1280.0 631.8 L1280 720 Z"/>
+    <path id="ridgeLine" d="M0.0 631.8 L3.6 635.4 L7.1 633.1 L10.7 630.2 L14.2 630.0 L17.8 634.6 L21.3 638.0 L24.9 636.8 L28.4 636.8 L32.0 638.1 L35.6 641.4 L39.1 649.1 L42.7 651.1 L46.2 649.9 L49.8 648.2 L53.3 648.0 L56.9 648.7 L60.4 650.1 L64.0 651.6 L67.6 654.7 L71.1 657.6 L74.7 659.6 L78.2 662.7 L81.8 664.6 L85.3 664.5 L88.9 664.0 L92.4 663.5 L96.0 665.0 L99.6 665.4 L103.1 665.1 L106.7 665.0 L110.2 665.5 L113.8 666.5 L117.3 666.8 L120.9 668.1 L124.4 668.7 L128.0 668.1 L131.6 667.7 L135.1 668.0 L138.7 668.2 L142.2 668.6 L145.8 667.8 L149.3 666.3 L152.9 664.6 L156.4 664.1 L160.0 662.4 L163.6 663.0 L167.1 664.4 L170.7 665.7 L174.2 666.2 L177.8 663.9 L181.3 660.9 L184.9 658.5 L188.4 657.6 L192.0 656.9 L195.6 657.0 L199.1 657.5 L202.7 657.2 L206.2 657.9 L209.8 658.3 L213.3 658.8 L216.9 658.5 L220.4 658.3 L224.0 657.1 L227.6 658.2 L231.1 657.5 L234.7 656.4 L238.2 656.5 L241.8 655.5 L245.3 654.0 L248.9 653.9 L252.4 652.9 L256.0 651.9 L259.6 650.4 L263.1 650.7 L266.7 647.4 L270.2 645.1 L273.8 641.1 L277.3 637.6 L280.9 635.7 L284.4 633.8 L288.0 634.3 L291.6 635.4 L295.1 637.9 L298.7 639.0 L302.2 639.5 L305.8 640.9 L309.3 642.0 L312.9 641.1 L316.4 641.3 L320.0 644.1 L323.6 646.7 L327.1 651.5 L330.7 653.0 L334.2 656.0 L337.8 659.6 L341.3 662.3 L344.9 664.5 L348.4 665.3 L352.0 666.2 L355.6 664.7 L359.1 663.1 L362.7 660.3 L366.2 659.8 L369.8 659.8 L373.3 659.5 L376.9 660.3 L380.4 659.6 L384.0 657.5 L387.6 655.6 L391.1 655.4 L394.7 656.0 L398.2 656.2 L401.8 656.9 L405.3 658.1 L408.9 660.0 L412.4 661.2 L416.0 663.3 L419.6 665.9 L423.1 667.1 L426.7 668.7 L430.2 668.7 L433.8 670.0 L437.3 671.1 L440.9 671.6 L444.4 671.3 L448.0 671.1 L451.6 669.3 L455.1 669.1 L458.7 669.8 L462.2 670.9 L465.8 668.3 L469.3 665.7 L472.9 664.7 L476.4 662.1 L480.0 659.6 L483.6 661.3 L487.1 661.4 L490.7 662.7 L494.2 659.6 L497.8 655.0 L501.3 651.4 L504.9 647.7 L508.4 645.9 L512.0 643.8 L515.6 641.5 L519.1 635.2 L522.7 629.4 L526.2 625.4 L529.8 622.9 L533.3 622.7 L536.9 623.4 L540.4 625.6 L544.0 628.1 L547.6 630.7 L551.1 634.4 L554.7 633.4 L558.2 632.5 L561.8 631.2 L565.3 629.8 L568.9 628.5 L572.4 628.2 L576.0 627.5 L579.6 628.0 L583.1 630.6 L586.7 630.4 L590.2 633.5 L593.8 635.6 L597.3 636.0 L600.9 636.5 L604.4 636.6 L608.0 636.4 L611.6 636.2 L615.1 635.9 L618.7 635.4 L622.2 635.7 L625.8 635.4 L629.3 635.9 L632.9 635.9 L636.4 634.9 L640.0 634.1 L643.6 633.4 L647.1 633.5 L650.7 633.6 L654.2 633.5 L657.8 633.2 L661.3 632.7 L664.9 632.0 L668.4 631.5 L672.0 629.0 L675.6 626.0 L679.1 622.5 L682.7 618.3 L686.2 615.0 L689.8 611.2 L693.3 608.5 L696.9 606.8 L700.4 603.7 L704.0 600.7 L707.6 598.7 L711.1 597.5 L714.7 597.1 L718.2 596.8 L721.8 598.0 L725.3 600.6 L728.9 604.6 L732.4 610.2 L736.0 615.5 L739.6 622.1 L743.1 629.1 L746.7 632.6 L750.2 632.7 L753.8 632.8 L757.3 632.8 L760.9 632.3 L764.4 633.0 L768.0 633.5 L771.6 634.3 L775.1 635.6 L778.7 637.4 L782.2 639.2 L785.8 641.0 L789.3 642.8 L792.9 643.7 L796.4 641.2 L800.0 636.0 L803.6 632.1 L807.1 629.0 L810.7 627.6 L814.2 628.5 L817.8 630.4 L821.3 634.4 L824.9 639.2 L828.4 644.4 L832.0 648.1 L835.6 650.5 L839.1 648.2 L842.7 645.7 L846.2 643.0 L849.8 640.5 L853.3 638.7 L856.9 637.7 L860.4 636.2 L864.0 636.4 L867.6 636.1 L871.1 636.5 L874.7 637.1 L878.2 637.3 L881.8 639.2 L885.3 642.0 L888.9 644.6 L892.4 648.8 L896.0 651.1 L899.6 651.9 L903.1 653.2 L906.7 656.3 L910.2 659.6 L913.8 662.1 L917.3 663.4 L920.9 663.3 L924.4 664.7 L928.0 665.0 L931.6 661.0 L935.1 655.5 L938.7 648.0 L942.2 642.4 L945.8 640.6 L949.3 633.3 L952.9 630.1 L956.4 632.1 L960.0 636.8 L963.6 641.9 L967.1 645.4 L970.7 648.7 L974.2 652.2 L977.8 654.9 L981.3 656.7 L984.9 661.2 L988.4 666.6 L992.0 666.5 L995.6 667.7 L999.1 666.8 L1002.7 667.2 L1006.2 667.9 L1009.8 669.1 L1013.3 671.9 L1016.9 673.7 L1020.4 673.6 L1024.0 674.0 L1027.6 671.9 L1031.1 668.4 L1034.7 665.8 L1038.2 663.3 L1041.8 661.7 L1045.3 661.9 L1048.9 663.6 L1052.4 667.4 L1056.0 670.1 L1059.6 668.4 L1063.1 666.4 L1066.7 665.7 L1070.2 663.2 L1073.8 659.5 L1077.3 656.9 L1080.9 654.7 L1084.4 651.1 L1088.0 646.6 L1091.6 647.2 L1095.1 650.6 L1098.7 651.8 L1102.2 652.7 L1105.8 653.6 L1109.3 655.8 L1112.9 657.8 L1116.4 659.9 L1120.0 661.5 L1123.6 661.2 L1127.1 658.4 L1130.7 656.3 L1134.2 654.3 L1137.8 652.5 L1141.3 648.7 L1144.9 642.7 L1148.4 640.0 L1152.0 635.2 L1155.6 632.6 L1159.1 632.1 L1162.7 632.8 L1166.2 633.6 L1169.8 632.7 L1173.3 630.2 L1176.9 630.0 L1180.4 630.9 L1184.0 635.2 L1187.6 641.6 L1191.1 647.3 L1194.7 653.9 L1198.2 660.4 L1201.8 661.9 L1205.3 662.1 L1208.9 663.4 L1212.4 665.0 L1216.0 666.4 L1219.6 667.8 L1223.1 667.4 L1226.7 660.5 L1230.2 656.1 L1233.8 655.4 L1237.3 653.5 L1240.9 652.4 L1244.4 651.5 L1248.0 649.5 L1251.6 643.1 L1255.1 638.2 L1258.7 636.2 L1262.2 634.8 L1265.8 631.1 L1269.3 631.4 L1272.9 629.8 L1276.4 629.8 L1280.0 631.8"/>
+    <radialGradient id="sunGlow"><stop offset="0" stop-color="#ffe6a6" stop-opacity="0.85"/><stop offset="0.35" stop-color="#ffc878" stop-opacity="0.38"/><stop offset="1" stop-color="#ffb060" stop-opacity="0"/></radialGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="1280" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffd690" stop-opacity="0.1"/><stop offset="0.62" stop-color="#ffd690" stop-opacity="0.28"/><stop offset="0.8" stop-color="#ffe2a8" stop-opacity="1"/><stop offset="0.95" stop-color="#ffd690" stop-opacity="0.28"/><stop offset="1" stop-color="#ffd690" stop-opacity="0.1"/></linearGradient>
+  </defs>
+</svg>
 <main>
   <section class="slide" aria-label="Slide 1 of 7: title">
     <div class="stage title">
+      <svg class="ridge" viewBox="0 0 1280 720" aria-hidden="true"><circle cx="1024" cy="664" r="210" fill="url(#sunGlow)"/><circle cx="1024" cy="664" r="26" fill="#fff0c4"/><use href="#ridgeFill" fill="#05070c"/><use href="#ridgeLine" fill="none" stroke="url(#rim)" stroke-width="1.6"/></svg>
       <p class="label">NASA Space Apps Challenge 2026 · Lunar Landing Site Navigator</p>
       <h1>Forgiving Ground</h1>
       <p class="q">If the landing slips, will your lander <span class="accent">survive?</span></p>
-      <div class="glance">
-        <div class="card"><b>Problem</b><span>Moon landings slip by days and miss by hundreds of metres. Near the south pole, that can leave a lander in the dark.</span></div>
-        <div class="card"><b>Our answer</b><span>One web page that says yes or no for any place and date, and how far the plan can slip.</span></div>
-        <div class="card"><b>How</b><span>NASA's ephemeris and terrain maps, computed in the browser, checked against NASA's own numbers.</span></div>
-      </div>
+      <dl class="glance">
+        <div><dt>The problem</dt><dd>Moon landings slip by days and miss by hundreds of metres. Near the south pole, either can leave a lander in the dark.</dd></div>
+        <div><dt>Our answer</dt><dd>A web tool that says yes or no for any place and date, and shows how far the plan can slip.</dd></div>
+        <div><dt>How</dt><dd>NASA's ephemeris and terrain data, computed in the browser and checked against NASA's own numbers.</dd></div>
+      </dl>
       <p class="team"><b>Team Kızıl Börü</b>Kadir Can Yıldırım · Mina Yırtıcı</p>
       <img class="shot map" src="slides/map.jpg" alt="The forgiveness map around the Moon's south pole: a few bright spots on crater rims in a dark field.">
       <img class="shot answer" src="slides/answer-mouton.jpg" alt="The tool's answer for Mons Mouton: yes, it survives; the landing can slip 1 day early, 12 days late.">
       <p class="cap">From the tool: the forgiveness map of the south pole, and its answer for a landing on Mons Mouton.</p>
-      <div class="foot"><span>kadircanyildirm-crypto.github.io/kizil-boru</span><span>1 / 7</span></div>
+      <div class="foot"><span>The ridge below is the real horizon at Shackleton's rim, from NASA LOLA terrain.</span><span>1 / 7</span></div>
     </div>
   </section>
 
   <section class="slide" aria-label="Slide 2 of 7: the problem">
     <div class="stage">
+      <svg class="ridge" viewBox="0 0 1280 720" aria-hidden="true"><circle cx="1024" cy="664" r="210" fill="url(#sunGlow)"/><circle cx="1024" cy="664" r="26" fill="#fff0c4"/><use href="#ridgeFill" fill="#05070c"/><use href="#ridgeLine" fill="none" stroke="url(#rim)" stroke-width="1.6"/></svg>
       <p class="label">The problem</p>
-      <h2>A hundred metres or a single day can decide the mission</h2>
+      <h2>100 metres or one day can decide the mission</h2>
       <div class="cols">
         <div class="facts">
           <div class="fact card"><span class="num">1.6°</span><p>is as high as the Sun climbs at the pole. A 50 m hill casts a shadow nearly 2 km long.</p></div>
@@ -169,36 +188,41 @@
           <div class="fact card"><span class="num">1 day</span><p>early is all a 14 day lander can reach Mons Mouton and still survive. Two days early, it does not.</p></div>
         </div>
         <div class="pic">
-          <img class="shot" src="slides/sky.jpg" width="506" alt="The horizon all the way round from Shackleton's rim on 10 December 2026: the Sun's path skims just above the hills, the Earth is below them.">
+          <img class="shot" src="slides/sky.jpg" width="472" alt="The horizon all the way round from Shackleton's rim on 10 December 2026: the Sun's path skims just above the hills, the Earth is below them.">
           <p class="cap">From the tool: the whole horizon seen from Shackleton's rim. The Sun skims the hills for a month; the Earth is hidden.</p>
         </div>
       </div>
-      <p class="punch">Today's tools show one place at one time. Every change of plan means starting over.</p>
+      <p class="punch">Today's tools show one place at one time. <span>Every change of plan means starting over.</span></p>
       <div class="foot"><span>Forgiving Ground · Team Kızıl Börü</span><span>2 / 7</span></div>
     </div>
   </section>
 
   <section class="slide" aria-label="Slide 3 of 7: our answer">
     <div class="stage">
+      <svg class="ridge" viewBox="0 0 1280 720" aria-hidden="true"><circle cx="1024" cy="664" r="210" fill="url(#sunGlow)"/><circle cx="1024" cy="664" r="26" fill="#fff0c4"/><use href="#ridgeFill" fill="#05070c"/><use href="#ridgeLine" fill="none" stroke="url(#rim)" stroke-width="1.6"/></svg>
       <p class="label">Our answer</p>
-      <h2>Ask once. Get a yes or no, and how far the plan can slip.</h2>
-      <img class="shot answerCard" src="slides/card-mouton.jpg" alt="The answer for a 14 day mission on Mons Mouton on 10 December 2026: yes, it survives; the landing can slip 1 day early, 12 days late; all 56 spots tested up to 1 km from the target still work; the biggest risk is the landing date.">
-      <div class="three">
-        <div class="card"><h3>Days of margin</h3><p>How many days early or late the landing can be before the lander fails.</p></div>
-        <div class="card"><h3>Metres of margin</h3><p>How far off target it can come down. Up to 56 nearby spots are tested.</p></div>
-        <div class="card"><h3>The biggest risk</h3><p>Whether the date, the aim or the terrain map moves the answer most.</p></div>
+      <h2>A yes or no, and how far the plan can slip</h2>
+      <div class="answers">
+        <div class="yes"><img class="shot" src="slides/answer-mouton.jpg" alt="Yes, it survives. The landing can slip 1 day early, 12 days late."><p><b>YES</b>Mons Mouton, landing on 10 Dec 2026</p></div>
+        <div class="no"><img class="shot" src="slides/answer-no.jpg" alt="No, it does not survive this landing. Nearest date that works: 5 days earlier."><p><b>NO</b>The same place, landing on 28 Nov 2026</p></div>
       </div>
-      <p class="note">Pick any of 17 listed sites or any point near the pole, a date, and how long the lander lasts without sunlight: 50, 85 or 150 hours, from NASA documents, or your own number.</p>
+      <div class="three">
+        <div class="card"><h3>Days of margin</h3><p>How many days early or late the landing can be.</p></div>
+        <div class="card"><h3>Metres of margin</h3><p>How far off target, from up to 56 nearby spots.</p></div>
+        <div class="card"><h3>The biggest risk</h3><p>The date, the aim or the terrain map: which matters most.</p></div>
+      </div>
+      <p class="note">For 17 listed sites or any point near the pole, any date, and a lander that lasts 50, 85 or 150 hours without sunlight (limits from NASA documents) or your own number.</p>
       <div class="foot"><span>Forgiving Ground · Team Kızıl Börü</span><span>3 / 7</span></div>
     </div>
   </section>
 
   <section class="slide" aria-label="Slide 4 of 7: how it works">
     <div class="stage">
-      <p class="label">How it works</p>
-      <h2>NASA data in, a clear answer out, all in your browser</h2>
+      <svg class="ridge" viewBox="0 0 1280 720" aria-hidden="true"><circle cx="1024" cy="664" r="210" fill="url(#sunGlow)"/><circle cx="1024" cy="664" r="26" fill="#fff0c4"/><use href="#ridgeFill" fill="#05070c"/><use href="#ridgeLine" fill="none" stroke="url(#rim)" stroke-width="1.6"/></svg>
+      <p class="label">How it works · all in your browser</p>
+      <h2>NASA data in, a clear answer out</h2>
       <div class="cols">
-        <img class="shot" src="slides/tool-first.jpg" width="576" alt="The tool: place, date and survival limit at the top, the answer below them, then the forgiveness map and the horizon panorama.">
+        <img class="shot" src="slides/tool-first.jpg" width="556" alt="The tool: place, date and survival limit at the top, the answer below them, then the forgiveness map and the horizon panorama.">
         <ol class="steps">
           <li class="card"><b>1</b><span><strong>Where are the Sun and the Earth?</strong><span>JPL's DE440 ephemeris, read with NASA's SPICE toolkit.</span></span></li>
           <li class="card"><b>2</b><span><strong>What does the horizon hide?</strong><span>NASA LOLA terrain: the real horizon, all the way round.</span></span></li>
@@ -212,10 +236,11 @@
 
   <section class="slide" aria-label="Slide 5 of 7: what makes it different">
     <div class="stage">
+      <svg class="ridge" viewBox="0 0 1280 720" aria-hidden="true"><circle cx="1024" cy="664" r="210" fill="url(#sunGlow)"/><circle cx="1024" cy="664" r="26" fill="#fff0c4"/><use href="#ridgeFill" fill="#05070c"/><use href="#ridgeLine" fill="none" stroke="url(#rim)" stroke-width="1.6"/></svg>
       <p class="label">What makes it different</p>
       <h2>It maps the ground that forgives a slip</h2>
       <div class="cols">
-        <img class="shot" src="slides/map.jpg" width="452" height="452" alt="The forgiveness map of the 80 km square around the south pole, with Shackleton crater at the centre.">
+        <img class="shot" src="slides/map.jpg" width="430" height="430" alt="The forgiveness map of the 80 km square around the south pole, with Shackleton crater at the centre.">
         <div class="mapText">
           <p class="lead">Every 250 m around the pole: on how many of a year's landing days does the lander survive?</p>
           <div class="legend"><span>no landing day</span><i></i><span>every landing day</span></div>
@@ -223,7 +248,7 @@
           <p>of 6,400 km² lets a 14 day lander that survives 150 hours of darkness live through 9 in 10 landing days. Allow a 250 m landing error and no spot does.</p>
           <div class="which card">
             <b>And it says which miss matters</b>
-            <p><strong>Shackleton's rim:</strong> any date within a month works. A spot 100 m away does not.</p>
+            <p><strong>Shackleton's rim:</strong> any date within a month works. 100 m off target does not.</p>
             <p><strong>Mons Mouton:</strong> a kilometre off still works. Two days early does not.</p>
           </div>
         </div>
@@ -234,6 +259,7 @@
 
   <section class="slide" aria-label="Slide 6 of 7: the proof">
     <div class="stage">
+      <svg class="ridge" viewBox="0 0 1280 720" aria-hidden="true"><circle cx="1024" cy="664" r="210" fill="url(#sunGlow)"/><circle cx="1024" cy="664" r="26" fill="#fff0c4"/><use href="#ridgeFill" fill="#05070c"/><use href="#ridgeLine" fill="none" stroke="url(#rim)" stroke-width="1.6"/></svg>
       <p class="label">The proof</p>
       <h2>Every number is checked against NASA</h2>
       <div class="proofs">
@@ -249,6 +275,7 @@
 
   <section class="slide" aria-label="Slide 7 of 7: try it">
     <div class="stage">
+      <svg class="ridge" viewBox="0 0 1280 720" aria-hidden="true"><circle cx="1024" cy="664" r="210" fill="url(#sunGlow)"/><circle cx="1024" cy="664" r="26" fill="#fff0c4"/><use href="#ridgeFill" fill="#05070c"/><use href="#ridgeLine" fill="none" stroke="url(#rim)" stroke-width="1.6"/></svg>
       <p class="label">Try it</p>
       <h2>Free, open source, and one click away</h2>
       <div class="try">
