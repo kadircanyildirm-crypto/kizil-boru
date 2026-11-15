@@ -899,3 +899,6 @@ td.survives .no { color: #5636b8; }
 td.survives small { display: block; color: var(--muted); font-size: 12px; font-weight: 400; }
 #scenarioTable td:first-child { white-space: normal; min-width: 150px; max-width: 230px; }
 td.survives { white-space: normal; min-width: 130px; max-width: 190px; }
+/* On the tool and the checks the bar passes over dark pictures as well as light cards, so its
+   frosted glass is nearly opaque there and the dark text stays readable over both. */
+body[data-page="tool"] .nav.onLight, body[data-page="proof"] .nav.onLight { background: rgba(255, 255, 255, 0.86); }
