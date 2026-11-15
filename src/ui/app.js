@@ -27,7 +27,7 @@ const state = {
   heightM: 2,
   t0: 0, // landing: start of the mission window, unix seconds
   t: 0, // the moment shown in the panorama
-  windowDays: 30,
+  windowDays: 14,
   rules: { ...DEFAULT_RULES },
   scenarios: [],
   horizons: new Map(),
