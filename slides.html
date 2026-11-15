@@ -8,112 +8,132 @@
 <link rel="icon" href="data:,">
 <!-- Seven slides, the limit of the NASA Space Apps rules. Written during the hackathon (15 Nov 2026) with AI
      assistance (Claude). Every picture is a screen capture of the tool; every number is on the page or in
-     docs/measurements.md. Fonts: Inter and Space Grotesk, SIL Open Font License 1.1, served by Google Fonts. -->
+     docs/measurements.md. One job per slide: title, problem, answer, how it works, what makes it different,
+     proof, try it. Fonts: Inter and Space Grotesk, SIL Open Font License 1.1, served by Google Fonts. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
 <style>
-  :root { --k: 1; --gold: #ffc94d; --gold2: #ff9f43; --text: #eef2f8; --muted: #a9b4c8; --line: rgba(255, 255, 255, 0.1); --earth: #6aaef5; }
+  :root { --k: 1; --gold: #ffc94d; --gold2: #ff9f43; --text: #f4f6fb; --soft: #d9dfec; --muted: #aab4c9; }
   * { box-sizing: border-box; }
   html { scroll-snap-type: y mandatory; overflow-y: scroll; scrollbar-width: none; background: #04060b; }
   html::-webkit-scrollbar { display: none; }
   body { margin: 0; color: var(--text); font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
   .slide { position: relative; height: 100vh; height: 100svh; overflow: hidden; scroll-snap-align: start; scroll-snap-stop: always; }
+
+  /* The stage is the page's own sky: night at the top, then the violet, rose and orange of sunrise on the
+     horizon, with the glow of a low Sun. Stars only where the sky is still dark. */
   .stage {
-    position: absolute; left: 50%; top: 50%; width: 1280px; height: 720px; padding: 44px 60px 0;
+    position: absolute; left: 50%; top: 50%; width: 1280px; height: 720px; padding: 46px 64px 0; overflow: hidden;
     transform: translate(-50%, -50%) scale(var(--k)); transform-origin: center;
     background:
-      radial-gradient(1.2px 1.2px at 91px 57px, rgba(255, 250, 235, 0.55), transparent 60%),
-      radial-gradient(1px 1px at 233px 141px, rgba(255, 250, 235, 0.35), transparent 60%),
-      radial-gradient(1.1px 1.1px at 37px 199px, rgba(255, 250, 235, 0.4), transparent 60%),
-      radial-gradient(900px 480px at 92% -6%, rgba(255, 170, 80, 0.13), transparent 70%),
-      linear-gradient(180deg, #06080d 0%, #0a1026 62%, #161a3e 100%);
-    background-size: 263px 263px, 311px 311px, 197px 197px, auto, auto;
-    background-repeat: repeat, repeat, repeat, no-repeat, no-repeat;
+      radial-gradient(560px 190px at 80% 104%, rgba(255, 222, 150, 0.75), rgba(255, 190, 110, 0.25) 55%, transparent 75%),
+      linear-gradient(180deg, #06080d 0%, #0a1026 24%, #171c42 44%, #33295c 60%, #5b3665 73%, #8f4a68 84%, #c26a68 93%, #e9996b 100%);
   }
-  h1, h2, .num, .big { font-family: "Space Grotesk", "Inter", system-ui, sans-serif; }
-  .eyebrow { margin: 0 0 10px; color: var(--gold); font-size: 15px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; }
-  h2 { margin: 0; max-width: 1160px; font-size: 38px; font-weight: 600; line-height: 1.14; letter-spacing: -0.01em; }
+  .stage::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background:
+      radial-gradient(1.3px 1.3px at 91px 57px, rgba(255, 250, 235, 0.7), transparent 60%),
+      radial-gradient(1px 1px at 233px 141px, rgba(255, 250, 235, 0.45), transparent 60%),
+      radial-gradient(1.1px 1.1px at 37px 199px, rgba(255, 250, 235, 0.5), transparent 60%),
+      radial-gradient(1px 1px at 171px 23px, rgba(255, 250, 235, 0.4), transparent 60%);
+    background-size: 263px 263px, 311px 311px, 197px 197px, 149px 149px;
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 35%, transparent 62%);
+    mask-image: linear-gradient(180deg, #000 0%, #000 35%, transparent 62%);
+  }
+  .stage > * { position: relative; }
+
+  h1, h2, .num, .big, .lead { font-family: "Space Grotesk", "Inter", system-ui, sans-serif; }
   p { margin: 0; }
+  .label { margin: 0 0 12px; color: var(--gold); font-size: 16px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+  h2 { margin: 0; max-width: 1150px; font-size: 44px; font-weight: 700; line-height: 1.1; letter-spacing: -0.015em; }
   .accent { background: linear-gradient(90deg, var(--gold), var(--gold2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .muted { color: var(--muted); }
-  .foot { position: absolute; left: 60px; right: 60px; bottom: 22px; display: flex; justify-content: space-between; color: #7f8ba3; font-size: 14px; }
+  .card { border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 16px; background: rgba(7, 10, 24, 0.58); }
+  .shot { display: block; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.2); box-shadow: 0 20px 54px rgba(0, 0, 0, 0.55); }
+  .cols { display: flex; gap: 40px; margin-top: 26px; }
+  .foot { position: absolute; left: 64px; right: 64px; bottom: 20px; display: flex; justify-content: space-between; color: rgba(255, 255, 255, 0.82); font-size: 14px; text-shadow: 0 1px 6px rgba(60, 20, 30, 0.5); }
   /* On screen the buttons at the bottom right give the slide number; on paper the footer does. */
   @media screen { .foot span:last-child { visibility: hidden; } }
-  .shot { display: block; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.14); box-shadow: 0 18px 50px rgba(0, 0, 0, 0.5); }
-  .cols { display: flex; gap: 44px; margin-top: 24px; }
+  a { color: #ffe3a3; text-decoration: none; border-bottom: 1px solid rgba(255, 227, 163, 0.5); }
 
-  /* 1 title */
-  .title h1 { margin: 64px 0 0; font-size: 76px; font-weight: 700; line-height: 1; letter-spacing: -0.02em; }
-  .title .q { margin-top: 24px; max-width: 600px; font-family: "Space Grotesk", sans-serif; font-size: 40px; font-weight: 600; line-height: 1.15; }
-  .title .team { margin-top: 44px; font-size: 22px; line-height: 1.5; }
-  .title .team strong { display: block; color: var(--gold); font-size: 15px; letter-spacing: 0.09em; text-transform: uppercase; }
-  .title .link { margin-top: 30px; font-size: 20px; }
-  a { color: #ffd98a; text-decoration: none; border-bottom: 1px solid rgba(255, 217, 138, 0.45); }
-  .title .shot { position: absolute; right: 60px; top: 122px; width: 440px; height: 440px; }
-  .title .cap { position: absolute; right: 60px; top: 574px; width: 440px; color: var(--muted); font-size: 14.5px; line-height: 1.4; }
+  /* 1 title: the whole story at a glance */
+  .title h1 { margin: 8px 0 0; font-size: 84px; font-weight: 700; line-height: 1; letter-spacing: -0.025em; }
+  .title .q { margin-top: 14px; font-family: "Space Grotesk", sans-serif; font-size: 32px; font-weight: 600; line-height: 1.18; }
+  .glance { display: grid; gap: 10px; width: 690px; margin-top: 30px; }
+  .glance div { display: grid; grid-template-columns: 118px 1fr; gap: 16px; align-items: baseline; padding: 13px 18px; }
+  .glance b { color: var(--gold); font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; }
+  .glance span { color: var(--text); font-size: 19px; line-height: 1.36; }
+  .team { margin-top: 26px; font-size: 20px; }
+  .team b { margin-right: 12px; color: var(--gold); font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; }
+  .title .map { position: absolute; right: 64px; top: 92px; width: 400px; height: 400px; }
+  .title .answer { position: absolute; right: 150px; top: 440px; width: 380px; border-radius: 10px; }
+  .title .cap { position: absolute; right: 64px; top: 560px; width: 400px; color: rgba(255, 255, 255, 0.86); font-size: 14.5px; line-height: 1.4; text-align: right; text-shadow: 0 1px 6px rgba(40, 15, 30, 0.6); }
 
   /* 2 the problem */
-  .facts { flex: 0 0 560px; display: grid; gap: 14px; align-content: start; }
-  .fact { display: grid; grid-template-columns: 150px 1fr; gap: 18px; align-items: center; padding: 14px 20px; border: 1px solid var(--line); border-radius: 14px; background: rgba(255, 255, 255, 0.045); }
-  .fact .num { color: var(--gold); font-size: 44px; font-weight: 700; line-height: 1; letter-spacing: -0.02em; }
-  .fact p { color: #d5dcea; font-size: 18px; line-height: 1.35; }
-  .pic { flex: 1; }
-  .pic .cap { margin-top: 10px; color: var(--muted); font-size: 15px; line-height: 1.4; }
-  .gap { margin-top: 22px; color: #d5dcea; font-size: 20px; }
-  .gap strong { color: var(--gold); font-weight: 600; }
+  .facts { flex: 0 0 590px; display: grid; gap: 14px; align-content: start; }
+  .fact { display: grid; grid-template-columns: 168px 1fr; gap: 18px; align-items: center; padding: 16px 22px; }
+  .fact .num { color: var(--gold); font-size: 52px; font-weight: 700; line-height: 1; letter-spacing: -0.02em; }
+  .fact p { color: var(--soft); font-size: 19px; line-height: 1.34; }
+  .pic .cap { margin-top: 10px; color: rgba(255, 255, 255, 0.88); font-size: 15px; line-height: 1.4; text-shadow: 0 1px 6px rgba(40, 15, 30, 0.6); }
+  .punch { margin-top: 20px; font-family: "Space Grotesk", sans-serif; font-size: 23px; font-weight: 600; text-shadow: 0 1px 8px rgba(40, 15, 30, 0.55); }
 
-  /* 3 the tool */
-  .steps { flex: 1; display: grid; gap: 18px; align-content: center; margin: 0; padding: 0; list-style: none; }
-  .steps li { display: grid; grid-template-columns: 44px 1fr; gap: 16px; align-items: start; font-size: 21px; line-height: 1.34; color: #dfe5f0; }
-  .steps b { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: rgba(255, 201, 77, 0.14); color: var(--gold); font-family: "Space Grotesk", sans-serif; font-size: 20px; }
-  .steps small { display: block; margin-top: 4px; color: var(--muted); font-size: 16px; }
+  /* 3 the answer */
+  .answerCard { width: 1152px; margin-top: 34px; border-radius: 12px; }
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 26px; }
+  .three div { padding: 22px 24px; }
+  .three h3 { margin: 0 0 8px; color: var(--gold); font-family: "Space Grotesk", sans-serif; font-size: 26px; font-weight: 600; }
+  .three p { color: var(--soft); font-size: 20px; line-height: 1.38; }
+  .note { margin-top: 22px; color: rgba(255, 255, 255, 0.92); font-size: 18.5px; line-height: 1.45; text-shadow: 0 1px 6px rgba(40, 15, 30, 0.6); }
 
-  /* 4 the map */
-  .big { color: var(--gold); font-size: 76px; font-weight: 700; line-height: 1; letter-spacing: -0.02em; }
-  .mapText { flex: 1; display: grid; gap: 18px; align-content: center; font-size: 21px; line-height: 1.38; color: #dfe5f0; }
+  /* 4 how it works */
+  .steps { flex: 1; display: grid; gap: 12px; align-content: start; margin: 0; padding: 0; list-style: none; }
+  .steps li { display: grid; grid-template-columns: 46px 1fr; gap: 16px; align-items: center; padding: 13px 18px; }
+  .steps b { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: rgba(255, 201, 77, 0.16); color: var(--gold); font-family: "Space Grotesk", sans-serif; font-size: 21px; }
+  .steps strong { display: block; font-family: "Space Grotesk", sans-serif; font-size: 21px; font-weight: 600; }
+  .steps span span { display: block; margin-top: 3px; color: var(--soft); font-size: 16.5px; line-height: 1.35; }
+
+  /* 5 what makes it different */
+  .big { color: var(--gold); font-size: 84px; font-weight: 700; line-height: 0.95; letter-spacing: -0.03em; }
+  .mapText { flex: 1; display: grid; gap: 14px; align-content: start; }
+  .mapText .lead { font-size: 24px; font-weight: 600; line-height: 1.25; }
+  .mapText p { color: var(--soft); font-size: 19px; line-height: 1.4; }
   .legend { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 15px; }
-  .legend i { flex: 0 0 240px; height: 12px; border-radius: 6px; background: linear-gradient(90deg, rgb(24, 28, 66), rgb(76, 40, 120), rgb(168, 58, 110), rgb(244, 128, 64), rgb(255, 236, 150)); }
+  .legend i { flex: 0 0 230px; height: 12px; border-radius: 6px; background: linear-gradient(90deg, rgb(24, 28, 66), rgb(76, 40, 120), rgb(168, 58, 110), rgb(244, 128, 64), rgb(255, 236, 150)); }
+  .which { padding: 14px 18px; }
+  .which b { display: block; margin-bottom: 6px; color: var(--gold); font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; }
+  .which p { font-size: 18px; }
+  .which p + p { margin-top: 4px; }
+  .which strong { color: #fff; }
 
-  /* 5 aim or timing */
-  .case { margin-top: 20px; }
-  .case .where { color: var(--gold); font-size: 15px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
-  .case .shot { width: 1160px; margin-top: 8px; border-radius: 10px; }
-  .case .say { margin-top: 10px; font-size: 21px; color: #dfe5f0; }
-  .case .say strong { color: #fff; }
-
-  /* 6 checked */
+  /* 6 the proof */
   .proofs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 24px; }
-  .proofs div { padding: 16px 20px; border: 1px solid var(--line); border-radius: 14px; background: rgba(255, 255, 255, 0.045); }
-  .proofs .num { color: var(--gold); font-size: 42px; font-weight: 700; line-height: 1.05; letter-spacing: -0.02em; }
-  .proofs p { margin-top: 6px; color: #d5dcea; font-size: 17px; line-height: 1.35; }
-  .checked .shot { width: 1160px; margin-top: 18px; border-radius: 10px; }
-  .checked .also { margin-top: 14px; color: #d5dcea; font-size: 17.5px; line-height: 1.45; }
+  .proofs div { padding: 16px 22px; }
+  .proofs .num { color: var(--gold); font-size: 48px; font-weight: 700; line-height: 1.05; letter-spacing: -0.02em; }
+  .proofs p { margin-top: 6px; color: var(--soft); font-size: 17.5px; line-height: 1.36; }
+  .table { width: 1152px; margin-top: 16px; border-radius: 10px; }
 
-  /* 7 who and next */
-  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 26px; }
-  .three div { padding: 20px 22px; border: 1px solid var(--line); border-radius: 14px; background: rgba(255, 255, 255, 0.045); }
-  .three h3 { margin: 0 0 10px; color: var(--gold); font-family: "Space Grotesk", sans-serif; font-size: 22px; font-weight: 600; }
-  .three ul { margin: 0; padding: 0 0 0 20px; color: #dfe5f0; font-size: 18px; line-height: 1.42; }
-  .three li + li { margin-top: 6px; }
-  .end { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 30px; }
-  .end .try { font-family: "Space Grotesk", sans-serif; font-size: 30px; font-weight: 600; line-height: 1.3; }
-  .end .try small { display: block; color: var(--muted); font-family: "Inter", sans-serif; font-size: 16px; font-weight: 400; }
-  .end .who { text-align: right; font-size: 19px; line-height: 1.5; }
-  .end .who strong { display: block; color: var(--gold); font-size: 15px; letter-spacing: 0.09em; text-transform: uppercase; }
+  /* 7 try it */
+  .try { display: flex; gap: 34px; align-items: center; margin-top: 30px; }
+  .try img { width: 190px; height: 190px; border-radius: 14px; border: 6px solid #fff; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45); }
+  .try .url { font-family: "Space Grotesk", sans-serif; font-size: 38px; font-weight: 700; line-height: 1.2; }
+  .try .sub { margin-top: 12px; color: var(--soft); font-size: 19px; line-height: 1.45; }
+  .last { display: grid; grid-template-columns: 1.1fr 1fr 1.1fr; gap: 16px; margin-top: 30px; }
+  .last div { padding: 16px 20px; }
+  .last h3 { margin: 0 0 6px; color: var(--gold); font-family: "Space Grotesk", sans-serif; font-size: 20px; font-weight: 600; }
+  .last p { color: var(--soft); font-size: 17px; line-height: 1.4; }
 
   /* moving between slides */
-  .ctl { position: fixed; right: 16px; bottom: 14px; z-index: 5; display: flex; align-items: center; gap: 8px; padding: 6px 8px; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 999px; background: rgba(6, 8, 13, 0.72); color: #c9d2e3; font-size: 13px; }
-  .ctl button { width: 30px; height: 30px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, 0.08); color: #eef2f8; font-size: 17px; line-height: 1; cursor: pointer; }
-  .ctl button:hover { background: rgba(255, 255, 255, 0.18); }
-  .ctl a { margin: 0 4px 0 6px; border: 0; color: #c9d2e3; }
+  .ctl { position: fixed; right: 16px; bottom: 14px; z-index: 5; display: flex; align-items: center; gap: 8px; padding: 6px 8px; border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 999px; background: rgba(6, 8, 13, 0.74); color: #d5dcea; font-size: 13px; }
+  .ctl button { width: 30px; height: 30px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, 0.1); color: #f4f6fb; font-size: 17px; line-height: 1; cursor: pointer; }
+  .ctl button:hover { background: rgba(255, 255, 255, 0.2); }
+  .ctl a { margin: 0 4px 0 6px; border: 0; color: #d5dcea; }
 
   /* printing or saving as PDF: one slide per page, at full size */
   @page { size: 1280px 720px; margin: 0; }
   @media print {
     html { scroll-snap-type: none; overflow: visible; }
     .slide { width: 1280px; height: 720px; break-after: page; }
-    .stage { position: relative; left: 0; top: 0; transform: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .stage { left: 0; top: 0; transform: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     .ctl { display: none; }
   }
 </style>
@@ -122,140 +142,128 @@
 <main>
   <section class="slide" aria-label="Slide 1 of 7: title">
     <div class="stage title">
-      <p class="eyebrow">NASA Space Apps Challenge 2026 · Lunar Landing Site Navigator</p>
+      <p class="label">NASA Space Apps Challenge 2026 · Lunar Landing Site Navigator</p>
       <h1>Forgiving Ground</h1>
       <p class="q">If the landing slips, will your lander <span class="accent">survive?</span></p>
-      <p class="team"><strong>Team Kızıl Börü</strong>Kadir Can Yıldırım<br>Mina Yırtıcı</p>
-      <p class="link">Try it: <a href="https://kadircanyildirm-crypto.github.io/kizil-boru/">kadircanyildirm-crypto.github.io/kizil-boru</a></p>
-      <img class="shot" src="slides/map.jpg" alt="The forgiveness map around the Moon's south pole: a few bright spots on crater rims in a dark field.">
-      <p class="cap">The forgiveness map around the south pole, from the tool. Bright ground survives more of a year's landing days.</p>
-      <div class="foot"><span>Forgiving Ground · Team Kızıl Börü</span><span>1 / 7</span></div>
+      <div class="glance">
+        <div class="card"><b>Problem</b><span>Moon landings slip by days and miss by hundreds of metres. Near the south pole, that can leave a lander in the dark.</span></div>
+        <div class="card"><b>Our answer</b><span>One web page that says yes or no for any place and date, and how far the plan can slip.</span></div>
+        <div class="card"><b>How</b><span>NASA's ephemeris and terrain maps, computed in the browser, checked against NASA's own numbers.</span></div>
+      </div>
+      <p class="team"><b>Team Kızıl Börü</b>Kadir Can Yıldırım · Mina Yırtıcı</p>
+      <img class="shot map" src="slides/map.jpg" alt="The forgiveness map around the Moon's south pole: a few bright spots on crater rims in a dark field.">
+      <img class="shot answer" src="slides/answer-mouton.jpg" alt="The tool's answer for Mons Mouton: yes, it survives; the landing can slip 1 day early, 12 days late.">
+      <p class="cap">From the tool: the forgiveness map of the south pole, and its answer for a landing on Mons Mouton.</p>
+      <div class="foot"><span>kadircanyildirm-crypto.github.io/kizil-boru</span><span>1 / 7</span></div>
     </div>
   </section>
 
   <section class="slide" aria-label="Slide 2 of 7: the problem">
     <div class="stage">
-      <p class="eyebrow">The problem</p>
-      <h2>Landings slip. Near the south pole, a slip can end the mission.</h2>
+      <p class="label">The problem</p>
+      <h2>A hundred metres or a single day can decide the mission</h2>
       <div class="cols">
         <div class="facts">
-          <div class="fact"><span class="num">1.6°</span><p>is the highest the Sun climbs at the pole. A 50 m hill throws a shadow nearly 2 km long.</p></div>
-          <div class="fact"><span class="num">100 m</span><p>from a sunlit spot on Shackleton's rim, a 14 day mission faces more than 7 days of darkness.</p></div>
-          <div class="fact"><span class="num">1 day</span><p>early is all a 14 day lander on Mons Mouton can arrive and still survive. Two days early, it does not.</p></div>
+          <div class="fact card"><span class="num">1.6°</span><p>is as high as the Sun climbs at the pole. A 50 m hill casts a shadow nearly 2 km long.</p></div>
+          <div class="fact card"><span class="num">100 m</span><p>from a sunlit spot on Shackleton's rim, a 14 day mission faces more than 7 days of darkness.</p></div>
+          <div class="fact card"><span class="num">1 day</span><p>early is all a 14 day lander can reach Mons Mouton and still survive. Two days early, it does not.</p></div>
         </div>
         <div class="pic">
-          <img class="shot" src="slides/sky.jpg" width="500" alt="The horizon all the way round from Shackleton's rim on 10 December 2026: the Sun's path skims just above the hills, the Earth is below them.">
-          <p class="cap">From the tool: the whole horizon seen from Shackleton's rim on 10 Dec 2026, with the Sun's and the Earth's paths for the next month.</p>
+          <img class="shot" src="slides/sky.jpg" width="506" alt="The horizon all the way round from Shackleton's rim on 10 December 2026: the Sun's path skims just above the hills, the Earth is below them.">
+          <p class="cap">From the tool: the whole horizon seen from Shackleton's rim. The Sun skims the hills for a month; the Earth is hidden.</p>
         </div>
       </div>
-      <p class="gap">Tools that show one place at one time exist. <strong>Checking a plan that has shifted takes run after run.</strong></p>
+      <p class="punch">Today's tools show one place at one time. Every change of plan means starting over.</p>
       <div class="foot"><span>Forgiving Ground · Team Kızıl Börü</span><span>2 / 7</span></div>
     </div>
   </section>
 
-  <section class="slide" aria-label="Slide 3 of 7: the tool">
+  <section class="slide" aria-label="Slide 3 of 7: our answer">
     <div class="stage">
-      <p class="eyebrow">What we built</p>
-      <h2>One page that answers yes or no, with the margin</h2>
-      <div class="cols">
-        <img class="shot" src="slides/tool-first.jpg" width="664" alt="The tool: place, date and survival limit at the top, the answer below them, then the forgiveness map and the horizon panorama.">
-        <ol class="steps">
-          <li><b>1</b><span>Pick a place, a date and how long the lander lasts without sunlight.<small>17 listed sites or any point near the pole. Limits from NASA documents.</small></span></li>
-          <li><b>2</b><span>Read the answer: yes or no, and how many days early or late and how many metres off it can land.</span></li>
-          <li><b>3</b><span>See why: the Sun and the Earth over the real horizon, with the time left to sunset and Earthrise.</span></li>
-          <li><b>4</b><span>Compare sites and dates side by side, or share one as a link.</span></li>
-        </ol>
+      <p class="label">Our answer</p>
+      <h2>Ask once. Get a yes or no, and how far the plan can slip.</h2>
+      <img class="shot answerCard" src="slides/card-mouton.jpg" alt="The answer for a 14 day mission on Mons Mouton on 10 December 2026: yes, it survives; the landing can slip 1 day early, 12 days late; all 56 spots tested up to 1 km from the target still work; the biggest risk is the landing date.">
+      <div class="three">
+        <div class="card"><h3>Days of margin</h3><p>How many days early or late the landing can be before the lander fails.</p></div>
+        <div class="card"><h3>Metres of margin</h3><p>How far off target it can come down. Up to 56 nearby spots are tested.</p></div>
+        <div class="card"><h3>The biggest risk</h3><p>Whether the date, the aim or the terrain map moves the answer most.</p></div>
       </div>
+      <p class="note">Pick any of 17 listed sites or any point near the pole, a date, and how long the lander lasts without sunlight: 50, 85 or 150 hours, from NASA documents, or your own number.</p>
       <div class="foot"><span>Forgiving Ground · Team Kızıl Börü</span><span>3 / 7</span></div>
     </div>
   </section>
 
-  <section class="slide" aria-label="Slide 4 of 7: the forgiveness map">
+  <section class="slide" aria-label="Slide 4 of 7: how it works">
     <div class="stage">
-      <p class="eyebrow">The forgiveness map</p>
-      <h2>Which ground forgives a slip?</h2>
+      <p class="label">How it works</p>
+      <h2>NASA data in, a clear answer out, all in your browser</h2>
       <div class="cols">
-        <img class="shot" src="slides/map.jpg" width="490" height="490" alt="The forgiveness map of the 80 km square around the south pole, with Shackleton crater at the centre.">
-        <div class="mapText">
-          <p>Every 250 m around the pole: on how many of a year's landing days does the lander survive?</p>
-          <div class="legend"><span>no landing day</span><i></i><span>every landing day</span></div>
-          <p><span class="big">0.38 km²</span></p>
-          <p>of 6,400 km² lets a 14 day lander that survives 150 hours of darkness live through 9 in 10 landing days. If the landing can be 250 m off, no spot does.</p>
-          <p class="muted" style="font-size: 16.5px">128,000 spots around the pole and on Mons Mouton, for three mission lengths and three survival limits. NASA's site selection favours places robust to timing (George et al., NTRS 20250011660).</p>
-        </div>
+        <img class="shot" src="slides/tool-first.jpg" width="576" alt="The tool: place, date and survival limit at the top, the answer below them, then the forgiveness map and the horizon panorama.">
+        <ol class="steps">
+          <li class="card"><b>1</b><span><strong>Where are the Sun and the Earth?</strong><span>JPL's DE440 ephemeris, read with NASA's SPICE toolkit.</span></span></li>
+          <li class="card"><b>2</b><span><strong>What does the horizon hide?</strong><span>NASA LOLA terrain: the real horizon, all the way round.</span></span></li>
+          <li class="card"><b>3</b><span><strong>What if the plan shifts?</strong><span>The mission is rerun for 60 other landing days and up to 56 nearby spots.</span></span></li>
+          <li class="card"><b>4</b><span><strong>Which ground forgives?</strong><span>A year of landing days at 128,000 spots, drawn as a map.</span></span></li>
+        </ol>
       </div>
       <div class="foot"><span>Forgiving Ground · Team Kızıl Börü</span><span>4 / 7</span></div>
     </div>
   </section>
 
-  <section class="slide" aria-label="Slide 5 of 7: aim or timing">
+  <section class="slide" aria-label="Slide 5 of 7: what makes it different">
     <div class="stage">
-      <p class="eyebrow">Aim or timing?</p>
-      <h2>The page says which miss to worry about</h2>
-      <p class="muted" style="margin-top: 10px; font-size: 18px">The same mission at two places, landing on 10 Dec 2026: 14 days, survives 150 hours of darkness.</p>
-      <div class="case">
-        <p class="where">Shackleton's rim</p>
-        <img class="shot" src="slides/card-shackleton.jpg" alt="The answer for Shackleton's rim: yes, it survives; the landing can slip 30 days early, 30 days late or more; at least one spot within 100 m of the target does not work.">
-        <p class="say"><strong>Timing forgives, aim does not.</strong> Any date within a month works. A spot within 100 m does not.</p>
-      </div>
-      <div class="case">
-        <p class="where">Mons Mouton, where IM-2 Athena landed</p>
-        <img class="shot" src="slides/card-mouton.jpg" alt="The answer for Mons Mouton: yes, it survives; the landing can slip 1 day early, 12 days late; all 56 spots tested up to 1 km from the target still work.">
-        <p class="say"><strong>Aim forgives, timing does not.</strong> A kilometre off target still works. Two days early does not.</p>
+      <p class="label">What makes it different</p>
+      <h2>It maps the ground that forgives a slip</h2>
+      <div class="cols">
+        <img class="shot" src="slides/map.jpg" width="452" height="452" alt="The forgiveness map of the 80 km square around the south pole, with Shackleton crater at the centre.">
+        <div class="mapText">
+          <p class="lead">Every 250 m around the pole: on how many of a year's landing days does the lander survive?</p>
+          <div class="legend"><span>no landing day</span><i></i><span>every landing day</span></div>
+          <p><span class="big">0.38 km²</span></p>
+          <p>of 6,400 km² lets a 14 day lander that survives 150 hours of darkness live through 9 in 10 landing days. Allow a 250 m landing error and no spot does.</p>
+          <div class="which card">
+            <b>And it says which miss matters</b>
+            <p><strong>Shackleton's rim:</strong> any date within a month works. A spot 100 m away does not.</p>
+            <p><strong>Mons Mouton:</strong> a kilometre off still works. Two days early does not.</p>
+          </div>
+        </div>
       </div>
       <div class="foot"><span>Forgiving Ground · Team Kızıl Börü</span><span>5 / 7</span></div>
     </div>
   </section>
 
-  <section class="slide" aria-label="Slide 6 of 7: checked against NASA">
-    <div class="stage checked">
-      <p class="eyebrow">The proof</p>
-      <h2>Checked against NASA numbers and a real mission</h2>
+  <section class="slide" aria-label="Slide 6 of 7: the proof">
+    <div class="stage">
+      <p class="label">The proof</p>
+      <h2>Every number is checked against NASA</h2>
       <div class="proofs">
-        <div><span class="num">0.0002°</span><p>largest gap from the JPL Horizons System, in 6,430 directions of the Sun and the Earth</p></div>
-        <div><span class="num">0.2 points</span><p>largest gap from a published study of the best lit ridges, at 3 of its 4 points</p></div>
-        <div><span class="num">1 minute</span><p>largest gap from the eclipse times Firefly published for Blue Ghost Mission 1</p></div>
+        <div class="card"><span class="num">0.0002°</span><p>largest gap from the JPL Horizons System, in 6,430 directions of the Sun and the Earth</p></div>
+        <div class="card"><span class="num">0.2 points</span><p>largest gap from a published study of the best lit ridges, at 3 of its 4 points</p></div>
+        <div class="card"><span class="num">1 minute</span><p>largest gap from the eclipse times Firefly published for Blue Ghost Mission 1</p></div>
       </div>
-      <img class="shot" src="slides/checks-ridges.jpg" alt="From the checks page: average illumination, visibility of the Sun and longest time in shadow at four ridge points, published values beside ours.">
-      <p class="also">The page also checks itself: its numbers and sentences agree with the engine in 336 of 336 checks, its pictures in 130 of 130. NASA data: JPL DE440 ephemeris, LOLA terrain, LROC lander coordinates, JPL Horizons.</p>
+      <img class="shot table" src="slides/checks-ridges.jpg" alt="From the checks page: average illumination, visibility of the Sun and longest time in shadow at four ridge points, published values beside ours.">
+      <p class="note">The page checks itself too: 336 of 336 numbers and 130 of 130 pictures agree with the engine. NASA data: JPL DE440, LOLA terrain, LROC lander coordinates, JPL Horizons.</p>
       <div class="foot"><span>Forgiving Ground · Team Kızıl Börü</span><span>6 / 7</span></div>
     </div>
   </section>
 
-  <section class="slide" aria-label="Slide 7 of 7: who it helps and what is next">
+  <section class="slide" aria-label="Slide 7 of 7: try it">
     <div class="stage">
-      <p class="eyebrow">Who it helps, and what is next</p>
-      <h2>For planners, teachers and anyone curious</h2>
-      <div class="three">
+      <p class="label">Try it</p>
+      <h2>Free, open source, and one click away</h2>
+      <div class="try">
+        <img src="slides/qr-tool.png" alt="QR code for kadircanyildirm-crypto.github.io/kizil-boru">
         <div>
-          <h3>Who it helps</h3>
-          <ul>
-            <li>Mission planners weighing sites and dates when the schedule moves.</li>
-            <li>Teachers, students and the public, to see why the pole is so hard.</li>
-            <li>Free, in a browser, nothing to install.</li>
-          </ul>
-        </div>
-        <div>
-          <h3>How it is built</h3>
-          <ul>
-            <li>JPL DE440 ephemeris and NASA LOLA terrain, computed in the browser.</li>
-            <li>Open source, MIT licence.</li>
-            <li>Made with AI assistance (Claude), these slides too. Disclosed in AI_USE.md.</li>
-          </ul>
-        </div>
-        <div>
-          <h3>What is next</h3>
-          <ul>
-            <li>More regions beyond the pole and Mons Mouton.</li>
-            <li>Relay satellites, not only a direct link to Earth.</li>
-            <li>Finer terrain maps.</li>
-          </ul>
+          <p class="url"><a href="https://kadircanyildirm-crypto.github.io/kizil-boru/">kadircanyildirm-crypto.github.io/kizil-boru</a></p>
+          <p class="sub">Runs in any browser, with nothing to install and no account.<br>Code: <a href="https://github.com/kadircanyildirm-crypto/kizil-boru">github.com/kadircanyildirm-crypto/kizil-boru</a>, MIT licence.</p>
         </div>
       </div>
-      <div class="end">
-        <p class="try"><small>Try it</small><a href="https://kadircanyildirm-crypto.github.io/kizil-boru/">kadircanyildirm-crypto.github.io/kizil-boru</a><small style="margin-top: 8px">Code: <a href="https://github.com/kadircanyildirm-crypto/kizil-boru">github.com/kadircanyildirm-crypto/kizil-boru</a></small></p>
-        <p class="who"><strong>Team Kızıl Börü</strong>Kadir Can Yıldırım<br>Mina Yırtıcı</p>
+      <div class="last">
+        <div class="card"><h3>Who it helps</h3><p>Mission planners when the schedule moves. Teachers, students and anyone curious why the pole is so hard.</p></div>
+        <div class="card"><h3>What is next</h3><p>More regions, relay satellites as well as a direct link, finer terrain maps.</p></div>
+        <div class="card"><h3>How it was made</h3><p>In two days, with AI assistance (Claude), these slides too. It is all disclosed in AI_USE.md.</p></div>
       </div>
+      <p class="team"><b>Team Kızıl Börü</b>Kadir Can Yıldırım · Mina Yırtıcı</p>
       <div class="foot"><span>NASA Space Apps Challenge 2026 · Lunar Landing Site Navigator</span><span>7 / 7</span></div>
     </div>
   </section>
