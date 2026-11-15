@@ -145,13 +145,15 @@ Mons Mouton a kilometre barely matters but landing two days early does.
 
 JavaScript (ES modules, Canvas), HTML and CSS for the page, with no third party
 library; the fonts Inter and Space Grotesk (SIL Open Font License) from Google Fonts. Python with NumPy, SpiceyPy, Rasterio (GDAL), Numba and Pillow to prepare
-the data. 31 automated tests in Node.js. AI assistance: Claude (Anthropic); see
-the next field and `AI_USE.md`, published with the page
-(https://kadircanyildirm-crypto.github.io/kizil-boru/AI_USE.md).
+the data. 31 automated tests in Node.js. AI: Claude (Anthropic), used heavily.
+What it did is stated in the next section and, in full, in `AI_USE.md`, published
+with the page (https://kadircanyildirm-crypto.github.io/kizil-boru/AI_USE.md).
 
 ### Who did what
 
-All code and data in the project were made during the hackathon.
+All code and data in the project were made during the hackathon. Almost all of
+the code was written by the AI, under the team's direction, and every source
+file says so in its first lines.
 
 The question at the centre of the project came from Kadir Can Yıldırım, while
 reading NASA reports and papers on lunar polar lighting and landing sites: what
