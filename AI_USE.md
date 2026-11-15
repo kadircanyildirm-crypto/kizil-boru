@@ -7,7 +7,7 @@ We used AI heavily, and we want that to be easy to see.
 
 ## Tool
 
-- Claude (Anthropic), model Claude Fable 5.2, used through the Claude Code command
+- Claude (Anthropic), models Claude Opus 5.5 and Claude Fable 5.2, used through the Claude Code command
   line tool on the team owner's computer.
 
 ## What the AI did
