@@ -54,7 +54,7 @@ function paintRow(ctx, sc, row, x0, y, w, rowH) {
  */
 export function drawTimeline(canvas, sc, sum, cursorT) {
   const [ctx, W, H] = fitCanvas(canvas);
-  const padL = 96;
+  const padL = 110; // room for the longest row name, "No Sun, no Earth"
   const padR = 12;
   const padT = 22;
   const rowH = 24;
