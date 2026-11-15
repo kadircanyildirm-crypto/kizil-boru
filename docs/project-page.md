@@ -191,5 +191,8 @@ repository describes it in full.
 - Firefly Aerospace, Blue Ghost Mission 1 live updates: touchdown time, eclipse
   times, hours of daylight.
 - USGS Gazetteer of Planetary Nomenclature: centre of Reiner Gamma.
-- Software: Python, NumPy, SpiceyPy, Rasterio and GDAL, Numba, Pillow, Node.js.
+- Software: Python, NumPy, SpiceyPy, Rasterio and GDAL, Numba, Pillow, Node.js;
+  PyMuPDF and the qrcode library for the slides.
+- The team's wolf logo on the first slide: made by the team with an AI image tool
+  before the hackathon, not for Space Apps; marked "AI-generated" on the slide.
 - The full list with addresses and licences is `SOURCES.md` in the repository.
