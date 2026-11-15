@@ -22,9 +22,8 @@ from PIL import Image
 CHROME = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
 PAGE = "http://localhost:8137/slides.html?still#{n}"
 TOOL = "https://kadircanyildirm-crypto.github.io/kizil-boru/"
-CODE = "https://github.com/kadircanyildirm-crypto/kizil-boru"
-# Clickable areas on slide 7, in slide pixels (1280 by 720): the address, the code link, the QR code.
-LINKS = {7: [((276, 196, 1091, 248), TOOL), ((335, 287, 738, 311), CODE), ((64, 166, 242, 344), TOOL)]}
+# Clickable areas on slide 7, in slide pixels (1280 by 720): the address and the QR code.
+LINKS = {7: [((350, 299, 1197, 353), TOOL), ((76, 236, 306, 466), TOOL)]}
 
 out = Path(__file__).resolve().parent.parent / "slides.pdf"
 doc = pymupdf.open()
