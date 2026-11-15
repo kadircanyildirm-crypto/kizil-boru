@@ -752,7 +752,7 @@ async function checkAround() {
       const p = unproject(x, y);
       let hz;
       try {
-        hz = await terrainHorizon(terrain, p.lat, p.lon, state.heightM, 360);
+        hz = await spotHorizon(terrain, p.lat, p.lon);
       } catch {
         cells.push(null);
         continue;
@@ -864,6 +864,32 @@ function drawMap() {
 
 let marginRun = 0;
 
+/** Give the page a turn to draw and to take clicks. A message, not a timer: timers slow down in hidden tabs. */
+const breathe = () =>
+  new Promise((resolve) => {
+    const ch = new MessageChannel();
+    ch.port1.onmessage = () => {
+      ch.port1.close();
+      resolve();
+    };
+    ch.port2.postMessage(0);
+  });
+
+/** Horizons of landing spots already worked out: they depend on the place and the height, not on the date. */
+const spotHorizons = new Map();
+
+/** The horizon of one landing spot, from the terrain; remembered, with a pause before it is worked out. */
+async function spotHorizon(terrain, lat, lon) {
+  const key = `${lat.toFixed(6)},${lon.toFixed(6)},${state.heightM}`;
+  if (spotHorizons.has(key)) return spotHorizons.get(key);
+  await breathe();
+  const h = await terrainHorizon(terrain, lat, lon, state.heightM, 360);
+  const hz = { groundM: h.groundM, horizonDeg: h.horizonDeg, heightM: state.heightM };
+  if (spotHorizons.size > 600) spotHorizons.clear();
+  spotHorizons.set(key, hz);
+  return hz;
+}
+
 function dayWord(n) {
   return `${n} day${n === 1 ? '' : 's'}`;
 }
@@ -948,10 +974,11 @@ async function renderMargins() {
   if (!canLanding) return;
   const terrain = await getTerrain();
   if (!terrain || run !== marginRun) return;
+  // The landing spots are worked out one at a time with a pause before each half, so the page keeps
+  // drawing and taking clicks; as one unbroken task the check froze the page for seconds.
   const horizonAt = async (lat, lon) => {
     try {
-      const h = await terrainHorizon(terrain, lat, lon, state.heightM, 360);
-      return { groundM: h.groundM, horizonDeg: h.horizonDeg, heightM: state.heightM };
+      return await spotHorizon(terrain, lat, lon);
     } catch {
       return null;
     }
@@ -960,6 +987,7 @@ async function renderMargins() {
   try {
     lm = await landingMargin(state.eph, def, state.t0, mission, state.limitH, mode, state.rules, horizonAt, project, unproject, {
       shouldStop: () => run !== marginRun,
+      pause: breathe,
     });
   } catch (err) {
     console.warn('landing margin could not be computed', err);

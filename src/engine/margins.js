@@ -100,6 +100,8 @@ export async function landingMargin(eph, def, t0, missionS, limitH, mode, rules,
         const p = unproject(px, py);
         const hz = await horizonAt(p.lat, p.lon);
         if (!hz) return { marginM, firstFailM, tested, values, incomplete: true };
+        // The caller may ask for a pause here, so a page can draw between the two heavy halves of a spot.
+        if (opts.pause) await opts.pause();
         const site = makeSite(p.lat, p.lon, hz.groundM, hz.heightM);
         const horizon = new Horizon(hz.horizonDeg);
         const sc = scan(eph, site, horizon, t0, t0 + missionS, stepS, rules);
