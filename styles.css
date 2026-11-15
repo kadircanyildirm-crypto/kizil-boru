@@ -654,3 +654,15 @@ select { max-width: 100%; }
 .tabPanel .states .card .detail, .tabPanel .states .card .next { grid-column: 1 / -1; min-height: 0; }
 .tabPanel .states .card .detail { margin-top: 4px; font-size: 12px; }
 .tabPanel .states .card .next { margin-top: 4px; font-size: 12.5px; }
+
+/* The map and the panorama share one panel, split by a thin line, instead of standing as two boxes. */
+.toolTop { padding: 18px 20px; border: 1px solid var(--panel-edge); border-radius: var(--radius); background: linear-gradient(180deg, var(--panel-top), var(--panel)); box-shadow: 0 12px 32px rgba(2, 6, 20, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.06); }
+.toolTop .panel { padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+@media (min-width: 1100px) {
+  .answerCol { padding-left: 20px; border-left: 1px solid var(--line); }
+}
+@media (max-width: 1099px) {
+  .answerCol { padding-top: 18px; border-top: 1px solid var(--line); }
+}
+.toolTop:has(> #pickerPanel[hidden]) { grid-template-columns: minmax(0, 1fr); }
+.toolTop:has(> #pickerPanel[hidden]) .answerCol { padding: 0; border: 0; }

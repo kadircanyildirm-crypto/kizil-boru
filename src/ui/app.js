@@ -1095,7 +1095,7 @@ function bind() {
   });
 
   // The site picker.
-  const mapHint = 'Move over the map to read coordinates.';
+  const mapHint = 'Click the map to land anywhere; move over it to read coordinates.';
   $('mapHover').textContent = mapHint;
   $('map').addEventListener('pointermove', (e) => {
     if (!state.map) return;
