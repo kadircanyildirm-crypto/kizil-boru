@@ -87,10 +87,3 @@ The page itself uses no third party library. Its two fonts load from Google Font
 - Heights are above a sphere of 1737.4 km.
 - "Sun up" by default means any part of the solar disc is above the terrain, the
   definition NASA's illumination maps use. The page lets you change it.
-
-## Material prepared before the hackathon
-
-The rules allow studying the topic before the start. We read NASA reports and
-papers and wrote study notes and small learning exercises. None of that code is
-in this repository. Sources that shaped a statement or a number in the project
-are listed above.

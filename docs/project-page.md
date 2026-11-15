@@ -146,10 +146,10 @@ library; the fonts Inter and Space Grotesk (SIL Open Font License) from Google F
 the data. 30 automated tests in Node.js. AI assistance: Claude (Anthropic); see
 the next field and `AI_USE.md` in the repository.
 
-### Before and during the hackathon
+### Who did what
 
-Before the event we studied the topic, as the rules allow. All code and data in
-the project were made during the hackathon; the repository history shows it.
+All code and data in the project were made during the hackathon; the repository
+history shows it.
 
 The question at the centre of the project came from Kadir Can Yıldırım, while
 reading NASA reports and papers on lunar polar lighting and landing sites: what

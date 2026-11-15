@@ -66,7 +66,7 @@ come from her review.
 
 **How we checked the AI's work.**
 
-- A rule set before the start: every number is produced again during the hackathon and
+- A rule the team set: every number is produced again during the hackathon and
   compared with an independent source, and every statement taken from a source is read at
   that source. The validation table on the page is the result.
 - By hand: we used the tool site by site and date by date and reported what looked wrong,
