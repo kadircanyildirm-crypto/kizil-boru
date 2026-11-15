@@ -32,6 +32,16 @@
   }
   /* Only the title slide wears the sunrise and the ridge. */
   .stage.title { background: linear-gradient(180deg, #05070c 0%, #080c1e 52%, #0f1230 66%, #231c48 76%, #46295a 84%, #7c4064 91%, #bd6763 96%, #e39366 100%); }
+  /* A very few stars, in the upper part of the sky only. */
+  .stage::before {
+    content: ""; position: absolute; left: 0; top: 0; width: 1280px; height: 430px; pointer-events: none; opacity: 0.75;
+    background:
+      radial-gradient(2px 2px at 131px 83px, rgba(255, 250, 235, 0.9), transparent 62%),
+      radial-gradient(1.6px 1.6px at 417px 211px, rgba(255, 250, 235, 0.7), transparent 62%),
+      radial-gradient(1.7px 1.7px at 263px 347px, rgba(255, 250, 235, 0.6), transparent 62%),
+      radial-gradient(1.4px 1.4px at 61px 269px, rgba(255, 250, 235, 0.55), transparent 62%);
+    background-size: 487px 431px, 613px 433px, 541px 439px, 397px 443px;
+  }
   .ridge { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; pointer-events: none; }
   .stage > *:not(.ridge) { position: relative; }
 
@@ -166,7 +176,7 @@
         <div class="yes"><img class="shot" src="slides/answer-mouton.jpg" alt="Yes, it survives. The landing can slip 1 day early, 12 days late."><p><b>YES</b>Mons Mouton, landing on 10 Dec 2026</p></div>
         <div class="no"><img class="shot" src="slides/answer-no.jpg" alt="No, it does not survive this landing. Nearest date that works: 5 days earlier."><p><b>NO</b>The same place, landing on 28 Nov 2026</p></div>
       </div>
-      <div class="tags"><span>Days of margin</span><span>Metres of margin</span><span>The biggest risk</span></div>
+      <div class="tags"><span>Days of margin</span><span>Metres of margin</span><span>The biggest risk</span><span>Compare sites and dates</span></div>
       <div class="foot"><span>Forgiving Ground</span><span>3 / 7</span></div>
     </div>
   </section>
@@ -225,7 +235,7 @@
         <img src="slides/qr-tool.png" alt="QR code for kadircanyildirm-crypto.github.io/kizil-boru">
         <div>
           <p class="url"><a href="https://kadircanyildirm-crypto.github.io/kizil-boru/">kadircanyildirm-crypto.github.io/kizil-boru</a></p>
-          <p class="sub">Runs in any browser. Nothing to install.</p>
+          <p class="sub">For mission planners, teachers and the curious.<br>Runs in any browser, with nothing to install.</p>
         </div>
       </div>
       <p class="made">Made in two days with AI assistance (Claude), these slides too. Details in AI_USE.md, next to the code.</p>

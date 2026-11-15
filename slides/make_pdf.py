@@ -23,7 +23,7 @@ CHROME = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
 PAGE = "http://localhost:8137/slides.html?still#{n}"
 TOOL = "https://kadircanyildirm-crypto.github.io/kizil-boru/"
 # Clickable areas on slide 7, in slide pixels (1280 by 720): the address and the QR code.
-LINKS = {7: [((350, 299, 1197, 353), TOOL), ((76, 236, 306, 466), TOOL)]}
+LINKS = {7: [((350, 282, 1197, 336), TOOL), ((76, 236, 306, 466), TOOL)]}
 
 out = Path(__file__).resolve().parent.parent / "slides.pdf"
 doc = pymupdf.open()
