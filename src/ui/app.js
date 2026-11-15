@@ -311,7 +311,7 @@ function renderMoment() {
   };
   const sunTrack = track('sun');
   const earthTrack = track('earth');
-  drawSky($('sky'), {
+  $('sky').geom = drawSky($('sky'), {
     horizon: hz.horizon,
     centerAz: earthMeanAzimuth(site),
     sun: st.sun,
@@ -325,6 +325,7 @@ function renderMoment() {
   });
   $('skyTakeaway').innerHTML = skyTakeaway(sunTrack, earthTrack);
   tlGeom = drawTimeline($('tl'), sc, sum, state.t);
+  $('tl').geom = tlGeom;
   // Words for screen readers, the same facts the pictures show.
   const compass = (az) => ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'][Math.round((((az % 360) + 360) % 360) / 45) % 8];
   const where = (b, name) =>
@@ -1261,6 +1262,8 @@ async function main() {
   if (tm) {
     state.hasTerrain = true;
     state.map = new MapView($('map'), tm, 'data/terrain/');
+    // For checks of what the map shows where (validation/picture_check_browser.mjs).
+    $('map').mapView = state.map;
     state.map.ready.then(drawMap).catch((err) => console.warn(err));
     $('pickerPanel').hidden = false;
     // The forgiveness map, where it has been computed.

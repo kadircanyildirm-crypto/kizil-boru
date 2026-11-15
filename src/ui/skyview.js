@@ -571,4 +571,6 @@ export function drawSky(canvas, m) {
     if (ctx.measureText(long).width <= room) ctx.fillText(long, W - padR, ly);
     else if (ctx.measureText(short).width <= room) ctx.fillText(short, W - padR, ly);
   }
+  // The mapping from direction and height to the picture, for checks of what was drawn where.
+  return { X, Y, top: padT, bottom: padT + h, left: padL, right: padL + w };
 }
