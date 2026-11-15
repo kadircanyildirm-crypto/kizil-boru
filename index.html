@@ -433,11 +433,14 @@
       const names = pages.map((p) => p.dataset.page);
       let current = 'info';
       let queued = false;
-      // The menu bar follows what is behind it: clear over the night sky and the dusk of the tool and
-      // checks pages, light frosted glass once the light fact cards of the overview reach it.
+      // The menu bar follows what is behind it: clear over the night sky at the top of each page, light
+      // frosted glass with dark text once the page's first light card slides under it (the fact cards
+      // of the overview, the settings of the tool, the first table of the checks).
       const updateBar = () => {
         queued = false;
-        const light = current === 'info' && facts.getBoundingClientRect().top <= nav.offsetHeight;
+        const page = pages.find((p) => p.dataset.page === current);
+        const first = current === 'info' ? facts : page && page.querySelector('.panel, .card, .toolTop');
+        const light = !!first && first.getBoundingClientRect().top <= nav.offsetHeight * (current === 'info' ? 1 : 0.5);
         nav.classList.toggle('onLight', light);
       };
       const queue = () => { if (!queued) { queued = true; requestAnimationFrame(updateBar); } };
