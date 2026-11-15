@@ -1,13 +1,41 @@
 # Forgiving Ground
 
+**If the landing slips, will your lander survive?**
+
 NASA Space Apps Challenge 2026, challenge "Lunar Landing Site Navigator".
 Team Kızıl Börü.
 
-Pick a place on the Moon and a landing date. The page shows where the Sun and
-the Earth sit over the horizon of that place, how long sunlight and direct
-contact with the Earth last, and what changes if the landing slips.
+Pick a place near the Moon's south pole and a landing date. The page shows where
+the Sun and the Earth sit over the real horizon of that place, how long sunlight
+and direct contact with the Earth last, and how many days and metres the landing
+can miss by before a lander that survives a given darkness fails.
 
 Everything runs in the browser. There is no server and no account.
+
+## Use it in three steps
+
+The page has three parts, switched from the menu at the top.
+
+1. **Overview.** The question, three numbers that show how close the page is to
+   independent sources, and six facts on why landing near the south pole is
+   hard, each measured with the page itself.
+2. **The tool.**
+   - Pick a place from the list, click anywhere on the forgiveness map, or type
+     coordinates; then a landing date and a mission length.
+   - Read the **margin** at the top: how many days early or late the landing can
+     be, and how far off target, for a lander that survives 150 hours of
+     darkness. Gold means the plan works, violet that it fails.
+   - The **forgiveness map** colours each 250 m spot by how many landing days of
+     a year a lander survives there: the brighter, the more forgiving.
+   - The **horizon panorama** shows what a lander there would see turning once
+     around, with the Sun and the Earth and their paths over 30 days, and says
+     in plain words when each goes behind the hills. Press Play to watch it.
+   - The tabs below hold the details: the mission day by day, other landing
+     dates, landing spots around the target, and a comparison of scenarios.
+   - **Copy link** passes on the scenario on screen.
+3. **Checked against NASA.** Every check next to its source: JPL Horizons, NASA
+   reports and maps, a published study of the polar ridges, and the times
+   Firefly Aerospace published for Blue Ghost Mission 1.
 
 ## What you can do
 
@@ -33,7 +61,7 @@ Everything runs in the browser. There is no server and no account.
   timing uncertainties (NASA NTRS 20250011660); this map shows that sensitivity
   spot by spot.
 - Check how much the answer changes if the landing is a few hundred metres off.
-- Save any scenario as CSV files.
+- Save any scenario as CSV files, or copy a link to it.
 - Compare scenarios side by side.
 
 ## How far to trust it
