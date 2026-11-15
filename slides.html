@@ -140,6 +140,10 @@
   .ctl button:hover { background: rgba(255, 255, 255, 0.2); }
   .ctl a { margin: 0 4px 0 6px; border: 0; color: #d5dcea; }
 
+  /* slides.html?still#3 shows one slide with nothing over it, for taking its picture (the PDF is made of them) */
+  .still .ctl { display: none; }
+  .still .foot span:last-child { visibility: visible; }
+
   /* printing or saving as PDF: one slide per page, at full size */
   @page { size: 1280px 720px; margin: 0; }
   @media print {
@@ -305,6 +309,7 @@
 <script>
   // Each slide is drawn at 1280 by 720 and scaled to the window. Only one slide is on screen; arrow keys,
   // space, the wheel, a swipe, a click or the buttons change it at once, with nothing to scroll.
+  if (new URLSearchParams(location.search).has('still')) document.documentElement.classList.add('still');
   const fit = () => document.documentElement.style.setProperty('--k', Math.min(innerWidth / 1280, innerHeight / 720));
   addEventListener('resize', fit);
   fit();
