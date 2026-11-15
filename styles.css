@@ -911,3 +911,4 @@ body[data-page="tool"] .nav.onLight, body[data-page="proof"] .nav.onLight { back
     #c26a68 780px, #e3926a 920px, #f2bb7f 1060px, #f5d7a6 1200px, #e6e3d4 1340px, #d2e6f3 1480px, #c9e2f6 1650px,
     #b3d6f3 2300px, #9fcbef 100%);
 }
+.foot a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
