@@ -685,3 +685,54 @@ select { max-width: 100%; }
 .toolTop .mapZoom { padding: 4px 9px; font-size: 12px; }
 .mapIntro, .skyIntro { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 @media (max-width: 700px) { .toolTop .panelHead .row { flex-wrap: wrap; } .mapIntro, .skyIntro { white-space: normal; } }
+
+/* Space: the tool and the checks sit in deep space, with a faint star field and nebula light, dark
+   glass panels and thin lines; colour is kept for the Sun, the Earth and the verdict. */
+.dusk {
+  --panel: rgba(255, 255, 255, 0.022);
+  --panel-top: rgba(255, 255, 255, 0.045);
+  --panel-edge: rgba(255, 255, 255, 0.09);
+  --field: #0b0f19;
+  --line: rgba(255, 255, 255, 0.07);
+  --text: #e9edf5;
+  --muted: #8d98ad;
+  background-color: #03050a;
+  background-image:
+    radial-gradient(1.2px 1.2px at 23px 41px, rgba(255, 255, 255, 0.75), transparent 60%),
+    radial-gradient(1px 1px at 131px 97px, rgba(255, 255, 255, 0.5), transparent 60%),
+    radial-gradient(1px 1px at 71px 183px, rgba(200, 220, 255, 0.55), transparent 60%),
+    radial-gradient(1.4px 1.4px at 211px 29px, rgba(255, 255, 255, 0.65), transparent 60%),
+    radial-gradient(1px 1px at 157px 271px, rgba(255, 240, 220, 0.5), transparent 60%),
+    radial-gradient(0.8px 0.8px at 307px 151px, rgba(255, 255, 255, 0.45), transparent 60%),
+    radial-gradient(1100px 700px at 0% 0%, rgba(70, 92, 200, 0.13), transparent 62%),
+    radial-gradient(900px 700px at 100% 35%, rgba(130, 76, 190, 0.09), transparent 60%),
+    radial-gradient(800px 600px at 30% 100%, rgba(40, 110, 170, 0.07), transparent 60%),
+    linear-gradient(180deg, #05070e, #03050a);
+  background-size: 173px 173px, 211px 211px, 257px 257px, 307px 307px, 359px 359px, 419px 419px, auto, auto, auto, auto;
+  background-repeat: repeat, repeat, repeat, repeat, repeat, repeat, no-repeat, no-repeat, no-repeat, no-repeat;
+}
+body[data-page="tool"], body[data-page="proof"] { background: #03050a; }
+.dusk .panel, .dusk .card, .dusk .steps li, .dusk .toolTop {
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+.dusk select, .dusk input, .dusk button { background: #0b0f19; border-color: rgba(255, 255, 255, 0.12); }
+.dusk option { background: #0b0f19; color: #e9edf5; }
+.dusk button:hover { background: #141a28; border-color: rgba(255, 255, 255, 0.24); }
+.dusk .metric, .dusk .tabPanel .states .card { background: rgba(255, 255, 255, 0.025); }
+#tl, #slip, #aroundCanvas, td canvas { background: #060912; }
+
+/* The margin: dark glass like the rest, a white headline, and a thin edge in the colour of its verdict. */
+.toolPage > #marginCard,
+.toolPage > #marginCard.works,
+.toolPage > #marginCard.fails {
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-left: 3px solid var(--muted);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02));
+}
+.toolPage > #marginCard.works { border-left-color: var(--sun); }
+.toolPage > #marginCard.fails { border-left-color: #ff6b6b; }
+.toolPage > #marginCard h2 { color: var(--muted); }
+.toolPage > #marginCard.works h2 { color: var(--sun); }
+.toolPage > #marginCard.fails h2 { color: #ff8a8a; }
+.toolPage > #marginCard .state, .toolPage > #marginCard.works .state { color: #f3f5fa; }
+.toolPage > #marginCard.fails .state { color: #ff9a9a; }
