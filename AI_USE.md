@@ -47,8 +47,12 @@ decisions were ours, how we checked the AI's work.
 
 ## Images, video and audio
 
-- No AI-generated images, video or audio are used so far. If that changes, each
-  generated item will carry a visible watermark and will be listed here.
+- One AI-generated image is used: the team's wolf logo on the first slide (`slides/team-logo.jpg`).
+  It was made with an AI image tool before the hackathon and carries a visible "AI-generated" mark.
+- No other image is AI-generated. The pictures on the page and in the slides are screen captures of
+  the tool and drawings of data; the ridge on the overview and on the first slide is the real
+  horizon at Shackleton's rim from NASA LOLA terrain.
+- No AI-generated video or audio is used.
 
 ## How to check our numbers yourself
 
