@@ -903,10 +903,21 @@ async function renderMargins() {
   }
   const budgetText = (landingValues) => {
     const b = uncertaintyBudget(slip, 7, landingValues, 250, current.range, sum, mode);
-    const parts = b.parts.map((p) => `${p.label}: ${fmtDuration(p.hours)}`).join('; ');
-    if (!b.largest) return `No single risk moves the longest darkness by more than half an hour here (${parts}).`;
+    // In words: what each risk does to the longest darkness, biggest first; risks that do nothing last.
+    const q = mode === 'neither' ? 'the longest darkness with the Earth hidden' : 'the longest darkness';
+    const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+    const list = (xs) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`);
+    const how = (p) => (p.name === 'map' ? 'from errors in the terrain map' : `if it lands ${p.label.replace(/^landing /, '')}`);
+    const cause = (p) => (p.name === 'map' ? 'errors in the terrain map' : p.label);
+    const moved = b.parts.filter((p) => p.hours >= 0.5 / 60).sort((x, y) => y.hours - x.hours);
+    const still = b.parts.filter((p) => p.hours < 0.5 / 60);
+    if (!b.largest) return `No single risk changes ${q} by more than half an hour here.`;
     const name = { date: 'the landing date', landing: 'where exactly it lands', map: 'the terrain map' }[b.largest];
-    return `Biggest risk here: ${name} (${parts}).`;
+    const movedText = `${cap(q)} changes by up to ${list(moved.map((p) => `${fmtDuration(p.hours)} ${how(p)}`))}.`;
+    const stillText = still.length
+      ? ` ${cap(list(still.map(cause)))} ${still.length > 1 || still[0].name === 'map' ? 'do' : 'does'} not change it.`
+      : '';
+    return `Biggest risk here: ${name}. ${movedText}${stillText}`;
   };
   const canLanding = state.hasTerrain && hz.terrain && def.lat < -80.5;
   set(headline, slipText, canLanding ? 'Checking landing error…' : 'Landing error: needs terrain around the point, available near the south pole.', budgetText(null));
