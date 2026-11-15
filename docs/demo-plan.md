@@ -14,7 +14,7 @@ NASA's published values.
 ## Option A: 7 slides
 
 1. **Title.** Forgiving Ground. "If the landing slips, will your lander survive?"
-   Team Kızıl Börü: [members]. Challenge: Lunar Landing Site Navigator.
+   Team Kızıl Börü: Kadir Can Yıldırım, Mina Yırtıcı. Challenge: Lunar Landing Site Navigator.
 2. **The problem.** Landings slip by days and miss by tens to hundreds of metres.
    Near the south pole the Sun never climbs more than 1.6 degrees, so a small
    change can mean days of darkness. Picture: the horizon panorama at Shackleton's

@@ -30,11 +30,15 @@ points at three of its four points.
 
 ## Link to Project Demo
 
-[LINK: video of at most 30 seconds, or at most 7 slides, public, no login]
+https://kadircanyildirm-crypto.github.io/kizil-boru/slides.pdf
+
+(Seven slides. The same deck as a page: https://kadircanyildirm-crypto.github.io/kizil-boru/slides.html)
 
 ## Link to Final Project
 
-[LINK: the web page] and [LINK: the source code repository]
+The tool: https://kadircanyildirm-crypto.github.io/kizil-boru/
+
+The source code: https://github.com/kadircanyildirm-crypto/kizil-boru
 
 ## Detailed Project Description
 
@@ -106,6 +110,9 @@ The validation table on the page shows each check next to its source.
   difference 0.2 percentage points.
 - The forgiveness map against the page's own engine at random cells: 97% within
   5 points.
+- The page against itself: in 40 test cases its table, cards and sentences agree
+  with the engine in 336 of 336 checks, and in 32 cases its pictures agree with it
+  pixel by pixel in 130 of 130.
 
 ### Why it matters
 
@@ -152,8 +159,10 @@ the project were made during the hackathon; the repository history shows it.
 AI wrote most of the code and the data preparation scripts under the team's
 direction, ran the checks against NASA sources, helped find and read NASA
 reports, drafted English text, and proposed possible additions with their cost;
-the team chose what to build. The idea came from the team. No AI images, video or
-audio. Every source file and commit is marked, and `AI_USE.md` in the
+the team chose what to build. The idea came from the team. The AI also laid out and
+worded the seven slides. One picture is AI-generated: the team's wolf logo on the
+first slide, made before the hackathon and marked "AI-generated" on the slide. No AI
+video or audio. Every source file and commit is marked, and `AI_USE.md` in the
 repository describes it in full.
 
 ## NASA Data
