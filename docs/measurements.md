@@ -150,6 +150,28 @@ ridge values, because that study used a 20 m map too.
 A 6 day mission cannot hold 150 hours of darkness, so that combination is met
 everywhere; the page says so.
 
+## Do the page's pictures and words agree?
+
+The page draws one model several ways: the results table and the state cards from the timeline
+(10 minute steps, interval edges refined to the second), the panorama and its plain sentences from
+hourly paths. A check run inside the page (`validation/view_consistency_browser.mjs`) reads what
+the page shows and compares it with the engine sampled every minute, with no edge refinement.
+
+| What the page shows | Compared with | Tolerance |
+|---|---|---|
+| Sunlight and Earth in view, share of the mission | share of one minute samples | 0.6 points |
+| Longest darkness, longest without the Earth | longest run of one minute samples | the shown rounding plus 2 min |
+| Next sunset or sunrise, Earthset or Earthrise (cards) | first change in the samples | 2 min in the mission, 11 min after it |
+| Panorama sentences: the day the Sun or the Earth goes behind the hills, and for how long | first change and the run after it | same UTC day; 1.5 h |
+
+Eight sites (three ridges near the pole, Mons Mouton, Odysseus, Chandrayaan-3, Apollo 17, Blue Ghost)
+and five landings (four 30 day missions over a year, one 14 day mission landing at 23:30 UTC):
+**40 scenarios, 336 checks, 336 agree.** Two first runs of the check itself were wrong and were
+fixed, not the page: it read a scenario before the page had switched to it, and it looked 120
+days ahead where the page looks 120 days past the end of the mission (where the next change at
+Shackleton's rim after 25 Aug 2027 is the Earth covering part of the Sun on 12 Jan 2028, the
+partial lunar eclipse of that night). Result: `validation/result_view_consistency.json`.
+
 ## What we could not measure
 
 Whether people find it useful. That needs people. A short test with a

@@ -1,0 +1,31 @@
+{
+ "made": "2026-11-15",
+ "how": "validation/view_consistency_browser.mjs, run in the page served by the local server",
+ "sites": [
+  "shackleton-rim",
+  "connecting-ridge-c1",
+  "connecting-ridge-c2",
+  "im2-athena",
+  "im1-odysseus",
+  "chandrayaan-3",
+  "apollo-17",
+  "blue-ghost-1"
+ ],
+ "landings": [
+  "2026-12-10T00:00 (30 d)",
+  "2027-02-03T06:00 (30 d)",
+  "2027-05-17T12:00 (30 d)",
+  "2027-08-25T18:00 (30 d)",
+  "2027-03-31T23:30 (14 d)"
+ ],
+ "scenarios": 40,
+ "checks": 336,
+ "passed": 336,
+ "failed": 0,
+ "tolerances": {
+  "shares": "0.6 percentage points",
+  "durations": "the shown value's rounding plus 2 minutes",
+  "next change on the cards": "2 minutes within the mission, 11 minutes after it",
+  "panorama sentences": "same UTC day (next day allowed within an hour of midnight); hidden time within 1.5 hours"
+ }
+}
