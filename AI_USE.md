@@ -19,14 +19,6 @@ We used AI heavily, and we want that to be easy to see.
 - **Numerical checks.** The AI wrote and ran the scripts in `validation/` and the
   tests in `tests/`. They compare our numbers with the JPL Horizons System and with
   NAIF SPICE.
-- **Reading and research.** Before the hackathon, as the study the rules allow
-  (researching the topic and reviewing the challenge resources), the AI helped find
-  and summarise NASA reports and papers on lunar polar lighting, direct-to-Earth
-  communication and lander power. Those study notes are not in this repository. The
-  sources we rely on are listed in `SOURCES.md`.
-- **Learning exercises before the event.** Before the start we wrote small SPICE
-  exercises with the AI to learn the geometry. None of that code is in this
-  repository. Everything here was written after the hackathon began.
 - **Text.** The AI drafted and edited the English text of this repository and of
   the project page, from the team's notes in Turkish.
 - **Team logo.** The wolf logo on the first slide was made with an AI image tool before the
