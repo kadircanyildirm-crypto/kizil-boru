@@ -902,3 +902,12 @@ td.survives { white-space: normal; min-width: 130px; max-width: 190px; }
 /* On the tool and the checks the bar passes over dark pictures as well as light cards, so its
    frosted glass is nearly opaque there and the dark text stays readable over both. */
 body[data-page="tool"] .nav.onLight, body[data-page="proof"] .nav.onLight { background: rgba(255, 255, 255, 0.86); }
+/* The sky deepens into the footer's blue over the last stretch of every page, whatever its height,
+   instead of meeting it at a hard line. */
+.light.skyBg { background: linear-gradient(0deg, #9fcbef 0, rgba(159, 203, 239, 0) 320px), #c9e2f6; }
+.sunrise {
+  background: linear-gradient(0deg, #9fcbef 0, rgba(159, 203, 239, 0) 320px),
+    linear-gradient(180deg, #06080d 0px, #0b1229 110px, #1a1f45 230px, #352c5e 360px, #5e3866 500px, #8f4a68 640px,
+    #c26a68 780px, #e3926a 920px, #f2bb7f 1060px, #f5d7a6 1200px, #e6e3d4 1340px, #d2e6f3 1480px, #c9e2f6 1650px,
+    #b3d6f3 2300px, #9fcbef 100%);
+}
