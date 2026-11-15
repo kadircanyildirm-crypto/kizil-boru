@@ -788,7 +788,7 @@ function applyLayer() {
 // the page whenever that plan is one of them, and says which plan it shows.
 const FG_MISSIONS = [6, 14, 30];
 const FG_LIMITS = [
-  { h: 50, mode: 'neither', text: '50 h of darkness with the Earth hidden' },
+  { h: 50, mode: 'neither', text: '50 h dark with the Earth hidden' },
   { h: 85, mode: 'dark', text: '85 h of darkness' },
   { h: 150, mode: 'dark', text: '150 h of darkness' },
 ];
@@ -831,11 +831,12 @@ function describeMapPlan() {
   const m = Number($('fgMission').value);
   const l = Number($('fgLimit').value);
   const p = planLayer();
-  const what = `a ${FG_MISSIONS[m]} day mission that survives ${FG_LIMITS[l].text}`;
+  const what = `${FG_MISSIONS[m]} days, ${FG_LIMITS[l].text}`;
   $('mapIntro').textContent =
     p && p.m === m && p.l === l
-      ? `Brighter spots survive more of a year's landing days, for your plan: ${what}.`
-      : `Brighter spots survive more of a year's landing days, for ${what}: the map's nearest plan to yours.`;
+      ? `Brighter: more of a year's landing days survived. Your plan: ${what}.`
+      : `Brighter: more of a year's landing days survived. Nearest plan to yours: ${what}.`;
+  $('mapIntro').title = $('mapIntro').textContent;
 }
 
 function drawMap() {

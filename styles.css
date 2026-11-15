@@ -683,8 +683,9 @@ select { max-width: 100%; }
 .toolPage > #marginCard .state { font-size: 28px; letter-spacing: -0.01em; }
 .toolTop .panelHead .row { flex-wrap: nowrap; }
 .toolTop .mapZoom { padding: 4px 9px; font-size: 12px; }
-.mapIntro, .skyIntro { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-@media (max-width: 700px) { .toolTop .panelHead .row { flex-wrap: wrap; } .mapIntro, .skyIntro { white-space: normal; } }
+/* Up to two lines each, the same height in both columns so the map and the panorama start level. */
+.mapIntro, .skyIntro { min-height: 2lh; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; }
+@media (max-width: 700px) { .toolTop .panelHead .row { flex-wrap: wrap; } .mapIntro, .skyIntro { min-height: 0; display: block; } }
 
 /* Space: the tool and the checks sit in deep space, with a faint star field and nebula light, dark
    glass panels and thin lines; colour is kept for the Sun, the Earth and the verdict. */
