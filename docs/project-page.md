@@ -47,7 +47,7 @@ The source code: https://github.com/kadircanyildirm-crypto/kizil-boru
 The tool answers one question: if the landing slips, will the lander survive?
 
 - **Pick a place and a date.** A list of sites with sourced coordinates (the six
-  Apollo landings, commercial landers, landers of ISRO, JAXA and CNSA, an upcoming
+  Apollo landings, commercial landers, landers of ISRO and JAXA, an upcoming
   CLPS target, the best lit ridges near the south pole), any point clicked on a
   map within ten degrees of the pole, or typed coordinates. Then a landing date
   and a mission length from 6 days to a year.
@@ -173,8 +173,8 @@ repository describes it in full.
 - Lunar Polar Illumination maps (NASA Goddard PGDA).
 - SLDEM2015 (LOLA with SELENE Terrain Camera data, NASA PDS).
 - LROC image releases (NASA/GSFC/Arizona State University): landing site
-  coordinates of Blue Ghost Mission 1, IM-2 Athena, Chandrayaan-3, SLIM,
-  Chang'e 6 and the HAKUTO-R Mission 1 impact site.
+  coordinates of Blue Ghost Mission 1, IM-2 Athena, Chandrayaan-3, SLIM
+  and the HAKUTO-R Mission 1 impact site.
 - NASA SP-4029, Apollo by the Numbers; NASA NSSDCA Apollo landing coordinates.
 - NASA NTRS reports: Lunar Surface Data Book; VIPER mission planning; Gläser et
   al. on polar illumination; George et al. on Artemis site selection.

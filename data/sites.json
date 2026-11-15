@@ -111,18 +111,6 @@
       "noteSource": "https://global.jaxa.jp/press/2024/01/20240125-1_e.html"
     },
     {
-      "id": "change-6",
-      "name": "Chang'e 6 (CNSA), 2024, far side",
-      "group": "Other space agencies",
-      "lat": -41.6385,
-      "lon": 206.0148,
-      "groundM": -5256,
-      "source": "LROC image release 1374 (coordinates computed by the LROC team)",
-      "sourceUrl": "https://lroc.im-ldi.com/images/1374",
-      "note": "On the far side the Earth never rises, so there is no direct link at any date.",
-      "checked": true
-    },
-    {
       "id": "reiner-gamma",
       "name": "Reiner Gamma, target of IM-3",
       "group": "Future CLPS targets",

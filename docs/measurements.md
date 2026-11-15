@@ -60,7 +60,7 @@ statement into 34 things that can be checked.
 
 Added since the first count: a future CLPS target (Reiner Gamma, IM-3), another
 commercial mission (HAKUTO-R Mission 1), landing sites of other agencies
-(Chandrayaan-3, SLIM, Chang'e 6), export of every scenario as CSV files, and a
+(Chandrayaan-3, SLIM), export of every scenario as CSV files, and a
 section for non-specialists that explains, with measured numbers, how the south
 pole differs from Earth and how steep ridges and deep craters create extreme
 shadow.
@@ -128,7 +128,7 @@ rim got 62% instead of 84%: the coarse map put the observer 5 m below the crest.
 | Check | Before | After |
 |---|---|---|
 | Blue Ghost, daylight from touchdown to sunset (Firefly: 346 h) | 348.3 h, smooth Moon | 347.1 h with SLDEM2015 terrain; 346.6 h counting until half of the Sun is gone |
-| Ground height read from the map, against LROC | not checked | Blue Ghost -3651.5 m (LROC -3650), SLIM -912.4 m (-912), Chang'e 6 -5256.2 m (-5256), Chandrayaan-3 529.3 m (532) |
+| Ground height read from the map, against LROC | not checked | Blue Ghost -3651.5 m (LROC -3650), SLIM -912.4 m (-912), Chandrayaan-3 529.3 m (532) |
 | Ridge horizons, NASA 20 m map against its 10 m map | not measured | 0.09 deg rms, 95% of directions within 0.24 deg |
 | Ridge results 2 m up, 20 m against 10 m map | not measured | sunlight changes by about 1 point, longest shadow by up to 19 hours |
 

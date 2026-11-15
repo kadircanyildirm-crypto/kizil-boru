@@ -42,7 +42,7 @@ NEAR_M = 25000.0
 FAR_M = 200000.0
 MASTS = (0.0, 2.0, 10.0)
 SITES = ["apollo-11", "apollo-12", "apollo-14", "apollo-15", "apollo-16", "apollo-17", "blue-ghost-1",
-         "slim", "hakuto-r-m1", "reiner-gamma", "change-6", "chandrayaan-3"]
+         "slim", "hakuto-r-m1", "reiner-gamma", "chandrayaan-3"]
 
 _local = threading.local()
 _bytes = [0]
