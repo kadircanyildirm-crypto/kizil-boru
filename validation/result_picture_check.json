@@ -1,0 +1,29 @@
+{
+ "made": "2026-11-15",
+ "how": "validation/picture_check_browser.mjs, run in the page served by the local server",
+ "sites": [
+  "connecting-ridge-c1",
+  "connecting-ridge-c2",
+  "im2-athena",
+  "im1-odysseus",
+  "chandrayaan-3",
+  "apollo-17",
+  "blue-ghost-1",
+  "shackleton-rim"
+ ],
+ "landings": [
+  "2026-12-10T00:00",
+  "2027-02-03T06:00",
+  "2027-05-17T12:00",
+  "2027-08-25T18:00"
+ ],
+ "scenarios": 32,
+ "checks": 130,
+ "passed": 130,
+ "sun_disc_where_engine_puts_it": "14 of 14 (scenarios with the Sun up and in the picture)",
+ "earth_drawn_where_engine_puts_it": "19 of 19 (scenarios with the Earth in the picture)",
+ "horizon_rim_at_engine_height": "1745 of 1810 directions (96.4%); each scenario 90% or more; the rest are covered by labels, markers or paths",
+ "timeline_sun_row_columns": "3829 of 3832 (99.9%) within 40 of the expected colour on every channel",
+ "timeline_earth_row_columns": "3831 of 3832",
+ "forgiveness_readout_cells": "150 of 150 equal to the data file"
+}

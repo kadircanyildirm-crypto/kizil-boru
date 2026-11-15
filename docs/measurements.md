@@ -172,6 +172,27 @@ days ahead where the page looks 120 days past the end of the mission (where the 
 Shackleton's rim after 25 Aug 2027 is the Earth covering part of the Sun on 12 Jan 2028, the
 partial lunar eclipse of that night). Result: `validation/result_view_consistency.json`.
 
+## Are the pictures drawn where the numbers say?
+
+A second check run in the page (`validation/picture_check_browser.mjs`) recomputes the scene with
+the engine and looks at the pixels the page drew. Eight sites, four landings a year apart, 32
+scenarios, 130 checks, **130 agree**:
+
+| Picture | What is checked | Result |
+|---|---|---|
+| Panorama | the Sun's disc is bright where the engine puts the Sun | 14 of 14 |
+| Panorama | the Earth is drawn at its true size where the engine puts it | 19 of 19 |
+| Panorama | the horizon rim lies within the heights the horizon takes across each pixel column | 1,745 of 1,810 directions (96%); the rest are under labels, markers or the paths |
+| Timeline | each column of the Sun row has the colour of that column's share of sunlight | 3,829 of 3,832 columns |
+| Timeline | each column of the Earth row has the colour of that column's share of Earth in view | 3,831 of 3,832 columns |
+| Forgiveness map | the value read out under the pointer equals the stored value of that 250 m cell | 150 of 150 cells |
+
+The first runs failed on four wrong assumptions of the check, each traced to the pixels: ground can
+be darker than sky towards the Sun (the hills show their shadowed side there), day lines in the
+timeline sit at UTC midnight rather than whole days after landing, a hidden Earth is a ring up to
+40 px wide, and the Sun's and the Earth's paths can cross the horizon rim. Result:
+`validation/result_picture_check.json`.
+
 ## What we could not measure
 
 Whether people find it useful. That needs people. A short test with a
