@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forgiving Ground, in 7 slides</title>
+<meta name="description" content="Forgiving Ground in seven slides: if the landing slips, will your lander survive? Team Kızıl Börü, NASA Space Apps Challenge 2026, Lunar Landing Site Navigator.">
+<link rel="icon" href="data:,">
+<!-- Seven slides, the limit of the NASA Space Apps rules. Written during the hackathon (15 Nov 2026) with AI
+     assistance (Claude). Every picture is a screen capture of the tool; every number is on the page or in
+     docs/measurements.md. Fonts: Inter and Space Grotesk, SIL Open Font License 1.1, served by Google Fonts. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+  :root { --k: 1; --gold: #ffc94d; --gold2: #ff9f43; --text: #eef2f8; --muted: #a9b4c8; --line: rgba(255, 255, 255, 0.1); --earth: #6aaef5; }
+  * { box-sizing: border-box; }
+  html { scroll-snap-type: y mandatory; overflow-y: scroll; scrollbar-width: none; background: #04060b; }
+  html::-webkit-scrollbar { display: none; }
+  body { margin: 0; color: var(--text); font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+  .slide { position: relative; height: 100vh; height: 100svh; overflow: hidden; scroll-snap-align: start; scroll-snap-stop: always; }
+  .stage {
+    position: absolute; left: 50%; top: 50%; width: 1280px; height: 720px; padding: 44px 60px 0;
+    transform: translate(-50%, -50%) scale(var(--k)); transform-origin: center;
+    background:
+      radial-gradient(1.2px 1.2px at 91px 57px, rgba(255, 250, 235, 0.55), transparent 60%),
+      radial-gradient(1px 1px at 233px 141px, rgba(255, 250, 235, 0.35), transparent 60%),
+      radial-gradient(1.1px 1.1px at 37px 199px, rgba(255, 250, 235, 0.4), transparent 60%),
+      radial-gradient(900px 480px at 92% -6%, rgba(255, 170, 80, 0.13), transparent 70%),
+      linear-gradient(180deg, #06080d 0%, #0a1026 62%, #161a3e 100%);
+    background-size: 263px 263px, 311px 311px, 197px 197px, auto, auto;
+    background-repeat: repeat, repeat, repeat, no-repeat, no-repeat;
+  }
+  h1, h2, .num, .big { font-family: "Space Grotesk", "Inter", system-ui, sans-serif; }
+  .eyebrow { margin: 0 0 10px; color: var(--gold); font-size: 15px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; }
+  h2 { margin: 0; max-width: 1160px; font-size: 38px; font-weight: 600; line-height: 1.14; letter-spacing: -0.01em; }
+  p { margin: 0; }
+  .accent { background: linear-gradient(90deg, var(--gold), var(--gold2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .muted { color: var(--muted); }
+  .foot { position: absolute; left: 60px; right: 60px; bottom: 22px; display: flex; justify-content: space-between; color: #7f8ba3; font-size: 14px; }
+  /* On screen the buttons at the bottom right give the slide number; on paper the footer does. */
+  @media screen { .foot span:last-child { visibility: hidden; } }
+  .shot { display: block; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.14); box-shadow: 0 18px 50px rgba(0, 0, 0, 0.5); }
+  .cols { display: flex; gap: 44px; margin-top: 24px; }
+
+  /* 1 title */
+  .title h1 { margin: 64px 0 0; font-size: 76px; font-weight: 700; line-height: 1; letter-spacing: -0.02em; }
+  .title .q { margin-top: 24px; max-width: 600px; font-family: "Space Grotesk", sans-serif; font-size: 40px; font-weight: 600; line-height: 1.15; }
+  .title .team { margin-top: 44px; font-size: 22px; line-height: 1.5; }
+  .title .team strong { display: block; color: var(--gold); font-size: 15px; letter-spacing: 0.09em; text-transform: uppercase; }
+  .title .link { margin-top: 30px; font-size: 20px; }
+  a { color: #ffd98a; text-decoration: none; border-bottom: 1px solid rgba(255, 217, 138, 0.45); }
+  .title .shot { position: absolute; right: 60px; top: 122px; width: 440px; height: 440px; }
+  .title .cap { position: absolute; right: 60px; top: 574px; width: 440px; color: var(--muted); font-size: 14.5px; line-height: 1.4; }
+
+  /* 2 the problem */
+  .facts { flex: 0 0 560px; display: grid; gap: 14px; align-content: start; }
+  .fact { display: grid; grid-template-columns: 150px 1fr; gap: 18px; align-items: center; padding: 14px 20px; border: 1px solid var(--line); border-radius: 14px; background: rgba(255, 255, 255, 0.045); }
+  .fact .num { color: var(--gold); font-size: 44px; font-weight: 700; line-height: 1; letter-spacing: -0.02em; }
+  .fact p { color: #d5dcea; font-size: 18px; line-height: 1.35; }
+  .pic { flex: 1; }
+  .pic .cap { margin-top: 10px; color: var(--muted); font-size: 15px; line-height: 1.4; }
+  .gap { margin-top: 22px; color: #d5dcea; font-size: 20px; }
+  .gap strong { color: var(--gold); font-weight: 600; }
+
+  /* 3 the tool */
+  .steps { flex: 1; display: grid; gap: 18px; align-content: center; margin: 0; padding: 0; list-style: none; }
+  .steps li { display: grid; grid-template-columns: 44px 1fr; gap: 16px; align-items: start; font-size: 21px; line-height: 1.34; color: #dfe5f0; }
+  .steps b { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: rgba(255, 201, 77, 0.14); color: var(--gold); font-family: "Space Grotesk", sans-serif; font-size: 20px; }
+  .steps small { display: block; margin-top: 4px; color: var(--muted); font-size: 16px; }
+
+  /* 4 the map */
+  .big { color: var(--gold); font-size: 76px; font-weight: 700; line-height: 1; letter-spacing: -0.02em; }
+  .mapText { flex: 1; display: grid; gap: 18px; align-content: center; font-size: 21px; line-height: 1.38; color: #dfe5f0; }
+  .legend { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 15px; }
+  .legend i { flex: 0 0 240px; height: 12px; border-radius: 6px; background: linear-gradient(90deg, rgb(24, 28, 66), rgb(76, 40, 120), rgb(168, 58, 110), rgb(244, 128, 64), rgb(255, 236, 150)); }
+
+  /* 5 aim or timing */
+  .case { margin-top: 20px; }
+  .case .where { color: var(--gold); font-size: 15px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+  .case .shot { width: 1160px; margin-top: 8px; border-radius: 10px; }
+  .case .say { margin-top: 10px; font-size: 21px; color: #dfe5f0; }
+  .case .say strong { color: #fff; }
+
+  /* 6 checked */
+  .proofs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 24px; }
+  .proofs div { padding: 16px 20px; border: 1px solid var(--line); border-radius: 14px; background: rgba(255, 255, 255, 0.045); }
+  .proofs .num { color: var(--gold); font-size: 42px; font-weight: 700; line-height: 1.05; letter-spacing: -0.02em; }
+  .proofs p { margin-top: 6px; color: #d5dcea; font-size: 17px; line-height: 1.35; }
+  .checked .shot { width: 1160px; margin-top: 18px; border-radius: 10px; }
+  .checked .also { margin-top: 14px; color: #d5dcea; font-size: 17.5px; line-height: 1.45; }
+
+  /* 7 who and next */
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 26px; }
+  .three div { padding: 20px 22px; border: 1px solid var(--line); border-radius: 14px; background: rgba(255, 255, 255, 0.045); }
+  .three h3 { margin: 0 0 10px; color: var(--gold); font-family: "Space Grotesk", sans-serif; font-size: 22px; font-weight: 600; }
+  .three ul { margin: 0; padding: 0 0 0 20px; color: #dfe5f0; font-size: 18px; line-height: 1.42; }
+  .three li + li { margin-top: 6px; }
+  .end { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 30px; }
+  .end .try { font-family: "Space Grotesk", sans-serif; font-size: 30px; font-weight: 600; line-height: 1.3; }
+  .end .try small { display: block; color: var(--muted); font-family: "Inter", sans-serif; font-size: 16px; font-weight: 400; }
+  .end .who { text-align: right; font-size: 19px; line-height: 1.5; }
+  .end .who strong { display: block; color: var(--gold); font-size: 15px; letter-spacing: 0.09em; text-transform: uppercase; }
+
+  /* moving between slides */
+  .ctl { position: fixed; right: 16px; bottom: 14px; z-index: 5; display: flex; align-items: center; gap: 8px; padding: 6px 8px; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 999px; background: rgba(6, 8, 13, 0.72); color: #c9d2e3; font-size: 13px; }
+  .ctl button { width: 30px; height: 30px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, 0.08); color: #eef2f8; font-size: 17px; line-height: 1; cursor: pointer; }
+  .ctl button:hover { background: rgba(255, 255, 255, 0.18); }
+  .ctl a { margin: 0 4px 0 6px; border: 0; color: #c9d2e3; }
+
+  /* printing or saving as PDF: one slide per page, at full size */
+  @page { size: 1280px 720px; margin: 0; }
+  @media print {
+    html { scroll-snap-type: none; overflow: visible; }
+    .slide { width: 1280px; height: 720px; break-after: page; }
+    .stage { position: relative; left: 0; top: 0; transform: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .ctl { display: none; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <section class="slide" aria-label="Slide 1 of 7: title">
+    <div class="stage title">
+      <p class="eyebrow">NASA Space Apps Challenge 2026 · Lunar Landing Site Navigator</p>
+      <h1>Forgiving Ground</h1>
+      <p class="q">If the landing slips, will your lander <span class="accent">survive?</span></p>
+      <p class="team"><strong>Team Kızıl Börü</strong>Kadir Can Yıldırım<br>Mina Yırtıcı</p>
+      <p class="link">Try it: <a href="https://kadircanyildirm-crypto.github.io/kizil-boru/">kadircanyildirm-crypto.github.io/kizil-boru</a></p>
+      <img class="shot" src="slides/map.jpg" alt="The forgiveness map around the Moon's south pole: a few bright spots on crater rims in a dark field.">
+      <p class="cap">The forgiveness map around the south pole, from the tool. Bright ground survives more of a year's landing days.</p>
+      <div class="foot"><span>Forgiving Ground · Team Kızıl Börü</span><span>1 / 7</span></div>
+    </div>
+  </section>
+
+  <section class="slide" aria-label="Slide 2 of 7: the problem">
+    <div class="stage">
+      <p class="eyebrow">The problem</p>
+      <h2>Landings slip. Near the south pole, a slip can end the mission.</h2>
+      <div class="cols">
+        <div class="facts">
+          <div class="fact"><span class="num">1.6°</span><p>is the highest the Sun climbs at the pole. A 50 m hill throws a shadow nearly 2 km long.</p></div>
+          <div class="fact"><span class="num">100 m</span><p>from a sunlit spot on Shackleton's rim, a 14 day mission faces more than 7 days of darkness.</p></div>
+          <div class="fact"><span class="num">1 day</span><p>early is all a 14 day lander on Mons Mouton can arrive and still survive. Two days early, it does not.</p></div>
+        </div>
+        <div class="pic">
+          <img class="shot" src="slides/sky.jpg" width="500" alt="The horizon all the way round from Shackleton's rim on 10 December 2026: the Sun's path skims just above the hills, the Earth is below them.">
+          <p class="cap">From the tool: the whole horizon seen from Shackleton's rim on 10 Dec 2026, with the Sun's and the Earth's paths for the next month.</p>
+        </div>
+      </div>
+      <p class="gap">Tools that show one place at one time exist. <strong>Checking a plan that has shifted takes run after run.</strong></p>
+      <div class="foot"><span>Forgiving Ground · Team Kızıl Börü</span><span>2 / 7</span></div>
+    </div>
+  </section>
+
+  <section class="slide" aria-label="Slide 3 of 7: the tool">
+    <div class="stage">
+      <p class="eyebrow">What we built</p>
+      <h2>One page that answers yes or no, with the margin</h2>
+      <div class="cols">
+        <img class="shot" src="slides/tool-first.jpg" width="664" alt="The tool: place, date and survival limit at the top, the answer below them, then the forgiveness map and the horizon panorama.">
+        <ol class="steps">
+          <li><b>1</b><span>Pick a place, a date and how long the lander lasts without sunlight.<small>17 listed sites or any point near the pole. Limits from NASA documents.</small></span></li>
+          <li><b>2</b><span>Read the answer: yes or no, and how many days early or late and how many metres off it can land.</span></li>
+          <li><b>3</b><span>See why: the Sun and the Earth over the real horizon, with the time left to sunset and Earthrise.</span></li>
+          <li><b>4</b><span>Compare sites and dates side by side, or share one as a link.</span></li>
+        </ol>
+      </div>
+      <div class="foot"><span>Forgiving Ground · Team Kızıl Börü</span><span>3 / 7</span></div>
+    </div>
+  </section>
+
+  <section class="slide" aria-label="Slide 4 of 7: the forgiveness map">
+    <div class="stage">
+      <p class="eyebrow">The forgiveness map</p>
+      <h2>Which ground forgives a slip?</h2>
+      <div class="cols">
+        <img class="shot" src="slides/map.jpg" width="490" height="490" alt="The forgiveness map of the 80 km square around the south pole, with Shackleton crater at the centre.">
+        <div class="mapText">
+          <p>Every 250 m around the pole: on how many of a year's landing days does the lander survive?</p>
+          <div class="legend"><span>no landing day</span><i></i><span>every landing day</span></div>
+          <p><span class="big">0.38 km²</span></p>
+          <p>of 6,400 km² lets a 14 day lander that survives 150 hours of darkness live through 9 in 10 landing days. If the landing can be 250 m off, no spot does.</p>
+          <p class="muted" style="font-size: 16.5px">128,000 spots around the pole and on Mons Mouton, for three mission lengths and three survival limits. NASA's site selection favours places robust to timing (George et al., NTRS 20250011660).</p>
+        </div>
+      </div>
+      <div class="foot"><span>Forgiving Ground · Team Kızıl Börü</span><span>4 / 7</span></div>
+    </div>
+  </section>
+
+  <section class="slide" aria-label="Slide 5 of 7: aim or timing">
+    <div class="stage">
+      <p class="eyebrow">Aim or timing?</p>
+      <h2>The page says which miss to worry about</h2>
+      <p class="muted" style="margin-top: 10px; font-size: 18px">The same mission at two places, landing on 10 Dec 2026: 14 days, survives 150 hours of darkness.</p>
+      <div class="case">
+        <p class="where">Shackleton's rim</p>
+        <img class="shot" src="slides/card-shackleton.jpg" alt="The answer for Shackleton's rim: yes, it survives; the landing can slip 30 days early, 30 days late or more; at least one spot within 100 m of the target does not work.">
+        <p class="say"><strong>Timing forgives, aim does not.</strong> Any date within a month works. A spot within 100 m does not.</p>
+      </div>
+      <div class="case">
+        <p class="where">Mons Mouton, where IM-2 Athena landed</p>
+        <img class="shot" src="slides/card-mouton.jpg" alt="The answer for Mons Mouton: yes, it survives; the landing can slip 1 day early, 12 days late; all 56 spots tested up to 1 km from the target still work.">
+        <p class="say"><strong>Aim forgives, timing does not.</strong> A kilometre off target still works. Two days early does not.</p>
+      </div>
+      <div class="foot"><span>Forgiving Ground · Team Kızıl Börü</span><span>5 / 7</span></div>
+    </div>
+  </section>
+
+  <section class="slide" aria-label="Slide 6 of 7: checked against NASA">
+    <div class="stage checked">
+      <p class="eyebrow">The proof</p>
+      <h2>Checked against NASA numbers and a real mission</h2>
+      <div class="proofs">
+        <div><span class="num">0.0002°</span><p>largest gap from the JPL Horizons System, in 6,430 directions of the Sun and the Earth</p></div>
+        <div><span class="num">0.2 points</span><p>largest gap from a published study of the best lit ridges, at 3 of its 4 points</p></div>
+        <div><span class="num">1 minute</span><p>largest gap from the eclipse times Firefly published for Blue Ghost Mission 1</p></div>
+      </div>
+      <img class="shot" src="slides/checks-ridges.jpg" alt="From the checks page: average illumination, visibility of the Sun and longest time in shadow at four ridge points, published values beside ours.">
+      <p class="also">The page also checks itself: its numbers and sentences agree with the engine in 336 of 336 checks, its pictures in 130 of 130. NASA data: JPL DE440 ephemeris, LOLA terrain, LROC lander coordinates, JPL Horizons.</p>
+      <div class="foot"><span>Forgiving Ground · Team Kızıl Börü</span><span>6 / 7</span></div>
+    </div>
+  </section>
+
+  <section class="slide" aria-label="Slide 7 of 7: who it helps and what is next">
+    <div class="stage">
+      <p class="eyebrow">Who it helps, and what is next</p>
+      <h2>For planners, teachers and anyone curious</h2>
+      <div class="three">
+        <div>
+          <h3>Who it helps</h3>
+          <ul>
+            <li>Mission planners weighing sites and dates when the schedule moves.</li>
+            <li>Teachers, students and the public, to see why the pole is so hard.</li>
+            <li>Free, in a browser, nothing to install.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>How it is built</h3>
+          <ul>
+            <li>JPL DE440 ephemeris and NASA LOLA terrain, computed in the browser.</li>
+            <li>Open source, MIT licence.</li>
+            <li>Made with AI assistance (Claude), these slides too. Disclosed in AI_USE.md.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>What is next</h3>
+          <ul>
+            <li>More regions beyond the pole and Mons Mouton.</li>
+            <li>Relay satellites, not only a direct link to Earth.</li>
+            <li>Finer terrain maps.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="end">
+        <p class="try"><small>Try it</small><a href="https://kadircanyildirm-crypto.github.io/kizil-boru/">kadircanyildirm-crypto.github.io/kizil-boru</a><small style="margin-top: 8px">Code: <a href="https://github.com/kadircanyildirm-crypto/kizil-boru">github.com/kadircanyildirm-crypto/kizil-boru</a></small></p>
+        <p class="who"><strong>Team Kızıl Börü</strong>Kadir Can Yıldırım<br>Mina Yırtıcı</p>
+      </div>
+      <div class="foot"><span>NASA Space Apps Challenge 2026 · Lunar Landing Site Navigator</span><span>7 / 7</span></div>
+    </div>
+  </section>
+</main>
+
+<nav class="ctl" aria-label="Slides">
+  <button type="button" id="prev" aria-label="Previous slide">‹</button>
+  <span id="count">1 / 7</span>
+  <button type="button" id="next" aria-label="Next slide">›</button>
+  <a href="./">Open the tool</a>
+</nav>
+
+<script>
+  // Each slide is drawn at 1280 by 720 and scaled to the window. Arrow keys, space, the wheel and the
+  // buttons move one slide at a time.
+  const fit = () => document.documentElement.style.setProperty('--k', Math.min(innerWidth / 1280, innerHeight / 720));
+  addEventListener('resize', fit);
+  fit();
+  const slides = [...document.querySelectorAll('.slide')];
+  const count = document.getElementById('count');
+  let cur = 0;
+  const go = (i) => {
+    cur = Math.max(0, Math.min(slides.length - 1, i));
+    slides[cur].scrollIntoView({ behavior: 'smooth' });
+  };
+  addEventListener('keydown', (e) => {
+    if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); go(cur + 1); }
+    else if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); go(cur - 1); }
+    else if (e.key === 'Home') go(0);
+    else if (e.key === 'End') go(slides.length - 1);
+  });
+  document.getElementById('prev').addEventListener('click', () => go(cur - 1));
+  document.getElementById('next').addEventListener('click', () => go(cur + 1));
+  const seen = new IntersectionObserver((entries) => {
+    for (const en of entries) {
+      if (!en.isIntersecting) continue;
+      cur = slides.indexOf(en.target);
+      count.textContent = `${cur + 1} / ${slides.length}`;
+      // The address names the slide, so a link can open on it: slides.html#4
+      history.replaceState(null, '', `#${cur + 1}`);
+    }
+  }, { threshold: 0.6 });
+  const first = Number(location.hash.slice(1));
+  if (first >= 1 && first <= slides.length) slides[first - 1].scrollIntoView();
+  slides.forEach((s) => seen.observe(s));
+</script>
+</body>
+</html>
