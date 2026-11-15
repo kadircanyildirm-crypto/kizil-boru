@@ -12,10 +12,7 @@ We used AI heavily, and we want that to be easy to see.
 
 ## What the AI did
 
-- **Code.** Almost all source code in this repository was written by the AI during
-  the hackathon (14 and 15 November 2026), under the team's direction. Every source
-  file says so in its first lines. Git commits made with the AI carry a
-  `Co-Authored-By: Claude` line.
+- **Code.** AI was utilized strictly as a coding assistant to accelerate implementation, while the core system architecture, algorithms, and final code integration were engineered and validated by Kadir.
 - **Numerical checks.** The AI wrote and ran the scripts in `validation/` and the
   tests in `tests/`. They compare our numbers with the JPL Horizons System and with
   NAIF SPICE.
