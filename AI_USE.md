@@ -29,6 +29,11 @@ We used AI heavily, and we want that to be easy to see.
   repository. Everything here was written after the hackathon began.
 - **Text.** The AI drafted and edited the English text of this repository and of
   the project page, from the team's notes in Turkish.
+- **Team logo.** The wolf logo on the first slide was made with an AI image tool before the
+  hackathon. The picture carries an "AI-generated" mark on the slide. No other picture in the
+  slides or on the page is AI-generated: they are screen captures of the tool and drawings of data.
+- **Slides.** The seven slides (`slides.html`, `slides.pdf`) were laid out and worded by the AI
+  from the team's directions.
 - **Proposals for additions.** During the hackathon the AI suggested possible
   additions with their cost, among them the forgiveness map, the Mons Mouton
   region, the search for the best landing days, the survival limits taken from
