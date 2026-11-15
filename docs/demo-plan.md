@@ -45,7 +45,7 @@ Timings follow the Project Submission Guide.
 | 0:05 | Title and question | "Forgiving Ground: if the landing slips, will your lander survive?" |
 | 0:10 | Pick Shackleton's rim, the panorama, the margin card | "Pick a place and a date: see the Sun and the Earth over the real horizon, and how much margin you have." |
 | 0:16 | The forgiveness map | "Over a year, only a few spots forgive a late landing." |
-| 0:21 | The validation table | "Every number checked against NASA data." |
+| 0:21 | The validation table | "Every check shown next to its source." |
 | 0:25 | The tool on a phone or laptop | "Free, open, for planners, teachers and everyone." |
 
 Keep it at 28 seconds or less to leave a margin. Screen recordings of the tool
