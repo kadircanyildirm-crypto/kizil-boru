@@ -800,3 +800,4 @@ body[data-page="tool"] .foot strong, body[data-page="proof"] .foot strong { colo
 .sunrise .toolPage > #marginCard .state, .sunrise .toolPage > #marginCard.works .state, .sunrise .toolPage > #marginCard.fails .state { color: #0f2440; }
 .sunrise .toolPage > #marginCard .detail, .sunrise .toolPage > #marginCard .budget { color: #3d5270; }
 .sunrise .toolPage > #marginCard .next { color: #0f2440; }
+.heroNote { margin: 18px 0 0; color: #8f9bb0; font-size: 13.5px; }
