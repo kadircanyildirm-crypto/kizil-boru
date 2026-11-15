@@ -155,10 +155,10 @@ All code and data in the project were made during the hackathon. Almost all of
 the code was written by the AI, under the team's direction, and every source
 file says so in its first lines.
 
-The question at the centre of the project came from Kadir Can Yıldırım, while
-reading NASA reports and papers on lunar polar lighting and landing sites: what
-happens to a lander when the landing itself moves, a few days late or a few
-hundred metres off target? He led the project and directed the software work: what
+The team chose the question at the centre of the project and built everything
+around it: what happens to a lander when the landing itself moves, a few days
+late or a few hundred metres off target? Kadir Can Yıldırım led the project and
+directed the software work: what
 the tool must answer, what each part must show, and what stayed after each round
 of changes. Mina Yırtıcı was the team's decision-maker for design; she reviewed
 the interface as a first-time user and her judgement settled its final look. The
@@ -172,7 +172,7 @@ tool by hand, and the page's pictures and words against its own numbers.
 AI wrote most of the code and the data preparation scripts under the team's
 direction, ran the checks against NASA sources, helped find and read NASA
 reports, drafted English text, and proposed possible additions with their cost;
-the team chose what to build. The idea came from the team. The AI also laid out and
+the team chose what to build. The team chose the question the project answers. The AI also laid out and
 worded the seven slides. One picture is AI-generated: the team's wolf logo on the
 first slide, made before the hackathon and marked "AI-generated" on the slide. No AI
 video or audio. Every source file and commit is marked, and `AI_USE.md`, published
