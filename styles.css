@@ -920,3 +920,17 @@ body[data-page="tool"] .nav.onLight, body[data-page="proof"] .nav.onLight { back
 .page[data-page="proof"] h3 { margin: 28px 0 6px; font-family: var(--font-display); font-size: 21px; font-weight: 600; letter-spacing: -0.01em; }
 .page[data-page="proof"] th { font-size: 13.5px; font-weight: 600; }
 .page[data-page="proof"] #validationMade { font-size: 13px; }
+/* The Play button is the one thing that moves the picture: a filled gold button with a play mark, not an
+   outline that disappears on the light cards. */
+.playBtn, .sunrise .playBtn {
+  min-width: 104px; padding: 9px 18px 9px 14px;
+  border: 1px solid #d98a14 !important; border-radius: 999px;
+  background: linear-gradient(180deg, #ffd166, #ffb23e) !important; color: #2a1a00 !important;
+  font-size: 15px; font-weight: 700; letter-spacing: 0.01em;
+  box-shadow: 0 4px 14px rgba(214, 140, 30, 0.38);
+  cursor: pointer;
+}
+.playBtn::before { content: "\25B6"; display: inline-block; margin-right: 8px; font-size: 11px; vertical-align: 1px; }
+.playBtn.playing::before { content: "\275A\275A"; letter-spacing: 1px; font-size: 10px; }
+.playBtn:hover, .sunrise .playBtn:hover { background: linear-gradient(180deg, #ffdb85, #ffbd57) !important; box-shadow: 0 6px 18px rgba(214, 140, 30, 0.5); }
+.playBtn:focus-visible { outline: 3px solid rgba(255, 178, 62, 0.55); outline-offset: 2px; }

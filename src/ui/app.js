@@ -1106,6 +1106,7 @@ function stopPlay() {
   if (playTimer) cancelAnimationFrame(playTimer);
   playTimer = null;
   $('playBtn').textContent = 'Play';
+  $('playBtn').classList.remove('playing');
 }
 
 function bind() {
@@ -1326,6 +1327,7 @@ function bind() {
   $('playBtn').addEventListener('click', () => {
     if (playTimer) return stopPlay();
     $('playBtn').textContent = 'Pause';
+    $('playBtn').classList.add('playing');
     let last = performance.now();
     const speed = (current.sc.t1 - current.sc.t0) / 40; // the whole mission in 40 seconds
     if (state.t >= current.sc.t1 - 1) state.t = current.sc.t0;
