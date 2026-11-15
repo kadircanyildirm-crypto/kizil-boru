@@ -877,7 +877,7 @@ body[data-page="tool"] .foot strong, body[data-page="proof"] .foot strong { colo
 .settingsBar .survivalField .presets { margin: 0; }
 @media (max-width: 760px) { .settingsBar .survivalField { grid-column: 1 / -1; } .settingsBar .survivalField .survival { flex-wrap: wrap; } }
 /* The first line of the margin card's explanation stops short of the Copy link button. */
-@media (min-width: 761px) { .toolPage > #marginCard .detail { padding-right: 104px; } }
+@media (min-width: 761px) { .toolPage > #marginCard .detail { padding-right: 236px; } }
 
 /* ---------- Overview: what we built, and facts that open in the tool ---------- */
 .solve { padding-top: 16px; }
@@ -887,3 +887,15 @@ body[data-page="tool"] .foot strong, body[data-page="proof"] .foot strong { colo
 .answers a, .factLink { display: block; margin-top: 6px; color: #8a4f00; font-weight: 650; text-decoration: none; }
 .answers a:hover, .factLink:hover { text-decoration: underline; }
 .forWhom { margin: 0 0 28px; color: #3d5270; font-size: 14.5px; }
+
+/* The margin card's two actions: top right on wide screens, a row under the text on narrow ones. */
+.toolPage > #marginCard .cardActions { position: absolute; top: 12px; right: 14px; display: flex; gap: 8px; }
+.toolPage > #marginCard .cardActions .shareBtn { position: static; }
+@media (max-width: 760px) { .toolPage > #marginCard .cardActions { position: static; margin-top: 12px; } }
+/* Compare: the answer of the margin card, row by row. */
+td.survives strong { display: block; }
+td.survives .yes { color: #1e7a3c; }
+td.survives .no { color: #5636b8; }
+td.survives small { display: block; color: var(--muted); font-size: 12px; font-weight: 400; }
+#scenarioTable td:first-child { white-space: normal; min-width: 150px; max-width: 230px; }
+td.survives { white-space: normal; min-width: 130px; max-width: 190px; }

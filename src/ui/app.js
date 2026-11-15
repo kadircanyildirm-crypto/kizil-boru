@@ -622,6 +622,8 @@ function renderValidation() {
 function renderScenarios() {
   const body = $('scenarios');
   $('scenarioTable').hidden = state.scenarios.length === 0;
+  const tab = document.querySelector('[data-tab="compare"]');
+  if (tab) tab.textContent = state.scenarios.length ? `Compare (${state.scenarios.length})` : 'Compare';
   body.innerHTML = '';
   const best = (f) => Math.min(...state.scenarios.map(f));
   const bDark = best((s) => (s.sum.longestDark ? s.sum.longestDark.hours : 0));
@@ -631,7 +633,13 @@ function renderScenarios() {
     const dk = s.sum.longestDark ? s.sum.longestDark.hours : 0;
     const gp = s.sum.longestNeither ? s.sum.longestNeither.hours : 0;
     const multi = state.scenarios.length > 1;
+    // The limit is named only when the rows were added with different limits.
+    const mixed = new Set(state.scenarios.map((x) => x.limit)).size > 1;
+    const survives = s.verdict
+      ? `<strong class="${s.verdict === 'Yes' ? 'yes' : 'no'}">${s.verdict}</strong><small>${s.margin}</small>${mixed ? `<small>limit ${s.limit}</small>` : ''}`
+      : '<small>no limit set</small>';
     tr.innerHTML = `<td>${s.label}</td><td><canvas></canvas></td>
+      <td class="survives">${survives}</td>
       <td>${fmtPct(s.sum.sunHours / s.sum.hours)}</td>
       <td class="${multi && dk === bDark ? 'best' : ''}">${dur(s.sum.longestDark)}</td>
       <td>${fmtPct(s.sum.earthHours / s.sum.hours)}</td>
@@ -1136,11 +1144,26 @@ function bind() {
     state.t = state.t0;
     recompute();
   });
-  $('addScenario').addEventListener('click', () => {
-    if (!current) return;
+  // A row of the Compare table: the scenario with the answer the margin card gives for it.
+  const addScenario = () => {
+    if (!current) return false;
+    const card = $('marginCard');
+    const verdict = card.classList.contains('works') ? 'Yes' : card.classList.contains('fails') ? 'No' : '';
     const label = `${current.def.name}${state.siteId === 'custom' ? ' ' + fmtLatLon(current.def.lat, current.def.lon) : ''} · ${fmtDate(state.t0)} · ${state.windowDays} d`;
-    state.scenarios.push({ label, sum: current.sum, sc: current.sc });
+    const limit = state.limitH ? `${state.limitH} h ${state.limitMode === 'neither' ? 'dark, Earth hidden' : 'of darkness'}` : '';
+    state.scenarios.push({ label, sum: current.sum, sc: current.sc, verdict, margin: verdict ? card.querySelector('.state').textContent : '', limit });
     renderScenarios();
+    return true;
+  };
+  $('addScenario').addEventListener('click', addScenario);
+  $('compareBtn').addEventListener('click', () => {
+    if (!addScenario()) return;
+    const b = $('compareBtn');
+    b.textContent = `Added, ${state.scenarios.length} in Compare`;
+    clearTimeout(b.timer);
+    b.timer = setTimeout(() => {
+      b.textContent = 'Add to compare';
+    }, 2200);
   });
 
   const readLimit = () => {
