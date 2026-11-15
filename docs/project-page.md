@@ -24,9 +24,10 @@ lasts without sunlight, and it answers yes or no, with the margin: how many days
 the landing can slip and how far off target it can come down. It shows the Sun
 and the Earth over the real horizon from NASA LOLA terrain, with the time left
 to sunset and Earthrise, and a forgiveness map of 128,000 spots around the pole
-and on Mons Mouton. Every number is checked against NASA sources, including a
-published study of the best lit ridges, which we match within 0.2 percentage
-points at three of its four points.
+and on Mons Mouton. The engine behind every answer is checked against
+independent sources, most of them NASA's: the JPL Horizons System, NASA Goddard's
+polar illumination maps and a published study of the best lit ridges, which we
+match within 0.2 percentage points at three of its four points.
 
 ## Link to Project Demo
 
