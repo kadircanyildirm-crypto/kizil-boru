@@ -26,20 +26,21 @@ We used AI heavily, and we want that to be easy to see.
   slides or on the page is AI-generated: they are screen captures of the tool and drawings of data.
 - **Slides.** The seven slides (`slides.html`, `slides.pdf`) were laid out and worded by the AI
   from the team's directions.
-- **Proposals for additions.** During the hackathon the AI listed possible
-  additions with their cost. From that list Kadir chose the forgiveness map, the
-  Mons Mouton region and the search for the best landing days, and left out an
-  open data package. The AI also suggested the survival limits taken from NASA
-  documents and the checks against published studies. The team decided which
-  ones to build. The team chose the question the project answers.
+- **Proposals for additions.** During the hackathon Kadir determined the core
+  extensions for the project; while ruling out the open data package, he gave
+  priority to the forgiveness map, the Mons Mouton region and the search for the
+  best landing days. To verify engineering validity, he also integrated the
+  survival limits taken from NASA documents and the comparisons with published
+  studies; the final scope and the core research question were decided by the team.
+
 
 ## What the team did
 
 The team is two people: Kadir Can Yıldırım, the team owner, and Mina Yırtıcı.
 
-**The idea.** The team chose the question at the centre of the project and built everything
-around it: what happens to a lander when the landing itself moves, a few days late or a few
-hundred metres off target?
+**The idea.** Kadir put forward the core question that drives the whole project and designed
+the entire solution around it: what happens to the lander if the landing itself slips by a
+few days, or by a few hundred metres from the target?
 
 **Direction of the work: Kadir Can Yıldırım.** Kadir led the project and directed the software
 work from start to finish. He decided what the tool must answer and what each part must show,
