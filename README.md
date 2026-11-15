@@ -12,6 +12,10 @@ can miss by before a lander that survives a given darkness fails.
 
 Everything runs in the browser. There is no server and no account.
 
+- The tool: https://kadircanyildirm-crypto.github.io/kizil-boru/
+- The project in seven slides: https://kadircanyildirm-crypto.github.io/kizil-boru/slides.html
+  (the same as a file: `slides.pdf`)
+
 ## Use it in three steps
 
 The page has three parts, switched from the menu at the top.
