@@ -736,3 +736,22 @@ body[data-page="tool"], body[data-page="proof"] { background: #03050a; }
 .toolPage > #marginCard.fails h2 { color: #ff8a8a; }
 .toolPage > #marginCard .state, .toolPage > #marginCard.works .state { color: #f3f5fa; }
 .toolPage > #marginCard.fails .state { color: #ff9a9a; }
+
+/* The margin card takes its verdict's colour across the whole card: golden sunlight when the plan
+   works, deep night violet when it fails (the lander is left in the dark), never alarm red. */
+.toolPage > #marginCard.works {
+  border: 1px solid rgba(255, 200, 110, 0.38);
+  background: linear-gradient(115deg, rgba(255, 196, 92, 0.24) 0%, rgba(255, 150, 70, 0.11) 45%, rgba(255, 255, 255, 0.03) 100%);
+  box-shadow: 0 0 48px rgba(255, 190, 90, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+.toolPage > #marginCard.works h2 { color: #ffd34d; }
+.toolPage > #marginCard.works .state { color: #fff3d6; }
+.toolPage > #marginCard.fails {
+  border: 1px solid rgba(165, 135, 255, 0.40);
+  background: linear-gradient(115deg, rgba(122, 86, 230, 0.30) 0%, rgba(72, 60, 175, 0.15) 45%, rgba(255, 255, 255, 0.03) 100%);
+  box-shadow: 0 0 48px rgba(130, 100, 255, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+.toolPage > #marginCard.fails h2 { color: #b9a6ff; }
+.toolPage > #marginCard.fails .state { color: #ece6ff; }
+.toolPage > #marginCard .detail, .toolPage > #marginCard .next, .toolPage > #marginCard .budget { color: rgba(233, 237, 245, 0.78); }
+.toolPage > #marginCard .next { color: #e9edf5; }
