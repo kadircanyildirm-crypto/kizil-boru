@@ -1,4 +1,4 @@
-# Lunar Landing Site Navigator
+# Forgiving Ground
 
 NASA Space Apps Challenge 2026, challenge "Lunar Landing Site Navigator".
 Team Kızıl Börü.

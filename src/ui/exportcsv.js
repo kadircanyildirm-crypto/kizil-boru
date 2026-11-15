@@ -17,7 +17,7 @@ function cell(v) {
  *  pandas.read_csv(comment='#') skip them. */
 function header(sc, def, hz, rules) {
   const rows = [
-    ['tool', 'Lunar Landing Site Navigator, team Kizil Boru, NASA Space Apps Challenge 2026'],
+    ['tool', 'Forgiving Ground, team Kizil Boru, NASA Space Apps Challenge 2026 (Lunar Landing Site Navigator challenge)'],
     ['site', def.name],
     ['latitude_deg', def.lat],
     ['longitude_east_deg', def.lon],

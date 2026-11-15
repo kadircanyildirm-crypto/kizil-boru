@@ -10,7 +10,7 @@ Fields in square brackets are for the team to fill in.
 
 ## Project Name
 
-[NAME CHOSEN BY THE TEAM]
+Forgiving Ground
 
 ## High-Level Project Summary
 

@@ -13,7 +13,7 @@ NASA's published values.
 
 ## Option A: 7 slides
 
-1. **Title.** [Project name]. "If the landing slips, will your lander survive?"
+1. **Title.** Forgiving Ground. "If the landing slips, will your lander survive?"
    Team Kızıl Börü: [members]. Challenge: Lunar Landing Site Navigator.
 2. **The problem.** Landings slip by days and miss by tens to hundreds of metres.
    Near the south pole the Sun never climbs more than 1.6 degrees, so a small
@@ -42,7 +42,7 @@ Timings follow the Project Submission Guide.
 |---|---|---|
 | 0:00 | Team name | "We are Kızıl Börü." |
 | 0:02 | The challenge name, the Moon's south pole | "Landing near the Moon's south pole: dates slip, landers miss their targets." |
-| 0:05 | Title and question | "[Name]: if the landing slips, will your lander survive?" |
+| 0:05 | Title and question | "Forgiving Ground: if the landing slips, will your lander survive?" |
 | 0:10 | Pick Shackleton's rim, the panorama, the margin card | "Pick a place and a date: see the Sun and the Earth over the real horizon, and how much margin you have." |
 | 0:16 | The forgiveness map | "Over a year, only a few spots forgive a late landing." |
 | 0:21 | The validation table | "Every number checked against NASA data." |
