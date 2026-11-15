@@ -42,8 +42,54 @@ We used AI heavily, and we want that to be easy to see.
 
 ## What the team did
 
-TO BE WRITTEN BY THE TEAM BEFORE SUBMISSION: where the idea came from, which
-decisions were ours, how we checked the AI's work.
+The team is two people: Kadir Can Yıldırım, the team owner, and Mina Yırtıcı.
+
+**The idea.** The question at the centre of the project is Kadir's. Reading NASA reports and
+research papers on lunar polar lighting and landing sites, he came to ask what happens to a
+lander when the landing itself moves: a few days late, or a few hundred metres off target.
+The team built the project around that one question and gave it its name, Forgiving Ground.
+
+**Direction of the work: Kadir Can Yıldırım.** Kadir led the project and directed the software
+work from start to finish. He decided what the tool must answer and what each part must show,
+went through the running page after every round of changes, and sent back whatever was wrong
+or unclear until it was right. The AI wrote the code; he decided what stayed. He also kept the
+repository, one change to a commit.
+
+**Design: Mina Yırtıcı.** Mina was the team's decision-maker for design. She reviewed the
+interface as someone seeing it for the first time, and her judgement settled its final look.
+The larger headings and labels of the day by day panel and of the checks page, for example,
+come from her review.
+
+**Decisions that were ours.**
+
+- The question, the name and the scope: one question answered well rather than many features.
+- Which of the AI's proposals to build and which to leave out.
+- The shape of the page: an overview for everyone, the tool, and a page of checks, instead of
+  one long page.
+- How the page looks and reads: the sunrise sky, the map and the panorama side by side,
+  shorter texts.
+- What the project must not claim: nothing is called a first, no place is called continuously
+  sunlit, and the limits of the tool are written on the page.
+- The slides: seven plain slides, after looking at the decks of past winners.
+
+**How we checked the AI's work.**
+
+- A rule set before the start: every number is produced again during the hackathon and
+  compared with an independent source, and every statement taken from a source is read at
+  that source. The validation table on the page is the result.
+- By hand: we used the tool site by site and date by date and reported what looked wrong,
+  from charts that were hard to read to a page that froze. Each report was traced to its
+  cause and fixed.
+- We asked for proof that the pictures and the words on the page agree with the numbers
+  behind them. Two checks came out of that (`validation/view_consistency_browser.mjs` and
+  `validation/picture_check_browser.mjs`): 336 of 336 and 130 of 130.
+- We asked whether NASA already has such a tool, and had the answer checked against NASA's
+  own pages before anything was written about what is different here.
+- A review of the page and the slides as a judge would do it, against the challenge
+  statement. The weaknesses it found were fixed before submission.
+
+**In one line.** The team asked the question, set the direction and judged the results. The
+AI did the writing and the arithmetic, and every file says so.
 
 ## Images, video and audio
 
