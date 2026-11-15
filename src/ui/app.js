@@ -859,7 +859,10 @@ async function renderMargins() {
   syncMapToPlan();
   const card = $('marginCard');
   const run = ++marginRun;
+  // The card's heading is the answer to the page's question: yes or no, said in words, not only in colour.
+  let verdict = 'Does the lander survive?';
   const set = (state_, detail, next, budget) => {
+    card.querySelector('h2').textContent = verdict;
     card.querySelector('.state').textContent = state_;
     card.querySelector('.detail').textContent = detail;
     card.querySelector('.next').textContent = next;
@@ -867,6 +870,7 @@ async function renderMargins() {
   };
   if (!current) return;
   if (!state.limitH) {
+    card.classList.remove('works', 'fails');
     set('Set a survival limit', 'The margins say how much can go wrong before a vehicle that survives that long fails.', '', '');
     return;
   }
@@ -878,6 +882,7 @@ async function renderMargins() {
   const span = state.eph.ranges().find(([a, b]) => state.t0 >= a && state.t0 <= b);
   const room = span ? Math.min(30, Math.floor((state.t0 - span[0]) / 86400) - 1, Math.floor((span[1] - state.t0 - mission) / 86400) - 1) : -1;
   if (room < 1) {
+    card.classList.remove('works', 'fails');
     set('Not available', 'This date is too close to the edge of our tables to move the landing around it.', '', '');
     return;
   }
@@ -886,6 +891,7 @@ async function renderMargins() {
     slip = slipMargin(state.eph, site, hz.horizon, state.t0, mission, state.limitH, mode, state.rules, room, stepS);
   } catch (err) {
     console.warn('margins could not be computed', err);
+    card.classList.remove('works', 'fails');
     set('Not available', 'The margins could not be computed for this scenario.', '', '');
     return;
   }
@@ -893,12 +899,15 @@ async function renderMargins() {
   let slipText;
   card.classList.toggle('fails', !slip.works);
   card.classList.toggle('works', slip.works);
+  verdict = slip.works ? 'Yes, it survives. The landing can slip' : 'No, it does not survive this landing';
   if (slip.works) {
     const more = slip.capped ? ' or more' : '';
     headline = `${dayWord(slip.earlier)} early, ${dayWord(slip.later)} late${more}`;
     slipText = `A ${state.windowDays} day mission that survives ${what} still works landing up to ${dayWord(slip.earlier)} earlier or ${dayWord(slip.later)} later${more}.`;
   } else {
-    headline = 'Fails on this date';
+    headline = slip.nearestDay
+      ? `Nearest date that works: ${dayWord(Math.abs(slip.nearestDay))} ${slip.nearestDay > 0 ? 'later' : 'earlier'}`
+      : `No date within ${dayWord(room)} works`;
     slipText = slip.nearestDay
       ? `A ${state.windowDays} day mission that survives ${what} does not work on this date. The nearest landing day that works is ${dayWord(Math.abs(slip.nearestDay))} ${slip.nearestDay > 0 ? 'later' : 'earlier'}.`
       : `A ${state.windowDays} day mission that survives ${what} does not work on any landing day within ${dayWord(room)} of this one.`;
