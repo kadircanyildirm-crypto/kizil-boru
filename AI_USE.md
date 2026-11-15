@@ -26,11 +26,12 @@ We used AI heavily, and we want that to be easy to see.
   slides or on the page is AI-generated: they are screen captures of the tool and drawings of data.
 - **Slides.** The seven slides (`slides.html`, `slides.pdf`) were laid out and worded by the AI
   from the team's directions.
-- **Proposals for additions.** During the hackathon the AI suggested possible
-  additions with their cost, among them the forgiveness map, the Mons Mouton
-  region, the search for the best landing days, the survival limits taken from
-  NASA documents and the checks against published studies. The team decided
-  which ones to build. The team chose the question the project answers.
+- **Proposals for additions.** During the hackathon the AI listed possible
+  additions with their cost. From that list Kadir chose the forgiveness map, the
+  Mons Mouton region and the search for the best landing days, and left out an
+  open data package. The AI also suggested the survival limits taken from NASA
+  documents and the checks against published studies. The team decided which
+  ones to build. The team chose the question the project answers.
 
 ## What the team did
 
