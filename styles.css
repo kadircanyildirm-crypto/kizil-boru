@@ -878,3 +878,7 @@ body[data-page="tool"] .foot strong, body[data-page="proof"] .foot strong { colo
 @media (max-width: 760px) { .settingsBar .survivalField { grid-column: 1 / -1; } .settingsBar .survivalField .survival { flex-wrap: wrap; } }
 /* The first line of the margin card's explanation stops short of the Copy link button. */
 @media (min-width: 761px) { .toolPage > #marginCard .detail { padding-right: 104px; } }
+
+/* ---------- Overview: what we built, and facts that open in the tool ---------- */
+.factLink { display: block; margin-top: 6px; color: #8a4f00; font-weight: 650; text-decoration: none; }
+.factLink:hover { text-decoration: underline; }

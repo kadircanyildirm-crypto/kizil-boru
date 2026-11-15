@@ -82,9 +82,9 @@
               <li><span class="num">1.6°</span><strong>The Sun stays low.</strong> At the pole it never climbs more than 1.6° above the level line; at the Apollo 11 site it gets almost overhead. A 50 m hill then throws a shadow nearly 2 km long.</li>
               <li><span class="num">29.5 days</span><strong>The Sun goes round, not up and down.</strong> It circles the horizon once every 29.5 Earth days, so a ridge in one direction can hide it for days.</li>
               <li class="earth"><span class="num">−7° to +6°</span><strong>The Earth bobs up and down.</strong> Seen from Shackleton's rim it moves between 7° below and 6° above the level line each month, so a direct link comes and goes.</li>
-              <li><span class="num">100 m</span><strong>A hundred metres can change everything.</strong> A 14 day mission landing on Shackleton's rim on 10 December 2026 sees no darkness at all; at one of six spots 100 m away it faces more than 7 days of it.</li>
-              <li><span class="num">1 day early</span><strong>So can a few days.</strong> On Mons Mouton, where IM-2 Athena landed, the same mission still works if it lands up to 12 days late, but only 1 day early.</li>
-              <li><span class="num">0.38 km²</span><strong>Few places forgive both.</strong> In the 80 km by 80 km square around the pole, 0.38 km² of 6,400 km² lets a 14 day mission that survives 150 hours of darkness live through 9 in 10 landing days of a year. If the landing can be 250 m off, no spot does.</li>
+              <li><span class="num">100 m</span><strong>A hundred metres can change everything.</strong> A 14 day mission landing on Shackleton's rim on 10 December 2026 sees no darkness at all; at one of six spots 100 m away it faces more than 7 days of it. <a class="factLink" href="?view=tool#site=shackleton-rim&amp;t=2026-12-10T00%3A00&amp;d=14" data-go="tool" data-scenario="site=shackleton-rim&amp;t=2026-12-10T00%3A00&amp;d=14">See it in the tool <span aria-hidden="true">→</span></a></li>
+              <li><span class="num">1 day early</span><strong>So can a few days.</strong> On Mons Mouton, where IM-2 Athena landed, the same mission still works if it lands up to 12 days late, but only 1 day early. <a class="factLink" href="?view=tool#site=im2-athena&amp;t=2026-12-10T00%3A00&amp;d=14" data-go="tool" data-scenario="site=im2-athena&amp;t=2026-12-10T00%3A00&amp;d=14">See it in the tool <span aria-hidden="true">→</span></a></li>
+              <li><span class="num">0.38 km²</span><strong>Few places forgive both.</strong> In the 80 km by 80 km square around the pole, 0.38 km² of 6,400 km² lets a 14 day mission that survives 150 hours of darkness live through 9 in 10 landing days of a year. If the landing can be 250 m off, no spot does. <a class="factLink" href="?view=tool" data-go="tool" data-target="mapArea">See the map <span aria-hidden="true">→</span></a></li>
             </ol>
           </div>
         </section>
@@ -492,6 +492,8 @@
         const a = e.target.closest('[data-go]');
         if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return;
         e.preventDefault();
+        // A link that names a scenario (a fact on the overview) opens the tool on that place and date.
+        if (a.dataset.scenario) location.hash = a.dataset.scenario;
         show(a.dataset.go, a.dataset.target, true);
       });
       addEventListener('scroll', queue, { passive: true });
