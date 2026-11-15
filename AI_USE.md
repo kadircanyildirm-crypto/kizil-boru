@@ -30,16 +30,15 @@ We used AI heavily, and we want that to be easy to see.
   additions with their cost, among them the forgiveness map, the Mons Mouton
   region, the search for the best landing days, the survival limits taken from
   NASA documents and the checks against published studies. The team decided
-  which ones to build. The idea of the project itself came from the team.
+  which ones to build. The team chose the question the project answers.
 
 ## What the team did
 
 The team is two people: Kadir Can Yıldırım, the team owner, and Mina Yırtıcı.
 
-**The idea.** The question at the centre of the project is Kadir's. Reading NASA reports and
-research papers on lunar polar lighting and landing sites, he came to ask what happens to a
-lander when the landing itself moves: a few days late, or a few hundred metres off target.
-The team built the project around that one question and gave it its name, Forgiving Ground.
+**The idea.** The team chose the question at the centre of the project and built everything
+around it: what happens to a lander when the landing itself moves, a few days late or a few
+hundred metres off target?
 
 **Direction of the work: Kadir Can Yıldırım.** Kadir led the project and directed the software
 work from start to finish. He decided what the tool must answer and what each part must show,
@@ -80,7 +79,7 @@ come from her review.
 - A review of the page and the slides as a judge would do it, against the challenge
   statement. The weaknesses it found were fixed before submission.
 
-**In one line.** The team asked the question, set the direction and judged the results. The
+**In one line.** The team chose the question, set the direction and judged the results. The
 AI did the writing and the arithmetic, and every file says so.
 
 ## Images, video and audio
