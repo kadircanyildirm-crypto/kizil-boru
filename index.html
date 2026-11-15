@@ -76,8 +76,8 @@
           <div class="whyInner">
             <!-- Every number here comes from validation/explainer_facts.mjs (result_explainer_facts.json). -->
             <p class="eyebrow">The problem</p>
-            <h2 class="sectionTitle" id="whyTitle">Why landing near the south pole is hard</h2>
-            <p class="sectionLead">On Earth the Sun rises and sets every day. Near the Moon's south pole it does not. Six facts, each measured with this page:</p>
+            <h2 class="sectionTitle" id="whyTitle">Landings slip. Near the south pole, a slip can end the mission.</h2>
+            <p class="sectionLead">Launch dates move by days, and a lander can come down hundreds of metres from its target. Near the pole the Sun skims the horizon, so either miss can trade weeks of sunlight for days of darkness. Six facts, each measured with this page:</p>
             <ol class="facts">
               <li><span class="num">1.6°</span><strong>The Sun stays low.</strong> At the pole it never climbs more than 1.6° above the level line; at the Apollo 11 site it gets almost overhead. A 50 m hill then throws a shadow nearly 2 km long.</li>
               <li><span class="num">29.5 days</span><strong>The Sun goes round, not up and down.</strong> It circles the horizon once every 29.5 Earth days, so a ridge in one direction can hide it for days.</li>
@@ -88,6 +88,17 @@
             </ol>
           </div>
         </section>
+      <section class="section solve" id="solve" aria-labelledby="solveTitle">
+        <p class="eyebrow">What we built</p>
+        <h2 class="sectionTitle" id="solveTitle">One page that says how far the plan can slip</h2>
+        <p class="sectionLead">Tools that show the Sun and the Earth at one place and time exist. Asking what happens when the plan shifts means running them again and again. Forgiving Ground does those runs for you.</p>
+        <ol class="steps answers">
+          <li><b>1</b><span><strong>A yes or no, with the margin.</strong> Choose a place, a date and how long the lander lasts without sunlight. The page says whether it survives, and how many days early or late and how many metres off it can land. <a href="?view=tool" data-go="tool">Try it <span aria-hidden="true">→</span></a></span></li>
+          <li><b>2</b><span><strong>A map of forgiving ground.</strong> Every 250 m around the pole, coloured by how many of a year's landing days the lander survives there. <a href="?view=tool" data-go="tool" data-target="mapArea">See the map <span aria-hidden="true">→</span></a></span></li>
+          <li><b>3</b><span><strong>The sky from the surface.</strong> The Sun and the Earth over the real horizon, from NASA terrain, with the time left to sunset and to Earthrise. <a href="?view=tool" data-go="tool" data-target="mapArea">See the sky <span aria-hidden="true">→</span></a></span></li>
+        </ol>
+        <p class="forWhom">For mission planners weighing sites and dates, and for students and anyone curious why the pole is so hard.</p>
+      </section>
       <section class="section infoNext" aria-label="Next">
         <h2 class="sectionTitle">See it for any place and date</h2>
         <div class="ctas">
