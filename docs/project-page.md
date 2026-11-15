@@ -151,7 +151,16 @@ the next field and `AI_USE.md` in the repository.
 Before the event we studied the topic, as the rules allow. All code and data in
 the project were made during the hackathon; the repository history shows it.
 
-[WHAT THE TEAM DID, IN THE TEAM'S OWN WORDS]
+The question at the centre of the project came from Kadir Can Yıldırım, while
+reading NASA reports and papers on lunar polar lighting and landing sites: what
+happens to a lander when the landing itself moves, a few days late or a few
+hundred metres off target? He led the project and directed the software work: what
+the tool must answer, what each part must show, and what stayed after each round
+of changes. Mina Yırtıcı was the team's decision-maker for design; she reviewed
+the interface as a first-time user and her judgement settled its final look. The
+team chose which of the AI's proposals to build, set what the project must not
+claim, and checked the AI's work: every number against an independent source, the
+tool by hand, and the page's pictures and words against its own numbers.
 
 ## Use of Super Intelligence (SI)
 
