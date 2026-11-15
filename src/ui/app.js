@@ -798,9 +798,20 @@ function planLayer() {
   return m >= 0 && l >= 0 ? { m, l } : null;
 }
 
+/** The map's plan closest to the plan at the top: nearest mission length (the longer one on a tie),
+    nearest limit of the same kind (the shorter one on a tie). */
+function nearestLayer() {
+  if (state.limitH == null) return null;
+  const m = FG_MISSIONS.reduce((a, d, i) => (Math.abs(d - state.windowDays) <= Math.abs(FG_MISSIONS[a] - state.windowDays) ? i : a), 0);
+  const same = FG_LIMITS.map((x, i) => ({ ...x, i })).filter((x) => x.mode === state.limitMode);
+  if (!same.length) return null;
+  const l = same.reduce((a, b) => (Math.abs(b.h - state.limitH) < Math.abs(a.h - state.limitH) ? b : a)).i;
+  return { m, l };
+}
+
 function syncMapToPlan(force = false) {
   if (!state.map || !state.forgiveness) return;
-  const p = planLayer();
+  const p = planLayer() || nearestLayer();
   const changed = !!p && ($('fgMission').value !== String(p.m) || $('fgLimit').value !== String(p.l));
   if (changed) {
     $('fgMission').value = String(p.m);
@@ -823,7 +834,7 @@ function describeMapPlan() {
   $('mapIntro').textContent =
     p && p.m === m && p.l === l
       ? `Brighter spots survive more of a year's landing days, for your plan: ${what}.`
-      : `Brighter spots survive more of a year's landing days, for ${what}. The map is made for 6, 14 and 30 day missions and 50, 85 or 150 h.`;
+      : `Brighter spots survive more of a year's landing days, for ${what}: the map's nearest plan to yours.`;
 }
 
 function drawMap() {
