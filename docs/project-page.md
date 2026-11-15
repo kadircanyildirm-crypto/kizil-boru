@@ -36,9 +36,10 @@ https://kadircanyildirm-crypto.github.io/kizil-boru/slides.pdf
 
 ## Link to Final Project
 
-The tool: https://kadircanyildirm-crypto.github.io/kizil-boru/
+https://kadircanyildirm-crypto.github.io/kizil-boru/
 
-The source code: https://github.com/kadircanyildirm-crypto/kizil-boru
+(One address. The source of the page is published with it under the MIT licence:
+README.md, LICENSE and the src folder at the same address.)
 
 ## Detailed Project Description
 
@@ -144,12 +145,12 @@ Mons Mouton a kilometre barely matters but landing two days early does.
 JavaScript (ES modules, Canvas), HTML and CSS for the page, with no third party
 library; the fonts Inter and Space Grotesk (SIL Open Font License) from Google Fonts. Python with NumPy, SpiceyPy, Rasterio (GDAL), Numba and Pillow to prepare
 the data. 30 automated tests in Node.js. AI assistance: Claude (Anthropic); see
-the next field and `AI_USE.md` in the repository.
+the next field and `AI_USE.md`, published with the page
+(https://kadircanyildirm-crypto.github.io/kizil-boru/AI_USE.md).
 
 ### Who did what
 
-All code and data in the project were made during the hackathon; the repository
-history shows it.
+All code and data in the project were made during the hackathon.
 
 The question at the centre of the project came from Kadir Can Yıldırım, while
 reading NASA reports and papers on lunar polar lighting and landing sites: what
@@ -171,8 +172,8 @@ reports, drafted English text, and proposed possible additions with their cost;
 the team chose what to build. The idea came from the team. The AI also laid out and
 worded the seven slides. One picture is AI-generated: the team's wolf logo on the
 first slide, made before the hackathon and marked "AI-generated" on the slide. No AI
-video or audio. Every source file and commit is marked, and `AI_USE.md` in the
-repository describes it in full.
+video or audio. Every source file and commit is marked, and `AI_USE.md`, published
+with the page (https://kadircanyildirm-crypto.github.io/kizil-boru/AI_USE.md), describes it in full.
 
 ## NASA Data
 
@@ -204,4 +205,5 @@ repository describes it in full.
   PyMuPDF and the qrcode library for the slides.
 - The team's wolf logo on the first slide: made by the team with an AI image tool
   before the hackathon, not for Space Apps; marked "AI-generated" on the slide.
-- The full list with addresses and licences is `SOURCES.md` in the repository.
+- The full list with addresses and licences is `SOURCES.md`, published with the page
+  (https://kadircanyildirm-crypto.github.io/kizil-boru/SOURCES.md).
