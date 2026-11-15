@@ -144,7 +144,7 @@ Mons Mouton a kilometre barely matters but landing two days early does.
 
 JavaScript (ES modules, Canvas), HTML and CSS for the page, with no third party
 library; the fonts Inter and Space Grotesk (SIL Open Font License) from Google Fonts. Python with NumPy, SpiceyPy, Rasterio (GDAL), Numba and Pillow to prepare
-the data. 30 automated tests in Node.js. AI assistance: Claude (Anthropic); see
+the data. 31 automated tests in Node.js. AI assistance: Claude (Anthropic); see
 the next field and `AI_USE.md`, published with the page
 (https://kadircanyildirm-crypto.github.io/kizil-boru/AI_USE.md).
 
