@@ -780,6 +780,50 @@ function applyLayer() {
       $('fgNote').textContent = 'A 6 day mission lasts 144 hours, so no darkness inside it can reach 150 hours: every spot passes. Choose a longer mission or a tighter limit.';
     }
   }
+  describeMapPlan();
+}
+
+// The map is made for 3 mission lengths and 3 survival limits. It shows the plan set at the top of
+// the page whenever that plan is one of them, and says which plan it shows.
+const FG_MISSIONS = [6, 14, 30];
+const FG_LIMITS = [
+  { h: 50, mode: 'neither', text: '50 h of darkness with the Earth hidden' },
+  { h: 85, mode: 'dark', text: '85 h of darkness' },
+  { h: 150, mode: 'dark', text: '150 h of darkness' },
+];
+
+function planLayer() {
+  const m = FG_MISSIONS.indexOf(state.windowDays);
+  const l = FG_LIMITS.findIndex((x) => x.h === state.limitH && x.mode === state.limitMode);
+  return m >= 0 && l >= 0 ? { m, l } : null;
+}
+
+function syncMapToPlan(force = false) {
+  if (!state.map || !state.forgiveness) return;
+  const p = planLayer();
+  const changed = !!p && ($('fgMission').value !== String(p.m) || $('fgLimit').value !== String(p.l));
+  if (changed) {
+    $('fgMission').value = String(p.m);
+    $('fgLimit').value = String(p.l);
+  }
+  if (changed || force) applyLayer();
+  else describeMapPlan();
+}
+
+function describeMapPlan() {
+  if (!state.forgiveness) return;
+  if ($('mapLayer').value !== 'forgive') {
+    $('mapIntro').textContent = 'Terrain only. Blue dots are listed sites.';
+    return;
+  }
+  const m = Number($('fgMission').value);
+  const l = Number($('fgLimit').value);
+  const p = planLayer();
+  const what = `a ${FG_MISSIONS[m]} day mission that survives ${FG_LIMITS[l].text}`;
+  $('mapIntro').textContent =
+    p && p.m === m && p.l === l
+      ? `Brighter spots survive more of a year's landing days, for your plan: ${what}.`
+      : `Brighter spots survive more of a year's landing days, for ${what}. The map is made for 6, 14 and 30 day missions and 50, 85 or 150 h.`;
 }
 
 function drawMap() {
@@ -799,6 +843,7 @@ function dayWord(n) {
 }
 
 async function renderMargins() {
+  syncMapToPlan();
   const card = $('marginCard');
   const run = ++marginRun;
   const set = (state_, detail, next, budget) => {
@@ -1279,7 +1324,7 @@ async function main() {
           $('fgControls').hidden = false;
           $('fgLegend').hidden = false;
           $('fgNote').hidden = false;
-          applyLayer();
+          syncMapToPlan(true);
         })
         .catch((err) => console.warn('no forgiveness map for ' + region, err));
     }
