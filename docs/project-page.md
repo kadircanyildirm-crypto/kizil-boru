@@ -16,16 +16,17 @@ Forgiving Ground
 
 Missions to the Moon's south pole rarely land exactly where and when they
 planned: dates slip, and landers come down tens to hundreds of metres from their
-targets. Near the pole that can decide whether a lander has sunlight and a direct
-link to Earth, or sits in the dark. Our web tool lets mission planners, educators
-and the public pick a site and a date and see, over the real terrain horizon from
-NASA LOLA maps, where the Sun and the Earth are, how long power and contact last,
-and above all how much margin the plan has: how many days the landing can slip
-and how far off target it can come down before a vehicle with a given survival
-limit fails. A forgiveness map shows this for 128,000 spots around the pole and on
-Mons Mouton. Every number is checked against NASA sources, including a published
-study of the best lit ridges, which we match within 0.2 percentage points at
-three of its four points.
+targets. Near the pole either miss can trade weeks of sunlight for days of
+darkness. Tools that show the Sun and the Earth at one place and time exist, but
+asking what happens when the plan shifts means running them again and again.
+Forgiving Ground does those runs. Pick a site, a date and how long the lander
+lasts without sunlight, and it answers yes or no, with the margin: how many days
+the landing can slip and how far off target it can come down. It shows the Sun
+and the Earth over the real horizon from NASA LOLA terrain, with the time left
+to sunset and Earthrise, and a forgiveness map of 128,000 spots around the pole
+and on Mons Mouton. Every number is checked against NASA sources, including a
+published study of the best lit ridges, which we match within 0.2 percentage
+points at three of its four points.
 
 ## Link to Project Demo
 
@@ -52,9 +53,10 @@ The tool answers one question: if the landing slips, will the lander survive?
 - **Read the mission.** A timeline of sunlight, Earth in view and neither; the
   longest darkness; the longest time without the Earth; the share of sunlight
   while the Earth is hidden, the question NASA's VIPER planners asked.
-- **Read the margins.** How many days the landing can move earlier or later, how
-  far from the target it can end up, and which of the date, the landing spot or
-  the terrain map moves the answer most. Survival limits come from NASA
+- **Read the answer.** Yes or no: does the lander survive this landing? Then the
+  margins: how many days the landing can move earlier or later, how far from the
+  target it can end up (16 spots tested at each of four distances), and which of
+  the date, the landing spot or the terrain map moves the answer most. Survival limits come from NASA
   documents: 50 hours (VIPER mission planning) and 85 and 150 hours (Lunar
   Surface Data Book).
 - **Plan the date.** The longest darkness for 120 landing days around the chosen
@@ -63,8 +65,9 @@ The tool answers one question: if the landing slips, will the lander survive?
   pole and on Mons Mouton by the share of a year's landing days on which a
   lander survives, for a chosen mission length, survival limit and landing
   accuracy.
-- **Keep and share.** Compare scenarios side by side, save any scenario as CSV
-  files, share it as a link.
+- **Compare, keep and share.** Add any place and date to a table that sets them
+  side by side with the answer for each, save a scenario as CSV files, share it
+  as a link.
 
 ### How it works
 
