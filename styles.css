@@ -843,3 +843,137 @@ body[data-page="proof"] .navCta { background: #17191e; color: #fff; box-shadow: 
 .accent { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: var(--sun); }
 .paper #marginCard.works h2 { color: #8a5300; }
 .paper #marginCard.fails h2 { color: #5636b8; }
+
+/* ---------- Warm night ----------
+   One look for all three pages, going on from the night of the opening picture: near black with the
+   warm light of a low Sun at the edge, a few stars, flat dark cards and thin warm lines. No glass,
+   no glow, no gradient text. Headings in Source Serif 4, the interface in IBM Plex. */
+body, body[data-page="tool"], body[data-page="proof"] { background: #07080b; }
+.night {
+  color-scheme: dark;
+  --bg: #07080b;
+  --panel: #121318;
+  --panel-top: #141519;
+  --panel-edge: rgba(255, 236, 200, 0.10);
+  --field: #17181e;
+  --line: rgba(255, 236, 200, 0.08);
+  --text: #f2efe8;
+  --muted: #a8a397;
+  --sun: #ffc94d;
+  --sun-2: #ff9f43;
+  --earth: #6aaef5;
+  --gap: #a48bff;
+  --ok: #6fcf8f;
+  color: var(--text);
+  background-color: #07080b;
+  background-image:
+    radial-gradient(1px 1px at 23px 41px, rgba(255, 250, 235, 0.5), transparent 60%),
+    radial-gradient(1px 1px at 131px 97px, rgba(255, 250, 235, 0.3), transparent 60%),
+    radial-gradient(1.2px 1.2px at 211px 29px, rgba(255, 250, 235, 0.45), transparent 60%),
+    radial-gradient(0.9px 0.9px at 71px 183px, rgba(255, 250, 235, 0.3), transparent 60%),
+    radial-gradient(1100px 520px at 88% 0%, rgba(255, 168, 70, 0.11), transparent 70%),
+    radial-gradient(1200px 600px at 20% 100%, rgba(255, 150, 60, 0.06), transparent 70%);
+  background-size: 173px 173px, 211px 211px, 307px 307px, 257px 257px, auto, auto;
+  background-repeat: repeat, repeat, repeat, repeat, no-repeat, no-repeat;
+}
+
+/* The menu bar stays the same dark bar on every page. */
+.nav, .nav.onLight, body[data-page="tool"] .nav, body[data-page="proof"] .nav {
+  background: rgba(7, 8, 11, 0.86);
+  border-bottom: 1px solid rgba(255, 236, 200, 0.08);
+  box-shadow: none;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+.brand, .nav.onLight .brand, body[data-page="tool"] .brand, body[data-page="proof"] .brand { color: #f2efe8; font-family: var(--font-display); font-size: 17px; }
+.navLinks a, .nav.onLight .navLinks a, body[data-page="tool"] .navLinks a, body[data-page="proof"] .navLinks a { color: #a8a397; }
+.navLinks a:hover, body[data-page="tool"] .navLinks a:hover, body[data-page="proof"] .navLinks a:hover { color: #f2efe8; }
+.navLinks a[aria-current="page"], .nav.onLight .navLinks a[aria-current="page"], body[data-page="tool"] .navLinks a[aria-current="page"], body[data-page="proof"] .navLinks a[aria-current="page"] { color: #f2efe8; box-shadow: inset 0 -2px 0 #ffc94d; }
+.btn.primary, body[data-page="proof"] .navCta { background: #ffc94d; color: #1a1406; box-shadow: none; }
+.btn.primary:hover { filter: none; background: #ffd46e; }
+.foot, body[data-page="tool"] .foot, body[data-page="proof"] .foot { color: #a8a397; border-top-color: rgba(255, 236, 200, 0.08); }
+.foot strong, body[data-page="tool"] .foot strong, body[data-page="proof"] .foot strong { color: #f2efe8; }
+
+/* The opening picture: plain words instead of pills, and the proof as a flat card. */
+.badges { gap: 6px 18px; }
+.badges li { padding: 0; border: 0; border-radius: 0; background: none; color: #c9c3b6; font-size: 13px; }
+.badges li::before, .badges li:nth-child(2)::before, .badges li:nth-child(3)::before { background: #ffc94d; box-shadow: none; }
+.proofPanel { border: 1px solid rgba(255, 236, 200, 0.10); border-radius: 10px; background: #111216; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.proofHead { color: #ffc94d; text-transform: none; letter-spacing: 0.02em; font-size: 13px; }
+.proofList dt { color: #f7f3ea; }
+.proofList dd { color: #a8a397; }
+.proofList div { border-top-color: rgba(255, 236, 200, 0.08); }
+.hero .btn:not(.primary) { border-color: rgba(255, 236, 200, 0.18); background: transparent; }
+
+/* Cards and controls. */
+.night .panel, .night .card, .night .toolTop, .night .steps li, .night .facts li, .night .why .facts li {
+  border: 1px solid var(--panel-edge);
+  border-radius: 10px;
+  background: var(--panel);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.night .toolTop .panel { border: 0; border-radius: 0; background: none; box-shadow: none; }
+.night h2, .night .sectionTitle { color: var(--text); font-family: var(--font-display); font-weight: 600; letter-spacing: 0; }
+.night .panel h2, .night .toolTop h2 { font-size: 21px; }
+.night .section .eyebrow, .night .why .eyebrow { color: var(--sun); font-size: 13px; font-weight: 600; letter-spacing: 0.02em; text-transform: none; }
+.night .why .sectionTitle { color: var(--text); }
+.night .why .sectionLead, .night .sectionLead { color: var(--muted); }
+.night .hint, .night label.inline, .night .field label { color: var(--muted); }
+.night select, .night input, .night button { border: 1px solid rgba(255, 236, 200, 0.14); border-radius: 6px; background: var(--field); color: var(--text); }
+.night option { background: #17181e; color: #f2efe8; }
+.night button:hover { border-color: rgba(255, 236, 200, 0.3); background: #1e1f26; }
+.night .playBtn, .night .mapZoom.on, .night .presets button.on { border-color: #ffc94d !important; background: #ffc94d !important; color: #1a1406 !important; }
+.night code { background: rgba(255, 236, 200, 0.08); }
+.night a, .night .hint a { color: #f0c46e; }
+.night .card h2 { color: var(--muted); font-family: var(--font); font-size: 13px; font-weight: 600; letter-spacing: 0; text-transform: none; }
+.night .card { border-top-width: 2px; }
+.night th, .night td { border-bottom-color: var(--line); }
+.night .metricTable thead th { color: var(--muted); font-size: 12px; letter-spacing: 0; text-transform: none; }
+.night .metricTable td.v { font-family: var(--font-mono); font-size: 14.5px; font-weight: 500; }
+.night .metricTable tbody tr:hover { background: rgba(255, 236, 200, 0.03); }
+.night .metricTable .dot, .night .skyTakeaway .dot { box-shadow: none; }
+.night .toolTabs { border-bottom-color: var(--line); }
+.night .toolTabs [role="tab"] { color: var(--muted); }
+.night .toolTabs [role="tab"]:hover { color: var(--text); }
+.night .toolTabs [role="tab"][aria-selected="true"] { color: var(--text); border-bottom-color: #ffc94d; }
+.night .exports a { border-color: var(--line); }
+.night #tl, .night #slip, .night #aroundCanvas, .night td canvas { background: #0c0d11; }
+.night #map, .night #sky { border-radius: 6px; }
+
+/* The answer: its verdict across the whole card, golden light or night violet. */
+.night #marginCard, .night #marginCard.works {
+  border: 1px solid rgba(255, 200, 110, 0.30);
+  border-radius: 10px;
+  background: linear-gradient(115deg, rgba(255, 196, 92, 0.17), rgba(255, 196, 92, 0.04) 60%), #121318;
+  box-shadow: none;
+}
+.night #marginCard.fails {
+  border: 1px solid rgba(165, 140, 255, 0.32);
+  background: linear-gradient(115deg, rgba(150, 120, 255, 0.20), rgba(150, 120, 255, 0.05) 60%), #121318;
+}
+.night #marginCard h2, .night #marginCard.works h2 { color: #ffc94d; font-family: var(--font); font-size: 13px; font-weight: 600; letter-spacing: 0.02em; text-transform: none; }
+.night #marginCard.fails h2 { color: #b9a6ff; }
+.night #marginCard .state, .night #marginCard.works .state, .night #marginCard.fails .state { color: #f7f3ea; font-family: var(--font-display); font-size: 32px; font-weight: 600; letter-spacing: -0.01em; }
+.night #marginCard .detail, .night #marginCard .budget { color: #b9b3a6; }
+.night #marginCard .next { color: #f2efe8; }
+
+/* The overview after the opening picture: the same night, the six facts on flat cards, a faint
+   warm light low on the horizon. */
+.night .why { background: radial-gradient(1100px 380px at 50% 100%, rgba(255, 170, 80, 0.07), transparent 70%); }
+.night .facts li { color: var(--muted); }
+.night .facts strong { color: var(--text); }
+.night .facts .num { color: var(--sun); font-family: var(--font-display); }
+/* On the overview the night runs on from the opening picture without a seam: no warm light at the top. */
+.page[data-page="info"] .night {
+  background-image:
+    radial-gradient(1px 1px at 23px 41px, rgba(255, 250, 235, 0.5), transparent 60%),
+    radial-gradient(1px 1px at 131px 97px, rgba(255, 250, 235, 0.3), transparent 60%),
+    radial-gradient(1.2px 1.2px at 211px 29px, rgba(255, 250, 235, 0.45), transparent 60%),
+    radial-gradient(0.9px 0.9px at 71px 183px, rgba(255, 250, 235, 0.3), transparent 60%),
+    radial-gradient(1200px 600px at 50% 100%, rgba(255, 150, 60, 0.06), transparent 70%);
+  background-size: 173px 173px, 211px 211px, 307px 307px, 257px 257px, auto;
+  background-repeat: repeat, repeat, repeat, repeat, no-repeat;
+  background-color: #06080d;
+}
