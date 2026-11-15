@@ -7,3 +7,5 @@ __pycache__/
 node_modules/
 .DS_Store
 Thumbs.db
+# The code graph a helper tool keeps for itself; not part of the project
+graphify-out/
