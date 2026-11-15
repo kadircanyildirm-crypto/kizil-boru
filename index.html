@@ -437,7 +437,7 @@
         nav.classList.toggle('onLight', light);
       };
       const queue = () => { if (!queued) { queued = true; requestAnimationFrame(updateBar); } };
-      const show = (name, target) => {
+      const swap = (name, target) => {
         current = names.includes(name) ? name : 'info';
         for (const p of pages) {
           const on = p.dataset.page === current;
@@ -460,11 +460,32 @@
         // Let the tool redraw its panorama and charts at their size on screen.
         window.dispatchEvent(new Event('resize'));
       };
+      // A page change fades: the old page goes quickly, the new one rises in. The browser's own view
+      // transition does it where it exists; elsewhere a short animation on the new page; nothing when
+      // the reader asked for less motion.
+      const show = (name, target, animate) => {
+        const still = !animate || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (still) return swap(name, target);
+        if (document.startViewTransition && document.visibilityState === 'visible') {
+          // A transition cut short by the next click, or by the tab going to the background, is fine:
+          // the page still changes, so its promises are settled quietly.
+          const vt = document.startViewTransition(() => swap(name, target));
+          for (const p of [vt.ready, vt.finished, vt.updateCallbackDone]) p.catch(() => {});
+          return;
+        }
+        swap(name, target);
+        const page = pages.find((p) => p.dataset.page === current);
+        if (page) {
+          page.classList.remove('pageEnter');
+          void page.offsetWidth;
+          page.classList.add('pageEnter');
+        }
+      };
       document.addEventListener('click', (e) => {
         const a = e.target.closest('[data-go]');
         if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return;
         e.preventDefault();
-        show(a.dataset.go, a.dataset.target);
+        show(a.dataset.go, a.dataset.target, true);
       });
       addEventListener('scroll', queue, { passive: true });
       addEventListener('resize', queue);

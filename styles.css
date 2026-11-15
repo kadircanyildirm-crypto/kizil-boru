@@ -801,3 +801,17 @@ body[data-page="tool"] .foot strong, body[data-page="proof"] .foot strong { colo
 .sunrise .toolPage > #marginCard .detail, .sunrise .toolPage > #marginCard .budget { color: #3d5270; }
 .sunrise .toolPage > #marginCard .next { color: #0f2440; }
 .heroNote { margin: 18px 0 0; color: #8f9bb0; font-size: 13.5px; }
+
+/* Page changes fade instead of jumping; the menu bar stays put. */
+.nav { view-transition-name: site-nav; }
+::view-transition-old(root) { animation: 0.2s ease-in both pageOut; }
+::view-transition-new(root) { animation: 0.42s cubic-bezier(0.2, 0.7, 0.2, 1) both pageIn; }
+::view-transition-group(site-nav) { animation-duration: 0.2s; }
+@keyframes pageOut { to { opacity: 0; } }
+@keyframes pageIn { from { opacity: 0; transform: translateY(12px); } }
+.pageEnter { animation: pageIn 0.42s cubic-bezier(0.2, 0.7, 0.2, 1); }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root), ::view-transition-new(root), ::view-transition-group(site-nav) { animation: none; }
+  .pageEnter { animation: none; }
+}
+::view-transition { pointer-events: none; }
