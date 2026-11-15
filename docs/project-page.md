@@ -132,7 +132,7 @@ Mons Mouton a kilometre barely matters but landing two days early does.
 ### Tools
 
 JavaScript (ES modules, Canvas), HTML and CSS for the page, with no third party
-library; the fonts Source Serif 4 and IBM Plex (SIL Open Font License) from Google Fonts. Python with NumPy, SpiceyPy, Rasterio (GDAL), Numba and Pillow to prepare
+library; the fonts Inter and Space Grotesk (SIL Open Font License) from Google Fonts. Python with NumPy, SpiceyPy, Rasterio (GDAL), Numba and Pillow to prepare
 the data. 30 automated tests in Node.js. AI assistance: Claude (Anthropic); see
 the next field and `AI_USE.md` in the repository.
 

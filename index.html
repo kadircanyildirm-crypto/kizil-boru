@@ -7,10 +7,10 @@
   <title>Lunar Landing Site Navigator</title>
   <meta name="description" content="Compare landing sites and dates on the Moon: where the Sun and the Earth are over the real horizon, how long power and direct contact last, and how much a slip of the date or the landing point can cost.">
   <link rel="icon" href="data:,">
-  <!-- Fonts: Source Serif 4, IBM Plex Sans and IBM Plex Mono, SIL Open Font License 1.1, served by Google Fonts (see SOURCES.md). -->
+  <!-- Fonts: Inter and Space Grotesk, SIL Open Font License 1.1, served by Google Fonts (see SOURCES.md). -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -75,7 +75,7 @@
           <path fill="none" stroke="url(#rimLight)" stroke-width="1.5" d="M0 98 L70 92 L130 100 L200 86 L260 94 L330 80 L390 88 L460 74 L530 84 L600 80 L660 92 L730 78 L790 84 L835 70 L870 66 L905 72 L950 52 L990 60 L1040 56 L1090 74 L1160 68 L1230 82 L1300 74 L1370 88 L1440 82"/>
         </svg>
       </header>
-      <div class="night">
+      <div class="light skyBg">
         <section class="why" id="why" aria-labelledby="whyTitle">
           <div class="whyInner">
             <!-- Every number here comes from validation/explainer_facts.mjs (result_explainer_facts.json). -->
@@ -102,7 +102,7 @@
       </div>
     </div>
 
-    <div class="page night" data-page="tool">
+    <div class="page light sunrise" data-page="tool">
       <section class="section toolPage" id="tool" aria-labelledby="toolTitle">
         <h2 class="srOnly" id="toolTitle">Try a landing</h2>
 
@@ -353,7 +353,7 @@
 
     </div>
 
-    <div class="page night" data-page="proof">
+    <div class="page light sunrise" data-page="proof">
       <section class="section" id="proof" aria-labelledby="proofTitle">
         <p class="eyebrow">The proof</p>
         <h2 class="sectionTitle" id="proofTitle">Checked against NASA numbers and a real mission</h2>
@@ -418,7 +418,7 @@
     </div>
   </main>
 
-  <footer class="foot">
+  <footer class="foot light">
     <p><strong>Team Kızıl Börü</strong> · NASA Space Apps Challenge 2026 · Challenge: Lunar Landing Site Navigator</p>
     <p>Made during the hackathon with AI assistance. The data sources, their licences and how AI was used are listed in SOURCES.md and AI_USE.md, next to the source code.</p>
   </footer>
@@ -438,7 +438,7 @@
       const updateBar = () => {
         queued = false;
         const light = current === 'info' && facts.getBoundingClientRect().top <= nav.offsetHeight;
-        nav.classList.toggle('onLight', false && light);
+        nav.classList.toggle('onLight', light);
       };
       const queue = () => { if (!queued) { queued = true; requestAnimationFrame(updateBar); } };
       const show = (name, target) => {
