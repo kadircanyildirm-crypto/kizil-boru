@@ -868,3 +868,8 @@ body[data-page="tool"] .foot strong, body[data-page="proof"] .foot strong { colo
 .shareBtn { position: absolute; top: 12px; right: 14px; padding: 5px 11px; font-size: 12.5px; font-weight: 600; }
 .sunrise .shareBtn { border: 1px solid rgba(20, 50, 90, 0.22); background: rgba(255, 255, 255, 0.75); color: #0f2440; }
 .sunrise .shareBtn:hover { background: #ffffff; }
+/* The survival limit sits with the plan in the settings bar. */
+.settingsBar .survivalField { grid-column: span 3; }
+.settingsBar .survival { margin-top: 0; flex-wrap: nowrap; }
+.settingsBar .survivalField .presets { margin: 6px 0 0; }
+@media (max-width: 760px) { .settingsBar .survivalField { grid-column: 1 / -1; } .settingsBar .survival { flex-wrap: wrap; } }

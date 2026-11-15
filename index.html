@@ -145,6 +145,24 @@
                 <option value="365">1 year</option>
               </select>
             </div>
+            <div class="field survivalField">
+              <label for="limit">The lander survives</label>
+              <div class="row survival">
+                                <input id="limit" type="number" min="0" max="2000" step="1" placeholder="hours" class="short">
+                <label for="limitMode" class="inline">hours of</label>
+                <select id="limitMode" class="auto">
+                  <option value="dark" selected>darkness</option>
+                  <option value="neither">darkness while the Earth is hidden</option>
+                </select>
+              </div>
+              <div class="row presets">
+              <span class="hint">From NASA documents:</span>
+              <button type="button" class="preset" data-hours="50" data-mode="neither" title="VIPER mission planning: a rover that can survive 50 hours in shadow in a low power mode while the Earth is below the horizon. NASA NTRS 20220008301.">VIPER rover, 50 h</button>
+              <button type="button" class="preset" data-hours="85" data-mode="dark" title="Artemis Lunar Surface Data Book, Appendix E: 85 hour shadow survival. NASA NTRS 20230007818.">Artemis data book, 85 h</button>
+              <button type="button" class="preset" data-hours="150" data-mode="dark" title="Artemis Lunar Surface Data Book: about 150 continuous hours without sunlight in south pole winter. NASA NTRS 20230007818.">Artemis data book, 150 h</button>
+              <button type="button" class="preset" data-hours="" data-mode="dark">Clear</button>
+            </div>
+            </div>
             <details class="field wide advanced">
             <summary>Advanced settings</summary>
             <div class="field">
@@ -278,23 +296,9 @@
         <div class="tabPanel" data-tabpanel="slip" role="tabpanel"><section class="panel" aria-label="Date slip">
             <div class="panelHead">
               <h2>What if the landing slips?</h2>
-              <div class="row">
-                <label for="limit" class="inline">The vehicle survives</label>
-                <input id="limit" type="number" min="0" max="2000" step="1" placeholder="hours" class="short">
-                <label for="limitMode" class="inline">hours of</label>
-                <select id="limitMode" class="auto">
-                  <option value="dark" selected>darkness</option>
-                  <option value="neither">darkness while the Earth is hidden</option>
-                </select>
-              </div>
+              
             </div>
-            <div class="row presets">
-              <span class="hint">Real planning numbers:</span>
-              <button type="button" class="preset" data-hours="50" data-mode="neither" title="VIPER mission planning: a rover that can survive 50 hours in shadow in a low power mode while the Earth is below the horizon. NASA NTRS 20220008301.">VIPER rover, 50 h</button>
-              <button type="button" class="preset" data-hours="85" data-mode="dark" title="Artemis Lunar Surface Data Book, Appendix E: 85 hour shadow survival. NASA NTRS 20230007818.">Artemis data book, 85 h</button>
-              <button type="button" class="preset" data-hours="150" data-mode="dark" title="Artemis Lunar Surface Data Book: about 150 continuous hours without sunlight in south pole winter. NASA NTRS 20230007818.">Artemis data book, 150 h</button>
-              <button type="button" class="preset" data-hours="" data-mode="dark">Clear</button>
-            </div>
+            <p class="hint">The survival limit is set at the top, next to the place and the date.</p>
             <p class="hint">Each bar is the same mission landed on another day, from 30 days earlier to 90 days later. Click one to land then.</p>
             <canvas id="slip" role="img" aria-label="Longest darkness for each landing day; the text below gives the numbers"></canvas>
             <p class="hint" id="slipNote"></p>
