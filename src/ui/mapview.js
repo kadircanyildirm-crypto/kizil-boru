@@ -287,7 +287,10 @@ export class MapView {
       ctx.fill();
       ctx.stroke();
       ctx.textAlign = px > W - 130 ? 'right' : 'left';
-      const tx = px + (px > W - 130 ? -8 : 8);
+      // The chosen site's name starts beyond the arms of its marker.
+      const chosen = model.selected && Math.abs(model.selected.lat - s.lat) < 1e-6 && Math.abs(model.selected.lon - s.lon) < 1e-6;
+      const gap = chosen ? 20 : 8;
+      const tx = px + (px > W - 130 ? -gap : gap);
       ctx.lineWidth = 3;
       ctx.strokeStyle = 'rgba(4, 7, 13, 0.85)';
       ctx.strokeText(s.name, tx, py);
