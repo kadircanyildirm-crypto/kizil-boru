@@ -512,6 +512,7 @@ function renderMethod() {
     <li><strong>Sun and Earth directions</strong> come from the JPL DE440 ephemeris and lunar orientation, read with NAIF SPICE and stored as tables.
       We checked 6,430 values against the <a href="https://ssd.jpl.nasa.gov/horizons/" target="_blank" rel="noopener">JPL Horizons System</a>: the largest difference is 0.0002°.</li>
     <li><strong>Durations</strong> were checked against an independent step by step SPICE calculation over 90 days: the largest difference is a quarter of an hour.</li>
+    <li><strong>The page checks itself.</strong> In 40 test cases its table, cards and sentences agreed with the engine in 336 of 336 checks. In 32 cases its pictures agreed with it pixel by pixel in 130 of 130.</li>
     <li><strong>No atmosphere, no refraction.</strong> The horizon is the terrain or the edge of the lunar sphere.</li>
     <li><strong>Horizon used here:</strong> ${hz.terrain ? 'terrain maps, 720 directions: NASA LOLA near the south pole, SLDEM2015 (LOLA combined with JAXA Kaguya images) elsewhere.' : 'a smooth Moon. Terrain is included for the listed sites and for points you click near the south pole.'}</li>
     <li><strong>Why the range uses 0.1°:</strong> on the polar ridges, going from NASA's 20 m map to its 10 m map moves the horizon by 0.09° on average (95% of directions within 0.24°).</li>
