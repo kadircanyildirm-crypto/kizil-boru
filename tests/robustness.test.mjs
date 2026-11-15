@@ -25,17 +25,21 @@ test('the terrain tile cache stays bounded and keeps the tiles in use', async ()
   assert.equal(loads, before);
 });
 
-test('forgiveness colours run from red through pale yellow to blue', () => {
-  assert.deepEqual(forgivenessColor(0), [215, 48, 39]);
-  assert.deepEqual(forgivenessColor(50), [254, 224, 144]);
-  assert.deepEqual(forgivenessColor(100), [69, 117, 180]);
-  // From the middle to the top the red channel only falls, so better spots
-  // never look redder than worse ones.
-  let lastR = 999;
-  for (let v = 50; v <= 100; v += 5) {
-    const [r] = forgivenessColor(v);
-    assert.ok(r <= lastR);
-    lastR = r;
+test('forgiveness colours run from night blue to sun yellow, always getting lighter', () => {
+  assert.deepEqual(forgivenessColor(0), [24, 28, 66]);
+  assert.deepEqual(forgivenessColor(100), [255, 236, 150]);
+  // Relative luminance never falls from a worse spot to a better one, so the order
+  // can be read without colour vision.
+  const lin = (c) => {
+    const x = c / 255;
+    return x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4;
+  };
+  let last = -1;
+  for (let v = 0; v <= 100; v += 1) {
+    const [r, g, b] = forgivenessColor(v);
+    const y = 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+    assert.ok(y >= last, `luminance fell at ${v}`);
+    last = y;
   }
 });
 

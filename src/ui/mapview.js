@@ -18,12 +18,14 @@ function loadImage(url) {
 
 /** 0 red, 50 pale yellow, 100 blue (ColorBrewer RdYlBu, readable with red-green colour blindness). */
 export function forgivenessColor(v) {
+  // Night to sun: spots that survive few landing days are dark like the night, spots that survive
+  // all of them glow like sunlight. Lightness only grows, so the order reads without colour vision.
   const stops = [
-    [0, [215, 48, 39]],
-    [25, [252, 141, 89]],
-    [50, [254, 224, 144]],
-    [75, [145, 191, 219]],
-    [100, [69, 117, 180]],
+    [0, [24, 28, 66]],
+    [25, [76, 40, 120]],
+    [50, [168, 58, 110]],
+    [75, [244, 128, 64]],
+    [100, [255, 236, 150]],
   ];
   for (let i = 1; i < stops.length; i++) {
     if (v <= stops[i][0]) {

@@ -245,7 +245,7 @@ canvas { display: block; width: 100%; border-radius: 8px; }
 .mapZoom.on { border-color: var(--earth); color: var(--earth); }
 .fgControls { margin: 2px 0 8px; }
 .fgLegend { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; color: var(--muted); font-size: 12px; }
-.fgLegend i { display: block; width: 220px; height: 10px; border-radius: 5px; background: linear-gradient(90deg, rgb(215, 48, 39), rgb(252, 141, 89), rgb(254, 224, 144), rgb(145, 191, 219), rgb(69, 117, 180)); }
+.fgLegend i { display: block; width: 220px; height: 10px; border-radius: 5px; background: linear-gradient(90deg, rgb(24, 28, 66), rgb(76, 40, 120), rgb(168, 58, 110), rgb(244, 128, 64), rgb(255, 236, 150)); }
 .aroundBody { display: grid; grid-template-columns: 250px 1fr; gap: 14px; margin-top: 10px; align-items: start; }
 #aroundCanvas { width: 250px; height: 250px; cursor: pointer; }
 .aroundText { margin: 0 0 6px; font-size: 14px; }
@@ -505,7 +505,6 @@ body[data-page="tool"] .foot strong, body[data-page="proof"] .foot strong { colo
   .states .card .detail { font-size: 12px; }
   .mapAndResults { grid-template-columns: 430px minmax(0, 1fr); }
   .mapAndResults .pickerBody { grid-template-columns: minmax(0, 1fr); }
-  #pickerPanel .panelHead h2 { flex-basis: 100%; }
   .mapAndResults .mapZoom { padding: 5px 9px; font-size: 12.5px; }
   .resultsCol #sky { height: 300px; }
 }
@@ -666,3 +665,23 @@ select { max-width: 100%; }
 }
 .toolTop:has(> #pickerPanel[hidden]) { grid-template-columns: minmax(0, 1fr); }
 .toolTop:has(> #pickerPanel[hidden]) .answerCol { padding: 0; border: 0; }
+
+/* One build for both halves of the map panel: a title row of the same height, one line under it,
+   then the picture, so the map and the chart start and end on the same lines. */
+.toolTop .panelHead { min-height: 40px; margin-bottom: 6px; flex-wrap: nowrap; }
+.toolTop .panelHead h2 { white-space: nowrap; }
+.mapIntro, .skyIntro { margin: 0 0 12px; min-height: 1lh; }
+.answerCol #sky { height: 480px; }
+@media (min-width: 1300px) { .answerCol #sky { height: 520px; } }
+@media (max-width: 700px) { .answerCol #sky { height: 300px; } .toolTop .panelHead { flex-wrap: wrap; } }
+
+/* The answer leads: the margin takes the colour of its verdict. */
+.toolPage > #marginCard.works { border-color: rgba(255, 211, 77, 0.45); background: linear-gradient(110deg, rgba(255, 196, 92, 0.2), rgba(255, 255, 255, 0.04) 55%); }
+.toolPage > #marginCard.works .state { color: #ffe08a; }
+.toolPage > #marginCard.fails { border-color: rgba(255, 107, 107, 0.5); background: linear-gradient(110deg, rgba(255, 107, 107, 0.18), rgba(255, 255, 255, 0.04) 55%); }
+.toolPage > #marginCard.fails h2, .toolPage > #marginCard.fails .state { color: #ff8a8a; }
+.toolPage > #marginCard .state { font-size: 28px; letter-spacing: -0.01em; }
+.toolTop .panelHead .row { flex-wrap: nowrap; }
+.toolTop .mapZoom { padding: 4px 9px; font-size: 12px; }
+.mapIntro, .skyIntro { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+@media (max-width: 700px) { .toolTop .panelHead .row { flex-wrap: wrap; } .mapIntro, .skyIntro { white-space: normal; } }

@@ -832,6 +832,8 @@ async function renderMargins() {
   }
   let headline;
   let slipText;
+  card.classList.toggle('fails', !slip.works);
+  card.classList.toggle('works', slip.works);
   if (slip.works) {
     const more = slip.capped ? ' or more' : '';
     headline = `${dayWord(slip.earlier)} early, ${dayWord(slip.later)} late${more}`;
