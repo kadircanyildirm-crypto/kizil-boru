@@ -18,10 +18,11 @@
 <style>
   :root { --k: 1; --gold: #ffcf5c; --gold2: #ff9f43; --text: #f6f8fc; --soft: #dde3ef; --muted: #aeb8cd; --violet: #b9a6ff; }
   * { box-sizing: border-box; }
-  html { scroll-snap-type: y mandatory; overflow-y: scroll; scrollbar-width: none; background: #04060b; }
-  html::-webkit-scrollbar { display: none; }
+  html { overflow: hidden; background: #04060b; }
   body { margin: 0; color: var(--text); font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
-  .slide { position: relative; height: 100vh; height: 100svh; overflow: hidden; scroll-snap-align: start; scroll-snap-stop: always; }
+  /* One slide is shown at a time and the others are not drawn at all: changing slide is instant. */
+  .slide { position: relative; height: 100vh; height: 100svh; overflow: hidden; display: none; }
+  .slide.on { display: block; }
 
   /* The stage is a quiet night sky, with a few stars near the top. */
   .stage {
@@ -42,8 +43,7 @@
       radial-gradient(1.1px 1.1px at 37px 199px, rgba(255, 250, 235, 0.55), transparent 60%),
       radial-gradient(1px 1px at 171px 23px, rgba(255, 250, 235, 0.45), transparent 60%);
     background-size: 263px 263px, 311px 311px, 197px 197px, 149px 149px;
-    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 34%, transparent 60%);
-    mask-image: linear-gradient(180deg, #000 0%, #000 34%, transparent 60%);
+    bottom: auto; height: 300px; opacity: 0.8;
   }
   .ridge { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; pointer-events: none; }
   .stage > *:not(.ridge) { position: relative; }
@@ -54,7 +54,7 @@
   h2 { margin: 0; max-width: 1152px; font-size: 48px; font-weight: 700; line-height: 1.08; letter-spacing: -0.02em; }
   .accent { background: linear-gradient(90deg, var(--gold), var(--gold2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .card { border: 1px solid rgba(255, 255, 255, 0.13); border-radius: 16px; background: rgba(255, 255, 255, 0.045); }
-  .shot { display: block; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.22); box-shadow: 0 22px 56px rgba(2, 4, 12, 0.6); }
+  .shot { display: block; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.22); box-shadow: 0 10px 26px rgba(2, 4, 12, 0.5); }
   .cols { display: flex; gap: 40px; margin-top: 26px; }
   .foot { position: absolute !important; left: 64px; right: 64px; bottom: 18px; display: flex; justify-content: space-between; color: rgba(255, 255, 255, 0.6); font-size: 13.5px; }
   /* On screen the buttons at the bottom right give the slide number; on paper the footer does. */
@@ -126,7 +126,7 @@
 
   /* 7 try it */
   .try { display: flex; gap: 34px; align-items: center; margin-top: 40px; }
-  .try img { width: 178px; height: 178px; border-radius: 14px; border: 6px solid #fff; box-shadow: 0 16px 40px rgba(2, 4, 12, 0.5); }
+  .try img { width: 178px; height: 178px; border-radius: 14px; border: 6px solid #fff; }
   .try .url { font-family: "Space Grotesk", sans-serif; font-size: 40px; font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; }
   .try .sub { margin-top: 12px; color: var(--soft); font-size: 19px; line-height: 1.45; }
   .last { display: grid; grid-template-columns: 1.1fr 1fr 1.1fr; gap: 16px; margin-top: 40px; }
@@ -143,9 +143,10 @@
   /* printing or saving as PDF: one slide per page, at full size */
   @page { size: 1280px 720px; margin: 0; }
   @media print {
-    html { scroll-snap-type: none; overflow: visible; }
-    .slide { width: 1280px; height: 720px; break-after: page; }
+    html { overflow: visible; }
+    .slide { display: block; width: 1280px; height: 720px; break-after: page; }
     .stage { left: 0; top: 0; transform: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .shot { box-shadow: none; }
     .ctl { display: none; }
   }
 </style>
@@ -161,7 +162,7 @@
   </defs>
 </svg>
 <main>
-  <section class="slide" aria-label="Slide 1 of 7: title">
+  <section class="slide on" aria-label="Slide 1 of 7: title">
     <div class="stage title">
       <svg class="ridge" viewBox="0 0 1280 720" aria-hidden="true"><circle cx="1024" cy="664" r="210" fill="url(#sunGlow)"/><circle cx="1024" cy="664" r="26" fill="#fff0c4"/><use href="#ridgeFill" fill="#05070c"/><use href="#ridgeLine" fill="none" stroke="url(#rim)" stroke-width="1.6"/></svg>
       <p class="label">NASA Space Apps Challenge 2026 · Lunar Landing Site Navigator</p>
@@ -302,8 +303,8 @@
 </nav>
 
 <script>
-  // Each slide is drawn at 1280 by 720 and scaled to the window. Arrow keys, space, the wheel and the
-  // buttons move one slide at a time.
+  // Each slide is drawn at 1280 by 720 and scaled to the window. Only one slide is on screen; arrow keys,
+  // space, the wheel, a swipe, a click or the buttons change it at once, with nothing to scroll.
   const fit = () => document.documentElement.style.setProperty('--k', Math.min(innerWidth / 1280, innerHeight / 720));
   addEventListener('resize', fit);
   fit();
@@ -311,29 +312,49 @@
   const count = document.getElementById('count');
   let cur = 0;
   const go = (i) => {
-    cur = Math.max(0, Math.min(slides.length - 1, i));
-    slides[cur].scrollIntoView({ behavior: 'smooth' });
+    const next = Math.max(0, Math.min(slides.length - 1, i));
+    if (next === cur && slides[cur].classList.contains('on')) return;
+    slides[cur].classList.remove('on');
+    cur = next;
+    slides[cur].classList.add('on');
+    count.textContent = `${cur + 1} / ${slides.length}`;
+    // The address names the slide, so a link can open on it: slides.html#4
+    history.replaceState(null, '', `#${cur + 1}`);
   };
   addEventListener('keydown', (e) => {
-    if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); go(cur + 1); }
-    else if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); go(cur - 1); }
+    if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); go(cur + 1); }
+    else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); go(cur - 1); }
     else if (e.key === 'Home') go(0);
     else if (e.key === 'End') go(slides.length - 1);
   });
+  // One turn of the wheel is one slide, however many small steps the mouse or the trackpad sends.
+  let wheelAt = 0;
+  addEventListener('wheel', (e) => {
+    e.preventDefault();
+    const now = performance.now();
+    if (now - wheelAt < 450 || Math.abs(e.deltaY) < 4) return;
+    wheelAt = now;
+    go(cur + (e.deltaY > 0 ? 1 : -1));
+  }, { passive: false });
+  // A swipe up or left goes on, down or right goes back.
+  let touch = null;
+  addEventListener('touchstart', (e) => { touch = [e.touches[0].clientX, e.touches[0].clientY]; }, { passive: true });
+  addEventListener('touchend', (e) => {
+    if (!touch) return;
+    const dx = e.changedTouches[0].clientX - touch[0];
+    const dy = e.changedTouches[0].clientY - touch[1];
+    touch = null;
+    if (Math.max(Math.abs(dx), Math.abs(dy)) < 40) return;
+    go(cur + ((Math.abs(dx) > Math.abs(dy) ? dx : dy) < 0 ? 1 : -1));
+  }, { passive: true });
+  // A click on a slide goes on, unless it is on a link.
+  document.querySelector('main').addEventListener('click', (e) => { if (!e.target.closest('a')) go(cur + 1); });
   document.getElementById('prev').addEventListener('click', () => go(cur - 1));
   document.getElementById('next').addEventListener('click', () => go(cur + 1));
-  const seen = new IntersectionObserver((entries) => {
-    for (const en of entries) {
-      if (!en.isIntersecting) continue;
-      cur = slides.indexOf(en.target);
-      count.textContent = `${cur + 1} / ${slides.length}`;
-      // The address names the slide, so a link can open on it: slides.html#4
-      history.replaceState(null, '', `#${cur + 1}`);
-    }
-  }, { threshold: 0.6 });
   const first = Number(location.hash.slice(1));
-  if (first >= 1 && first <= slides.length) slides[first - 1].scrollIntoView();
-  slides.forEach((s) => seen.observe(s));
+  if (first >= 1 && first <= slides.length) go(first - 1);
+  // Have every picture decoded before its slide is shown.
+  for (const img of document.images) if (img.decode) img.decode().catch(() => {});
 </script>
 </body>
 </html>
