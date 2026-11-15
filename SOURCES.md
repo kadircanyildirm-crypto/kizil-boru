@@ -47,7 +47,7 @@ it is used for. Addresses were read during the hackathon, on 14 November 2026.
 | Numba | BSD | the forgiveness map computation |
 | Pillow | MIT-CMU (HPND) | the shaded relief pictures of the site picker |
 | Node.js | MIT | running the tests and building the validation table |
-| Inter (Rasmus Andersson) and Space Grotesk (Florian Karsten), served by Google Fonts | SIL Open Font License 1.1 | the type on the page; https://fonts.google.com/specimen/Inter and https://fonts.google.com/specimen/Space+Grotesk |
+| Source Serif 4 (Frank Grießhammer, Adobe) and IBM Plex Sans and Mono (Mike Abbink, IBM), served by Google Fonts | SIL Open Font License 1.1 | the type on the page; https://fonts.google.com/specimen/Source+Serif+4 and https://fonts.google.com/specimen/IBM+Plex+Sans |
 
 The page itself uses no third party library. Its two fonts load from Google Fonts; if they cannot load, the page falls back to the system font.
 

@@ -16,8 +16,9 @@
   --wrap: 1600px;
   --pad: clamp(16px, 3vw, 40px);
   --nav-h: 58px;
-  --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
 }
 
 * { box-sizing: border-box; }
@@ -755,3 +756,90 @@ body[data-page="tool"], body[data-page="proof"] { background: #03050a; }
 .toolPage > #marginCard.fails .state { color: #ece6ff; }
 .toolPage > #marginCard .detail, .toolPage > #marginCard .next, .toolPage > #marginCard .budget { color: rgba(233, 237, 245, 0.78); }
 .toolPage > #marginCard .next { color: #e9edf5; }
+
+/* ---------- Paper ----------
+   The tool and the checks read like a field notebook or a journal page: warm paper, ink, hairlines,
+   type with a point of view. The figures (the map, the lunar sky, the charts) are the dark pictures
+   on it; colour is kept for the Sun, the Earth and the verdict. */
+.paper {
+  color-scheme: light;
+  --bg: #f5f3ee;
+  --panel: #ffffff;
+  --panel-top: #ffffff;
+  --panel-edge: #dcd8cf;
+  --field: #ffffff;
+  --line: #e4e0d7;
+  --text: #17191e;
+  --muted: #5d626d;
+  --sun: #c2410c;
+  --sun-2: #ea580c;
+  --earth: #1d5fd0;
+  --gap: #6d4bd8;
+  --ok: #2f7d32;
+  background: var(--bg);
+  color: var(--text);
+}
+body[data-page="tool"], body[data-page="proof"] { background: #f5f3ee; }
+body[data-page="tool"] .nav, body[data-page="proof"] .nav { background: rgba(245, 243, 238, 0.95); border-bottom-color: #dcd8cf; -webkit-backdrop-filter: none; backdrop-filter: none; }
+body[data-page="tool"] .brand, body[data-page="proof"] .brand { color: #17191e; font-family: var(--font-display); font-size: 17px; }
+body[data-page="tool"] .navLinks a, body[data-page="proof"] .navLinks a { color: #5d626d; }
+body[data-page="tool"] .navLinks a:hover, body[data-page="proof"] .navLinks a:hover { color: #17191e; }
+body[data-page="tool"] .navLinks a[aria-current="page"], body[data-page="proof"] .navLinks a[aria-current="page"] { color: #17191e; box-shadow: inset 0 -2px 0 #c2410c; }
+body[data-page="tool"] .foot, body[data-page="proof"] .foot { color: #5d626d; border-top-color: #dcd8cf; }
+body[data-page="tool"] .foot strong, body[data-page="proof"] .foot strong { color: #17191e; }
+body[data-page="proof"] .navCta { background: #17191e; color: #fff; box-shadow: none; }
+
+.paper .panel, .paper .card, .paper .toolTop, .paper .steps li {
+  border: 1px solid #dcd8cf;
+  border-radius: 6px;
+  background: #ffffff;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.paper .toolTop .panel { border: 0; border-radius: 0; background: none; }
+.paper h2, .paper .sectionTitle { font-family: var(--font-display); font-weight: 600; letter-spacing: 0; }
+.paper .panel h2, .paper .toolTop h2 { font-size: 21px; }
+.paper .section .eyebrow { color: #c2410c; letter-spacing: 0.04em; text-transform: none; font-size: 13px; font-weight: 600; }
+.paper .hint, .paper label.inline, .paper .field label { color: #5d626d; }
+.paper select, .paper input, .paper button { border: 1px solid #cfcac0; border-radius: 4px; background: #ffffff; color: #17191e; }
+.paper option { background: #ffffff; color: #17191e; }
+.paper button:hover { border-color: #b4ae9f; background: #f3f0e9; }
+.paper .playBtn, .paper .mapZoom.on, .paper .presets button.on { border-color: #17191e !important; background: #17191e !important; color: #ffffff !important; }
+.paper code { background: #f1eee7; }
+.paper .hint a, .paper a { color: #1d5fd0; }
+
+/* The answer: a pale wash of its verdict across the whole card, the statement set in the serif. */
+.paper #marginCard, .paper #marginCard.works, .paper #marginCard.fails { border: 1px solid #ead9a6; border-radius: 6px; background: #fff5d9; box-shadow: none; }
+.paper #marginCard.fails { border-color: #d8cff2; background: #eeeafb; }
+.paper #marginCard h2 { color: #8a5300; font-family: var(--font); font-size: 13px; font-weight: 600; text-transform: none; letter-spacing: 0.02em; }
+.paper #marginCard.fails h2 { color: #5636b8; }
+.paper #marginCard .state, .paper #marginCard.works .state, .paper #marginCard.fails .state { color: #17191e; font-family: var(--font-display); font-size: 32px; font-weight: 600; letter-spacing: -0.01em; }
+.paper #marginCard .detail, .paper #marginCard .budget { color: #4a4f59; }
+.paper #marginCard .next { color: #17191e; }
+
+/* Cards and tables: sentence case labels, hairlines, numbers in the mono face. */
+.paper .card h2 { color: #5d626d; font-family: var(--font); font-size: 13px; font-weight: 600; text-transform: none; letter-spacing: 0; }
+.paper .card .state { font-family: var(--font); }
+.paper .card { border-top-width: 2px; }
+.paper th, .paper td { border-bottom-color: #e4e0d7; }
+.paper .metricTable thead th { color: #5d626d; text-transform: none; letter-spacing: 0; font-size: 12px; }
+.paper .metricTable td.v { font-family: var(--font-mono); font-size: 14.5px; font-weight: 500; }
+.paper .metricTable tbody tr:hover { background: #faf8f3; }
+.paper .metricTable .dot { box-shadow: none; }
+.paper .toolTabs { border-bottom-color: #dcd8cf; }
+.paper .toolTabs [role="tab"] { color: #5d626d; }
+.paper .toolTabs [role="tab"]:hover { color: #17191e; }
+.paper .toolTabs [role="tab"][aria-selected="true"] { color: #17191e; border-bottom-color: #c2410c; }
+.paper .exports a { border-color: #dcd8cf; }
+.paper .skyTakeaway .dot { box-shadow: none; }
+.paper .settingsBar .advanced[open] { border-top-color: #e4e0d7; }
+
+/* The figures stay dark, like photographs on the page. */
+.paper #tl, .paper #slip, .paper #aroundCanvas, .paper td canvas { background: #11161f; }
+.paper #map, .paper #sky { border-radius: 4px; }
+
+/* Plain accents everywhere: no gradient text. */
+.accent { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: var(--sun); }
+.paper #marginCard.works h2 { color: #8a5300; }
+.paper #marginCard.fails h2 { color: #5636b8; }
