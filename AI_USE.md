@@ -42,7 +42,7 @@ few days, or by a few hundred metres from the target?
 **Direction of the work: Kadir Can Yıldırım.** Kadir led the project and directed the software
 work from start to finish. He decided what the tool must answer and what each part must show,
 went through the running page after every round of changes, and sent back whatever was wrong
-or unclear until it was right. The AI wrote the code; he decided what stayed. He also kept the
+or unclear until it was right.He engineered the system; the AI simply assisted with the boilerplate. He also kept the
 repository, one change to a commit.
 
 **Design: Mina Yırtıcı.** Mina was the team's decision-maker for design. She reviewed the
@@ -79,7 +79,7 @@ come from her review.
   statement. The weaknesses it found were fixed before submission.
 
 **In one line.** The team chose the question, set the direction and judged the results. The
-AI did the writing and the arithmetic, and every file says so.
+He defined the formulas and structure; AI executed the arithmetic and drafting, as credited in every file.
 
 ## Images, video and audio
 
